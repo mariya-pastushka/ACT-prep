@@ -36,7 +36,7 @@ em { color: var(--accent-soft); font-style: normal; }
 .brand { display: inline-flex; align-items: center; gap: 11px; width: fit-content; white-space: nowrap; font-size: 1.65rem; font-weight: 850; letter-spacing: -.075em; line-height: 1; }
 .brand-light { font-weight: 450; }
 .brand-dot, .mark { color: var(--accent-soft); }
-.mark { font-family: 'Segoe UI Symbol', Arial, sans-serif; font-size: 1.28em; font-weight: 400; }
+.mark { width: 1.28em; height: 1.28em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .nav-cta { justify-self: end; padding: 9px 20px; border: 1px solid #bfd5e9; border-radius: 999px; font-size: .875rem; white-space: nowrap; }
 .nav-cta:hover { background: var(--soft); }
 .nav-cta span, .button span { margin-left: 14px; }
@@ -129,7 +129,7 @@ h2 { margin-top: 16px; font-size: clamp(1.9rem, 3.25vw, 2.53rem); font-weight: 7
 .text-link { display: inline-block; margin-top: 16px; font-size: .875rem; }
 .calculator { padding: 28px; border: 1px solid #dbe8f3; border-radius: 17px; background: #fff; box-shadow: 0 12px 35px #325e7f08; }
 .calculator-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.calculator-top .mark { font-size: 1.6rem; line-height: 1; }
+.calculator-top .mark { width: 1.6rem; height: 1.6rem; }
 .calc-hint, .calc-foot { color: var(--muted); font-size: .8125rem; }
 .calc-hint { margin-block: 8px 22px; }
 .range-row + .range-row { margin-top: 13px; }
