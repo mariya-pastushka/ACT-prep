@@ -92,7 +92,7 @@ export default function MathPractice({test, MathFigure}){
     <article className={styles.strategy}><h3>Словарь для английских условий</h3><div className={styles.tableScroll}><table className={css.vocabulary}><thead><tr><th lang="en">English</th><th>Что означает</th></tr></thead><tbody>{vocabulary.map(([en,ru])=><tr key={en}><td lang="en">{en}</td><td>{ru}</td></tr>)}</tbody></table></div></article>
    </section>}
    {!data.submitted&&<p className={styles.notice} lang="ru">Решения{lecture?" и мини-лекция":""} откроются после проверки теста.</p>}
-   <footer className={styles.footer}><p>Questions transcribed from the supplied screenshots. Explanations and teaching diagrams prepared for this lesson.</p><p>{title} · Mathematics · <a href="https://t.me/disamura">Диас Муратов · @disamura ↗︎</a></p></footer>
+   <footer className={styles.footer}><p>Questions transcribed from the supplied screenshots. Explanations and teaching diagrams prepared for this lesson.</p><p>{title} · Mathematics · <a href="https://t.me/disanura">Диас Муратов · @disanura ↗︎</a></p></footer>
   </main>
  </div>;
 }

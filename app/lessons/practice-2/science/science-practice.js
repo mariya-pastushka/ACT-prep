@@ -128,6 +128,6 @@ export default function SciencePractice(){
    </article>)}
    <article className={`${styles.rubric} ${shared.ruSupport}`} lang="ru"><h3>Слова, которые помогут читать следующий эксперимент</h3><p>Сохраняй выражение целиком: прочитай значение и короткий пример, затем объясни его на данных этого опыта.</p><table className={css.vocabulary}><thead><tr><th lang="en">English term + example</th><th>Смысл и перевод</th></tr></thead><tbody>{scienceVocabulary.map(item=><tr key={item.term}><th lang="en">{item.term}<p>{item.example}</p></th><td>{item.ru}<p>{item.exampleRu}</p></td></tr>)}</tbody></table></article>
   </section>:<p className={styles.notice}>English evidence, detailed Russian explanations, the mini-lecture and vocabulary unlock after checking.</p>}
-  <footer className={styles.footer}><p>Figures retain the original supplied images and labels. This raw practice result is not an official ACT scaled score.</p><p>Practice 2 · Science · <a href="https://t.me/disamura">Диас Муратов · @disamura ↗︎</a></p></footer>
+  <footer className={styles.footer}><p>Figures retain the original supplied images and labels. This raw practice result is not an official ACT scaled score.</p><p>Practice 2 · Science · <a href="https://t.me/disanura">Диас Муратов · @disanura ↗︎</a></p></footer>
  </main></div>;
 }

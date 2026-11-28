@@ -209,7 +209,7 @@ export default function SciencePractice({
       {attempt.submitted ? <ScienceNotebook lectureId={lectureId} questionId={questionId} lecture={lecture} vocabulary={vocabulary} vocabularyTitle={vocabularyTitle}>
         {children}
       </ScienceNotebook> : <p className={styles.notice}>Explanations, the mini-lecture, and vocabulary open after checking.</p>}
-      <footer className={styles.footer}>{practiceTitle} · Science · <a href="https://t.me/disamura">Диас Муратов · @disamura ↗︎</a></footer>
+      <footer className={styles.footer}>{practiceTitle} · Science · <a href="https://t.me/disanura">Диас Муратов · @disanura ↗︎</a></footer>
     </main>
   </div>;
 }
