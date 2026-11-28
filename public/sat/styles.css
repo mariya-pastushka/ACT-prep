@@ -39,7 +39,8 @@ em { color: var(--accent-soft); font-style: normal; }
 .mark { width: 1.28em; height: 1.28em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .nav-cta { justify-self: end; padding: 9px 20px; border: 1px solid #bfd5e9; border-radius: 999px; font-size: .875rem; white-space: nowrap; }
 .nav-cta:hover { background: var(--soft); }
-.nav-cta span, .button span { margin-left: 14px; }
+.arrow { width: 1em; height: 1em; flex-shrink: 0; vertical-align: -.14em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.nav-cta .arrow, .button .arrow { margin-left: 14px; }
 
 .hero { display: grid; grid-template-columns: 1.13fr 1fr; gap: 13px; }
 .hero-copy, .hero-art { border-radius: var(--radius); }
@@ -53,12 +54,12 @@ em { color: var(--accent-soft); font-style: normal; }
 .button { display: inline-flex; justify-content: space-between; align-items: center; padding: 12px 22px; border-radius: 999px; background: var(--yellow); font-size: .875rem; font-weight: 650; transition: background .2s, transform .2s; }
 .button:hover { background: #f0d06b; color: var(--ink); transform: translateY(-2px); }
 .hand-note { color: var(--muted); white-space: nowrap; font-size: .8125rem; font-style: italic; line-height: 1.35; transform: rotate(-7deg); }
-.hand-note b { font-size: 1.4rem; font-weight: 400; }
+.hand-note .arrow-curve { width: 1.4rem; height: 1.4rem; }
 .author { display: inline-flex; align-items: center; gap: 13px; min-width: 260px; padding-top: 19px; border-top: 1px solid #c6dbec; line-height: 1.45; }
 .author-avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #ffffffa8; color: var(--accent-soft); font-size: 1.25rem; }
 .author small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .085em; text-transform: uppercase; }
 .author strong { display: block; font-size: .9375rem; font-weight: 650; }
-.author strong span { margin-inline-start: 5px; }
+.author strong .arrow { margin-inline-start: 5px; }
 .telegram { display: block; color: var(--muted); font-size: .8125rem; }
 
 .hero-art { position: relative; isolation: isolate; overflow: hidden; background: #d9ebfa; min-height: 560px; }
@@ -184,7 +185,7 @@ h2 { margin-top: 16px; font-size: clamp(1.9rem, 3.25vw, 2.53rem); font-weight: 7
   .nav nav { display: none; }
   .brand { font-size: 1.5rem; }
   .nav-cta { padding-inline: 10px; }
-  .nav-cta span { margin-left: 4px; }
+  .nav-cta .arrow { margin-left: 4px; }
   .hero, .cards, .format-notes, .scoring { grid-template-columns: 1fr; }
   .hero { gap: 10px; }
   .hero-copy { padding: 29px 22px 23px; }
