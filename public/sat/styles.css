@@ -181,8 +181,8 @@ h2 { margin-top: 16px; font-size: clamp(1.9rem, 3.25vw, 2.53rem); font-weight: 7
 
 @media (max-width: 680px) {
   .wrap { width: calc(100% - 30px); }
-  .nav { min-height: 72px; grid-template-columns: 1fr auto; }
-  .nav nav { display: none; }
+  .nav { min-height: 72px; grid-template-columns: 1fr auto; padding-block: 12px; }
+  .nav nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; flex-wrap: wrap; gap: 6px 14px; }
   .brand { font-size: 1.5rem; }
   .nav-cta { padding-inline: 10px; }
   .nav-cta .arrow { margin-left: 4px; }
