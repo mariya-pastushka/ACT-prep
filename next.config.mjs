@@ -14,6 +14,7 @@ export default function nextConfig(phase) {
         return [
           { source: '/sat', destination: '/sat/index.html' },
           { source: '/sat/resources', destination: '/sat/resources.html' },
+          { source: '/sat/mockingjay', destination: '/sat/mockingjay.html' },
         ];
       },
     };

@@ -10,6 +10,11 @@
       "source": "/sat/resources.html",
       "destination": "/sat/resources",
       "permanent": true
+    },
+    {
+      "source": "/sat/mockingjay.html",
+      "destination": "/sat/mockingjay",
+      "permanent": true
     }
   ]
 }

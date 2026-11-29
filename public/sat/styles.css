@@ -247,6 +247,10 @@ h2 { margin-top: 16px; font-size: clamp(1.9rem, 3.25vw, 2.53rem); font-weight: 7
 .resource-main h1 { font-size: clamp(2.25rem, 6vw, 4rem); letter-spacing: -.05em; }
 .resource-cards { margin-top: 26px; }
 .resource-card h2 { margin-top: 20px; }
+.resource-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.resource-title-row h2 { margin: 0; }
+.resource-title-row .button { padding: 7px 14px; }
+.resource-title-row .button .arrow { margin-left: 5px; }
 .resource-name { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; touch-action: manipulation; }
 .resource-counts { width: 100%; margin: 18px 0 0; }
 .resource-counts > div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
