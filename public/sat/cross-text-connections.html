@@ -12,7 +12,7 @@
 <body class="practice">
   <header class="practice-header">
     <div>
-      <a class="practice-return" href="/sat/mockingjay">Mockingjay / Reading &amp; Writing</a>
+      <a class="practice-return" id="practice-return" href="/sat/mockingjay">Mockingjay / Reading &amp; Writing</a>
       <h1 id="practice-title">Cross-Text Connections</h1>
     </div>
     <div class="practice-clock">
@@ -34,7 +34,7 @@
   </header>
 
   <main class="practice-layout">
-    <section class="practice-panel" aria-label="Passages">
+    <section class="practice-panel" id="practice-reference" aria-label="Practice reference">
       <div id="notes-panel" class="practice-notes" hidden>
         <div class="practice-actions">
           <button type="button" id="highlight" class="practice-control">Highlight selection</button>
@@ -45,6 +45,11 @@
         <textarea id="question-notes" rows="3"></textarea>
       </div>
       <div id="passages"></div>
+      <section id="number-directions" class="practice-number-directions" hidden>
+        <h2>Student-produced response</h2>
+        <p>Enter one integer, decimal, or fraction. Use a period for decimals and leave out spaces, units, commas, and degree symbols.</p>
+        <p>For example, enter <strong>5/2</strong> or <strong>2.5</strong> for two and a half.</p>
+      </section>
     </section>
     <section class="practice-panel" aria-labelledby="prompt">
       <div class="practice-question-bar">
@@ -55,6 +60,11 @@
       </div>
       <h2 id="prompt" tabindex="-1"></h2>
       <div id="choices" class="practice-choices"></div>
+      <div id="number-response" class="practice-number-response" hidden>
+        <label for="number-answer">Your answer</label>
+        <input type="text" id="number-answer" autocomplete="off" spellcheck="false" aria-describedby="number-preview">
+        <p>Answer preview: <output for="number-answer" id="number-preview">—</output></p>
+      </div>
       <div class="practice-actions">
         <button type="button" id="check" class="practice-control practice-primary">Check answer</button>
         <button type="button" id="explain" class="practice-control" aria-expanded="false" aria-controls="explanation">Explanation</button>

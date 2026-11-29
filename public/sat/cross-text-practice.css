@@ -90,6 +90,13 @@
   padding: clamp(12px, 2vw, 26px);
 }
 .practice-panel { min-width: 0; padding: clamp(15px, 2.4vw, 30px); border: 1px solid var(--practice-border); border-radius: 18px; background: #fff; }
+.practice-layout-single { max-width: 800px; grid-template-columns: minmax(0, 1fr); }
+.practice-number-directions h2 { margin: 0 0 10px; color: var(--practice-teal); font-size: 1rem; }
+.practice-number-directions p + p { margin-top: 8px; }
+.practice-number-response { margin: 0 0 16px; }
+.practice-number-response label { display: block; margin-bottom: 5px; font-size: .875rem; font-weight: 650; }
+.practice-number-response input { display: block; width: min(9rem, 100%); min-height: 42px; margin-bottom: 6px; padding: 7px 10px; border: 1px solid var(--practice-border); border-radius: 8px; font: inherit; color: inherit; }
+.practice-number-response p { color: var(--muted); font-size: .875rem; }
 .practice-passage + .practice-passage { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--practice-border); }
 .practice-passage h2 { margin: 0 0 8px; color: var(--practice-teal); font-size: .875rem; }
 .practice-passage p { font-size: 1rem; line-height: 1.75; }
@@ -134,6 +141,12 @@
 .practice-explanation ul { display: grid; gap: 5px; padding: 0; margin: 10px 0 0; list-style: none; }
 .practice-explanation li { display: grid; grid-template-columns: 24px 1fr; gap: 6px; padding: 6px; border-radius: 7px; }
 .practice-explanation li.is-correct { background: var(--practice-green); }
+.practice-explanation .math-steps { margin: 12px 0 0; padding-inline-start: 1.5em; }
+.practice-explanation .math-steps li { display: list-item; padding: 5px 0 5px 4px; }
+.math-formula { margin-top: 6px; padding: 6px 10px; overflow-x: auto; border-radius: 8px; background: #fff; font-weight: 600; }
+.math-figure { margin: 14px 0; padding: 8px; border-radius: 10px; background: #fff; }
+.math-figure img { display: block; width: min(100%, 360px); height: auto; margin-inline: auto; }
+.math-figure figcaption { padding: 0 6px 5px; color: var(--muted); font-size: .8125rem; }
 .practice-footer { position: sticky; bottom: 0; border-top: 1px solid var(--practice-border); z-index: 2; }
 .practice-footer #previous { justify-self: start; }
 .practice-footer #next { justify-self: end; }

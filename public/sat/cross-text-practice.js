@@ -1,17 +1,21 @@
-const isTransitions = new URLSearchParams(window.location.search).get('set') === 'transitions';
-const setName = isTransitions ? 'transitions' : 'cross-text-connections';
-const { questions, totalQuestions } = isTransitions
-  ? await import('./transitions-questions.js')
-  : await import('./cross-text-questions.js');
+const practiceSets = new Map([
+  ['cross-text-connections', { title: 'Cross-Text Connections', load: () => import('./cross-text-questions.js') }],
+  ['transitions', { title: 'Transitions', load: () => import('./transitions-questions.js') }],
+  ['lines-angles-triangles', { title: 'Lines, angles, and triangles', load: () => import('./lines-angles-questions.js') }],
+]);
+const requestedSet = new URLSearchParams(window.location.search).get('set');
+const setName = practiceSets.has(requestedSet) ? requestedSet : 'cross-text-connections';
+const practiceSet = practiceSets.get(setName);
+const { questions, totalQuestions } = await practiceSet.load();
+const isMath = setName === 'lines-angles-triangles';
 
 const letters = ['A', 'B', 'C', 'D'];
 const questionsById = new Map(questions.map((question) => [question.id, question]));
 const storageKey = `sat:mockingjay:${setName}:v1`;
 const ui = Object.fromEntries(Array.from(document.querySelectorAll('[id]'), (element) => [element.id, element]));
-if (isTransitions) {
-  document.title = 'Transitions — SAT space';
-  ui['practice-title'].textContent = 'Transitions';
-}
+document.title = `${practiceSet.title} — SAT space`;
+ui['practice-title'].textContent = practiceSet.title;
+if (isMath) ui['practice-return'].textContent = 'Mockingjay / Math';
 const state = { current: questions[0].id, responses: {}, elapsed: 0, paused: false, hideClock: false };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -28,6 +32,27 @@ let choiceControls = [];
 
 const question = () => questionsById.get(state.current);
 const response = () => state.responses[state.current] ??= {};
+const isNumeric = (item) => typeof item.answer === 'number';
+
+function readNumber(value) {
+  const normalized = String(value ?? '').trim().replace(/^−/, '-');
+  if (/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) {
+    const number = Number(normalized);
+    return Number.isFinite(number) ? number : undefined;
+  }
+  const fraction = /^(-?\d+)\/(\d+)$/.exec(normalized);
+  if (!fraction || Number(fraction[2]) === 0) return undefined;
+  const number = Number(fraction[1]) / Number(fraction[2]);
+  return Number.isFinite(number) ? number : undefined;
+}
+
+function hasAnswer(item, work) {
+  return isNumeric(item) ? readNumber(work?.selected) !== undefined : letters.includes(work?.selected);
+}
+
+function isCorrect(item, work) {
+  return isNumeric(item) ? readNumber(work?.selected) === item.answer : work?.selected === item.answer;
+}
 
 function elapsedMilliseconds() {
   return state.elapsed + (clockStart === null ? 0 : performance.now() - clockStart);
@@ -63,7 +88,7 @@ function element(tag, content, className) {
 
 function renderPassages() {
   ui.passages.replaceChildren();
-  question().texts.forEach((text, index) => {
+  question().texts?.forEach((text, index) => {
     const article = element('article', undefined, 'practice-passage');
     const content = element('p');
     content.dataset.passage = index;
@@ -118,8 +143,43 @@ function highlightSelection() {
   save();
 }
 
+function choiceText(choice) {
+  const text = element('span', undefined, 'practice-choice-text');
+  if (typeof choice === 'string') {
+    text.textContent = choice;
+    return text;
+  }
+  const mathNode = (tag) => document.createElementNS('http://www.w3.org/1998/Math/MathML', tag);
+  const math = mathNode('math');
+  const fraction = mathNode('mfrac');
+  for (const value of [choice.numerator, choice.denominator]) {
+    const number = mathNode('mn');
+    number.textContent = value;
+    fraction.append(number);
+  }
+  math.append(fraction);
+  text.append(math);
+  return text;
+}
+
+function updateReference() {
+  const visible = Boolean(question().texts?.length) || isNumeric(question()) || !ui['notes-panel'].hidden;
+  ui['practice-reference'].hidden = !visible;
+  ui['practice-reference'].parentElement.classList.toggle('practice-layout-single', !visible);
+}
+
 function renderChoices() {
-  choiceControls = question().choices.map((choice, index) => {
+  const numeric = isNumeric(question());
+  ui.choices.hidden = numeric;
+  ui['number-response'].hidden = !numeric;
+  ui['number-directions'].hidden = !numeric;
+  ui.eliminate.hidden = numeric;
+  ui.highlight.hidden = isMath;
+  ui['clear-highlights'].hidden = isMath;
+  ui['highlight-status'].hidden = isMath;
+  ui['number-answer'].value = numeric ? response().selected ?? '' : '';
+  updateReference();
+  choiceControls = (question().choices ?? []).map((choice, index) => {
     const letter = letters[index];
     const row = element('div', undefined, 'practice-choice-row');
     const label = element('label', undefined, 'practice-choice');
@@ -128,7 +188,7 @@ function renderChoices() {
     input.name = 'practice-answer';
     input.value = letter;
     input.addEventListener('change', () => choose(letter));
-    label.append(input, element('span', letter, 'practice-letter'), element('span', choice, 'practice-choice-text'));
+    label.append(input, element('span', letter, 'practice-letter'), choiceText(choice));
     const remove = element('button', `Cross out ${letter}`, 'practice-control practice-cross');
     remove.type = 'button';
     remove.addEventListener('click', () => toggleCrossed(letter));
@@ -139,7 +199,10 @@ function renderChoices() {
 }
 
 function updateAnswerControls() {
-  const { selected, checked, crossed = [], flagged } = response();
+  const work = response();
+  const item = question();
+  const { selected, checked, crossed = [], flagged } = work;
+  const correct = isCorrect(item, work);
   for (const { letter, row, input, remove } of choiceControls) {
     input.checked = selected === letter;
     input.disabled = Boolean(checked) || crossed.includes(letter);
@@ -150,19 +213,23 @@ function updateAnswerControls() {
     remove.hidden = !eliminateMode || Boolean(checked);
     remove.textContent = `${crossed.includes(letter) ? 'Restore' : 'Cross out'} ${letter}`;
   }
-  ui.check.disabled = !selected || Boolean(checked);
+  ui['number-answer'].disabled = Boolean(checked);
+  if (isNumeric(item)) {
+    ui['number-preview'].textContent = !selected ? '—' : hasAnswer(item, work) ? selected : 'Enter a valid number.';
+  }
+  ui.check.disabled = !hasAnswer(item, work) || Boolean(checked);
   ui.review.setAttribute('aria-pressed', String(Boolean(flagged)));
   ui.eliminate.setAttribute('aria-pressed', String(eliminateMode));
   ui.eliminate.disabled = Boolean(checked);
-  ui.feedback.textContent = !checked ? '' : selected === question().answer
+  ui.feedback.textContent = !checked ? '' : correct
     ? 'Correct.'
     : `Incorrect. Correct answer: ${question().answer}.`;
-  ui.feedback.dataset.result = !checked ? '' : selected === question().answer ? 'correct' : 'missed';
+  ui.feedback.dataset.result = !checked ? '' : correct ? 'correct' : 'missed';
 }
 
 function choose(letter) {
   const work = response();
-  if (work.checked || work.crossed?.includes(letter)) return;
+  if (isNumeric(question()) || work.checked || work.crossed?.includes(letter)) return;
   work.selected = letter;
   updateAnswerControls();
   save();
@@ -183,7 +250,7 @@ function toggleCrossed(letter) {
 }
 
 function checkAnswer() {
-  if (!response().selected || response().checked) return;
+  if (!hasAnswer(question(), response()) || response().checked) return;
   response().checked = true;
   updateAnswerControls();
   save();
@@ -196,9 +263,34 @@ function toggleFlag() {
 }
 
 function renderExplanation() {
-  const { answer, strategy, explanations } = question();
+  const { answer, strategy, explanations, steps, figure } = question();
   const heading = element('h3', `Разбор · правильный ответ ${answer}`);
   heading.id = 'explanation-title';
+  if (steps) {
+    const list = element('ol', undefined, 'math-steps');
+    for (const { text, formula } of steps) {
+      const item = element('li');
+      item.append(element('p', text));
+      if (formula) {
+        const line = element('div', undefined, 'math-formula');
+        if (formula.startsWith('<math ')) line.innerHTML = formula;
+        else line.textContent = formula;
+        item.append(line);
+      }
+      list.append(item);
+    }
+    ui.explanation.replaceChildren(heading, element('p', strategy));
+    if (figure) {
+      const drawing = element('figure', undefined, 'math-figure');
+      const image = element('img');
+      image.src = `/sat/${figure.file}`;
+      image.alt = figure.alt;
+      drawing.append(image, element('figcaption', figure.caption));
+      ui.explanation.append(drawing);
+    }
+    ui.explanation.append(list);
+    return;
+  }
   const list = element('ul');
   explanations.forEach((text, index) => {
     const item = element('li');
@@ -246,8 +338,8 @@ function showMap() {
     const available = questionsById.get(id);
     const work = state.responses[id];
     const status = !available ? 'Coming later' : work?.checked
-      ? work.selected === available.answer ? 'Correct' : 'Missed'
-      : work?.selected ? 'Selected' : 'Unanswered';
+      ? isCorrect(available, work) ? 'Correct' : 'Missed'
+      : hasAnswer(available, work) ? 'Selected' : 'Unanswered';
     const cell = element('button', id, 'practice-map-cell');
     cell.type = 'button';
     cell.disabled = !available;
@@ -271,11 +363,11 @@ function showResults({ finish = false } = {}) {
   more.open = false;
   let answered = 0;
   let correct = 0;
-  for (const { id, answer } of questions) {
-    const work = state.responses[id];
-    if (!work?.selected) continue;
+  for (const item of questions) {
+    const work = state.responses[item.id];
+    if (!hasAnswer(item, work)) continue;
     answered += 1;
-    if (work.selected === answer) correct += 1;
+    if (isCorrect(item, work)) correct += 1;
     if (finish) work.checked = true;
   }
   if (finish) {
@@ -298,6 +390,14 @@ ui.next.addEventListener('click', () => {
   else move(1);
 });
 ui.check.addEventListener('click', checkAnswer);
+ui['number-answer'].addEventListener('input', () => {
+  response().selected = ui['number-answer'].value;
+  updateAnswerControls();
+  save();
+});
+ui['number-answer'].addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') checkAnswer();
+});
 ui.review.addEventListener('click', toggleFlag);
 ui.eliminate.addEventListener('click', () => {
   eliminateMode = !eliminateMode;
@@ -314,6 +414,7 @@ ui['review-results'].addEventListener('click', () => ui['result-dialog'].close()
 ui['toggle-notes'].addEventListener('click', () => {
   ui['notes-panel'].hidden = !ui['notes-panel'].hidden;
   ui['toggle-notes'].setAttribute('aria-expanded', String(!ui['notes-panel'].hidden));
+  updateReference();
 });
 ui.highlight.addEventListener('pointerdown', captureSelection);
 ui.highlight.addEventListener('click', highlightSelection);

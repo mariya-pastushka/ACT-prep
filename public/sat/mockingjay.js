@@ -1,6 +1,7 @@
 const practiceLinks = {
   'Cross-Text Connections': '/sat/cross-text-connections',
   'Transitions': '/sat/cross-text-connections?set=transitions',
+  'Lines, angles, and triangles': '/sat/cross-text-connections?set=lines-angles-triangles',
 };
 
 const sections = [
