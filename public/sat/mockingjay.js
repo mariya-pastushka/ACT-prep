@@ -1,3 +1,8 @@
+const practiceLinks = {
+  'Cross-Text Connections': '/sat/cross-text-connections',
+  'Transitions': '/sat/cross-text-connections?set=transitions',
+};
+
 const sections = [
   {
     id: 'reading',
@@ -63,7 +68,7 @@ for (const { id, title, total, domains } of sections) {
             ${labels.map((label) => `
               <div class="skill-option">
                 <label><input type="checkbox"> <span>${label}</span></label>
-                ${label === 'Cross-Text Connections' ? '<a href="/sat/cross-text-connections">Practice</a>' : ''}
+                ${practiceLinks[label] ? `<a href="${practiceLinks[label]}" aria-label="Practice ${label}">Practice</a>` : ''}
               </div>
             `).join('')}
           </fieldset>

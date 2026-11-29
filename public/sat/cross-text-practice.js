@@ -1,9 +1,17 @@
-import { questions, totalQuestions } from './cross-text-questions.js';
+const isTransitions = new URLSearchParams(window.location.search).get('set') === 'transitions';
+const setName = isTransitions ? 'transitions' : 'cross-text-connections';
+const { questions, totalQuestions } = isTransitions
+  ? await import('./transitions-questions.js')
+  : await import('./cross-text-questions.js');
 
 const letters = ['A', 'B', 'C', 'D'];
 const questionsById = new Map(questions.map((question) => [question.id, question]));
-const storageKey = 'sat:mockingjay:cross-text-connections:v1';
+const storageKey = `sat:mockingjay:${setName}:v1`;
 const ui = Object.fromEntries(Array.from(document.querySelectorAll('[id]'), (element) => [element.id, element]));
+if (isTransitions) {
+  document.title = 'Transitions — SAT space';
+  ui['practice-title'].textContent = 'Transitions';
+}
 const state = { current: questions[0].id, responses: {}, elapsed: 0, paused: false, hideClock: false };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -65,7 +73,7 @@ function renderPassages() {
       position = end;
     }
     content.append(text.slice(position));
-    article.append(element('h2', `Text ${index + 1}`), content);
+    article.append(element('h2', question().texts.length === 1 ? 'Passage' : `Text ${index + 1}`), content);
     ui.passages.append(article);
   });
 }
