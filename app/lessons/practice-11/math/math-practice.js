@@ -13,6 +13,7 @@ const test = {
   {label: 'English', href: '/lessons/practice-11'},
   {label: 'Mathematics', current: true},
   {label: 'Reading', href: '/lessons/practice-11/reading'},
+  {label: 'Science', href: '/lessons/practice-11/science'},
  ],
  instructions: 'Choose one answer per question. Use the labels and values shown in each figure.',
  intro: 'После проверки под каждой задачей откроется подробное решение на русском. В №6 формулировка восстановлена по графику и ключу. В №11 исправлен знак в варианте D.',

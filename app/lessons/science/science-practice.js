@@ -21,6 +21,11 @@ function EvidenceLinks({ question, ru = false }) {
   </ul>;
 }
 
+function ChoiceReasons({ reasons }) {
+  if (!Array.isArray(reasons)) return <p>{reasons}</p>;
+  return <ul>{reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>;
+}
+
 function Explanation({ question, Figure }) {
   const { key, en, ru } = question;
   return <details className={styles.solution}>
@@ -31,7 +36,7 @@ function Explanation({ question, Figure }) {
       <p className={base.evidence}>{en.evidence}</p>
       <h4>How the evidence leads to the answer</h4><p>{en.reasoning}</p>
       {Figure && <Figure/>}
-      <h4>Check the other choices</h4><p>{en.alternatives}</p>
+      <h4>Check the other choices</h4><ChoiceReasons reasons={en.alternatives}/>
     </div>
     <details className={base.russian} lang="ru">
       <summary>RU · Понятный разбор по шагам</summary>
@@ -42,7 +47,7 @@ function Explanation({ question, Figure }) {
         <h4>Решаем по шагам</h4><ol className={base.steps}>{ru.steps.map(step => <li key={step}>{step}</li>)}</ol>
         {Figure && <Figure ru/>}
         <h4>Что пригодится в других задачах</h4><p>{ru.concept}</p>
-        <h4>Почему остальные варианты не подходят</h4><p>{ru.distractors}</p>
+        <h4>Почему остальные варианты не подходят</h4><ChoiceReasons reasons={ru.distractors}/>
       </div>
     </details>
   </details>;

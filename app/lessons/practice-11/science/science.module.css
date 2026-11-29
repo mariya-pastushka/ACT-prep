@@ -1,0 +1,24 @@
+.anchor, .row { scroll-margin-top: 26px; }
+.anchor:target { outline: 2px solid #89619c; outline-offset: 4px; background: #fcf2d4; }
+.row:target { background: #f6e3a1; }
+.figure svg text { font-size: 16px; fill: #3e2c48; }
+.figure svg .tick { font-size: 13px; }
+.figure svg .value { font-size: 15px; font-weight: 650; }
+.grid { stroke: #d8ccde; stroke-width: 1; fill: none; }
+.axis { stroke: #806c8c; stroke-width: 1.2; fill: none; }
+.series { stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 7px 13px; padding: 0; margin: 0 0 10px; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.legend li svg { width: 32px; height: 9px; margin: 0; flex: 0 0 32px; }
+.layer { stroke: #624874; stroke-width: 1.4; }
+.wavePaths, .callouts { stroke: #40314a; stroke-width: 1.4; fill: none; }
+.callouts .bracket { stroke: #714287; stroke-width: 3; }
+.diagramLabels { paint-order: stroke; stroke: #faf7fc; stroke-width: 2.5px; stroke-linejoin: round; }
+.waveTable th, .waveTable td { text-align: center; white-space: normal; }
+.bar { stroke: #67566e; stroke-width: 1; }
+.layersList { padding-inline-start: 2rem; }
+@media (max-width: 650px) {
+ .figure svg text { font-size: 19px; }
+ .figure svg .tick, .figure svg .value { font-size: 16px; }
+ .waveTable th, .waveTable td { padding-inline: 5px; }
+}
