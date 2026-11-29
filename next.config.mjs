@@ -6,12 +6,15 @@ export default function nextConfig(phase) {
     images: { unoptimized: true },
   };
 
-  // The hosts resolve the exported index file at /sat. Next dev serves it by filename.
+  // The hosts resolve exported SAT pages by clean URL. Next dev serves them by filename.
   if (phase === PHASE_DEVELOPMENT_SERVER) {
     return {
       ...config,
       async rewrites() {
-        return [{ source: '/sat', destination: '/sat/index.html' }];
+        return [
+          { source: '/sat', destination: '/sat/index.html' },
+          { source: '/sat/resources', destination: '/sat/resources.html' },
+        ];
       },
     };
   }

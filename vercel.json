@@ -5,6 +5,11 @@
       "source": "/sat/index.html",
       "destination": "/sat",
       "permanent": true
+    },
+    {
+      "source": "/sat/resources.html",
+      "destination": "/sat/resources",
+      "permanent": true
     }
   ]
 }
