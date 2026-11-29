@@ -1,0 +1,21 @@
+.anchor, .sourceRow { scroll-margin-top: 28px; }
+.anchor:target { outline: 2px solid #b28bc4; outline-offset: 4px; }
+.sourceRow:target, [id="ocean-readings-500"]:target + tr { background: #f6e3a1; }
+.figure svg text { font-size: 17px; fill: #3e2c48; }
+.figure .zoneLabel { paint-order: stroke; stroke: #faf7fc; stroke-width: 5px; stroke-linejoin: round; }
+.grid { stroke: #dfd3e5; stroke-width: 1; fill: none; }
+.axis, .band { stroke: #735d81; stroke-width: 1.5; fill: none; }
+.series { stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 7px 17px; padding: 0; margin: 0 0 15px; list-style-type: none; }
+.legend li { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+.legend li svg { width: 34px; height: 9px; margin: 0; flex: 0 0 34px; }
+.oceanTable th, .oceanTable td { text-align: center; white-space: normal; }
+.antibioticTable { min-width: 620px; }
+.antibioticTable th, .antibioticTable td { white-space: normal; vertical-align: top; }
+.treatment { margin: 20px 0; }
+.treatment .legend { max-width: 750px; margin-left: auto; margin-right: auto; }
+@media (max-width: 650px) {
+ .figure svg text { font-size: 21px; }
+ .figure .zoneLabel { font-size: 19px; }
+ .oceanTable th, .oceanTable td { padding: 8px 4px; }
+}

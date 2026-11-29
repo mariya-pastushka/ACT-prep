@@ -10,6 +10,7 @@ const test = {
     { label: 'English', href: '/lessons/practice-7' },
     { label: 'Mathematics', current: true },
     { label: 'Reading', href: '/lessons/practice-7/reading' },
+    { label: 'Science', href: '/lessons/practice-7/science' },
   ],
   instructions: 'Choose one answer per question. Use the marked values and relationships in each figure.',
   intro: 'После проверки под каждым заданием откроется подробное решение на русском: правило, вычисления, проверка и разбор возможной ошибки.',

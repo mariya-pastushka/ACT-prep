@@ -11,6 +11,7 @@ export const englishTest = {
     { label: 'English', current: true },
     { label: 'Mathematics', href: '/lessons/practice-7/math' },
     { label: 'Reading', href: '/lessons/practice-7/reading' },
+    { label: 'Science', href: '/lessons/practice-7/science' },
   ],
   passage,
   questions,
