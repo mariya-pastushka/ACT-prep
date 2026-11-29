@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-Text Connections — SAT space</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&amp;display=swap">
+  <link rel="stylesheet" href="/sat/styles.css">
+  <link rel="stylesheet" href="/sat/cross-text-practice.css">
+  <script type="module" src="/sat/cross-text-practice.js"></script>
+</head>
+<body class="practice">
+  <header class="practice-header">
+    <div>
+      <a class="practice-return" href="/sat/mockingjay">Mockingjay / Reading &amp; Writing</a>
+      <h1>Cross-Text Connections</h1>
+    </div>
+    <div class="practice-clock">
+      <time id="elapsed">0:00</time>
+      <button type="button" id="clock-visibility" class="practice-link" aria-controls="elapsed">Hide timer</button>
+    </div>
+    <div class="practice-tools">
+      <button type="button" id="toggle-notes" class="practice-control" aria-expanded="false" aria-controls="notes-panel">Highlights &amp; Notes</button>
+      <details class="practice-more">
+        <summary class="practice-control">More</summary>
+        <div class="practice-menu">
+          <button type="button" id="pause-clock">Pause timer</button>
+          <button type="button" id="jump">Jump to question</button>
+          <button type="button" id="results">End set and see results</button>
+          <a href="/sat/mockingjay">Leave set</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="practice-layout">
+    <section class="practice-panel" aria-label="Passages">
+      <div id="notes-panel" class="practice-notes" hidden>
+        <div class="practice-actions">
+          <button type="button" id="highlight" class="practice-control">Highlight selection</button>
+          <button type="button" id="clear-highlights" class="practice-link">Clear highlights</button>
+        </div>
+        <p id="highlight-status" role="status">Select text in either passage to highlight it in blue.</p>
+        <label for="question-notes">Notes for this question</label>
+        <textarea id="question-notes" rows="3"></textarea>
+      </div>
+      <div id="passages"></div>
+    </section>
+    <section class="practice-panel" aria-labelledby="prompt">
+      <div class="practice-question-bar">
+        <span id="number" class="practice-number"></span>
+        <span id="difficulty"></span>
+        <button type="button" id="review" class="practice-control" aria-pressed="false">Mark for review</button>
+        <button type="button" id="eliminate" class="practice-control" aria-pressed="false">Eliminate choices</button>
+      </div>
+      <h2 id="prompt" tabindex="-1"></h2>
+      <div id="choices" class="practice-choices"></div>
+      <div class="practice-actions">
+        <button type="button" id="check" class="practice-control practice-primary">Check answer</button>
+        <button type="button" id="explain" class="practice-control" aria-expanded="false" aria-controls="explanation">Explanation</button>
+      </div>
+      <p id="feedback" class="practice-feedback" role="status"></p>
+      <section id="explanation" class="practice-explanation" aria-labelledby="explanation-title" lang="ru" hidden></section>
+    </section>
+  </main>
+
+  <footer class="practice-footer">
+    <button type="button" id="previous" class="practice-control">Back</button>
+    <button type="button" id="map" class="practice-control practice-map-button" aria-haspopup="dialog"></button>
+    <button type="button" id="next" class="practice-control practice-primary">Next</button>
+  </footer>
+
+  <dialog id="question-map" class="practice-dialog" aria-labelledby="map-title">
+    <form method="dialog"><button type="submit" class="practice-control">Close</button></form>
+    <h2 id="map-title">Question map</h2>
+    <p id="map-availability"></p>
+    <ul class="practice-legend">
+      <li><span class="practice-dot"></span> Unanswered</li>
+      <li><span class="practice-dot is-answered"></span> Selected</li>
+      <li><span class="practice-dot is-correct"></span> Correct</li>
+      <li><span class="practice-dot is-missed"></span> Missed</li>
+      <li><span class="practice-dot is-review"></span> For review</li>
+    </ul>
+    <div id="question-grid" class="practice-question-grid"></div>
+  </dialog>
+
+  <dialog id="result-dialog" class="practice-dialog" aria-labelledby="results-title">
+    <form method="dialog"><button type="submit" class="practice-control">Close</button></form>
+    <h2 id="results-title">Practice results</h2>
+    <p id="result-summary"></p>
+    <div class="practice-actions">
+      <button type="button" id="review-results" class="practice-control practice-primary">Review questions</button>
+      <a class="practice-control" href="/sat/mockingjay">Back to Mockingjay</a>
+    </div>
+  </dialog>
+</body>
+</html>

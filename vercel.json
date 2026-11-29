@@ -15,6 +15,11 @@
       "source": "/sat/mockingjay.html",
       "destination": "/sat/mockingjay",
       "permanent": true
+    },
+    {
+      "source": "/sat/cross-text-connections.html",
+      "destination": "/sat/cross-text-connections",
+      "permanent": true
     }
   ]
 }

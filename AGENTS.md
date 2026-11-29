@@ -13,3 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 For new Mathematics sets, keep the supplied English questions, answer order, numbering, and diagrams. Recreate plots and diagrams as lightweight SVG and tables as HTML. Use structured MathML for vertical fractions, radicals, powers, and matrices. Break long calculations into readable steps and check them on a narrow screen.
 
 After submission, give a complete step-by-step Russian solution under every question. Write for a beginner: define the relevant rule, show where the numbers or relationships come from, explain each algebraic step, and check the answer. Use an annotated figure when it helps. Skip a separate lecture at the end of new Mathematics sets.
+
+## SAT Reading and Writing practice
+
+Keep the supplied English passages, prompts, answer order, and numbering. Write explanations in Russian and retain the English terms and phrases the student needs to recognize on the test. For each question, teach one transferable reading or grammar technique, point to the evidence that makes the correct answer fit, and explain separately why each distractor fails.

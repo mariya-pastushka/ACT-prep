@@ -60,7 +60,12 @@ for (const { id, title, total, domains } of sections) {
         <div class="skill-panel-clip">
           <fieldset>
             <legend>${name}</legend>
-            ${labels.map((label) => `<label><input type="checkbox"> <span>${label}</span></label>`).join('')}
+            ${labels.map((label) => `
+              <div class="skill-option">
+                <label><input type="checkbox"> <span>${label}</span></label>
+                ${label === 'Cross-Text Connections' ? '<a href="/sat/cross-text-connections">Practice</a>' : ''}
+              </div>
+            `).join('')}
           </fieldset>
         </div>
       `;
