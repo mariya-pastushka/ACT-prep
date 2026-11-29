@@ -242,3 +242,20 @@ h2 { margin-top: 16px; font-size: clamp(1.9rem, 3.25vw, 2.53rem); font-weight: 7
   html { scroll-behavior: auto; }
   .button { transition: none; }
 }
+.resource-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 88px; }
+.resource-main { padding-block: 30px 70px; }
+.resource-main h1 { font-size: clamp(2.25rem, 6vw, 4rem); letter-spacing: -.05em; }
+.resource-cards { margin-top: 26px; }
+.resource-card h2 { margin-top: 20px; }
+.resource-name { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; touch-action: manipulation; }
+.resource-counts { width: 100%; margin: 18px 0 0; }
+.resource-counts > div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.resource-counts dd { margin: 0; color: var(--muted); }
+.resource-dialog { width: min(340px, calc(100% - 30px)); padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); background: var(--paper); }
+.resource-dialog::backdrop { background: #17283d66; }
+.resource-dialog form { display: grid; gap: 12px; }
+.resource-dialog input { width: 100%; padding: 8px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; }
+.resource-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.resource-dialog-actions button { cursor: pointer; color: inherit; font-family: inherit; }
+.resource-dialog-actions .nav-cta { background: transparent; }
+.resource-dialog-actions .button { border: 0; }
