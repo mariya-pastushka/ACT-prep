@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import LessonLinks from '../../lesson-links';
 import {useEffect,useState} from 'react';
 import {scienceStorageKey,legacyScienceStorageKey,springsPassage as passage,trialData,scienceFigures,singleSpringOptions} from '../../../../content/practice-2/science-data.mjs';
 import {deicerPassage,mixtureData,temperatureData,deicerGraph} from '../../../../content/practice-2/deicer-data.mjs';
@@ -88,7 +89,7 @@ export default function SciencePractice(){
  function reset(){setData(initial());setConfirm('');setMigrated(false);window.scrollTo({top:0,behavior:'instant'})}
  if(!ready)return <main className="wrap"><p role="status">Loading Practice 2 Science…</p></main>;
  return <div className={styles.lesson} lang="en">
- <header className="wrap nav"><Link href="/" className="brand"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#a77abb" strokeWidth="1.7" aria-hidden="true"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M4.2 19.8L19.8 4.2"/></svg> ACT<span className="brand-light">space.</span></Link><Link href="/lessons">← Lessons</Link></header>
+ <header className="wrap nav"><Link href="/" className="brand"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#a77abb" strokeWidth="1.7" aria-hidden="true"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M4.2 19.8L19.8 4.2"/></svg> ACT<span className="brand-light">space.</span></Link><LessonLinks/></header>
  <main className="wrap">
   <div className={styles.masthead}><span className="eyebrow">READ THE DATA · COMPARE · EXPLAIN</span><h1>Practice 2</h1><p>Science · Springs and de-icing</p><span className={styles.tag}>{questions.length} questions · English evidence + подробный разбор на русском</span></div>
   <nav className={styles.stages} aria-label="Practice sections"><Link className="nav-cta" href="/lessons/practice-2">English</Link><Link className="nav-cta" href="/lessons/practice-2/math">Mathematics</Link><Link className="nav-cta" href="/lessons/practice-2/reading">Reading</Link><button aria-current="page">Science</button></nav>

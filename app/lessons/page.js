@@ -1,13 +1,29 @@
 import Link from 'next/link';
-export const metadata={title:'Lessons · ACT space'};
-export default function Lessons(){return <div lang="en" className="wrap"><header className="nav"><Link href="/" className="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#a77abb" strokeWidth="1.7" aria-hidden="true" focusable="false" style={{verticalAlign:"-0.12em",flexShrink:0}}><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M4.2 19.8L19.8 4.2"/></svg> ACT<span className="brand-light">space.</span></Link><Link href="/">← Home</Link></header><main style={{minHeight:'70vh',padding:'60px 0'}}><span className="eyebrow">YOUR NEXT CHAPTER</span><h1 style={{fontSize:'clamp(38px,6vw,64px)',lineHeight:1.1,letterSpacing:'-2px'}}>A little progress.<br/><span className="purple">One lesson at a time.</span></h1><p>Explore your starting point with an interactive ACT diagnostic.</p><Link href="/lessons/trial" className="button yellow" style={{marginTop:25}}>Trial Lesson <span>↗︎</span></Link><p style={{fontSize:12,color:'#87738f',marginTop:18}}>45-minute guided lesson · 25 questions + a writing task</p><div style={{marginTop:32}}><Link href="/lessons/practice-1" className="button yellow">Practice 1 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 50 questions + mini-lectures</p></div><div style={{marginTop:32}}><Link href="/lessons/practice-2" className="button yellow">Practice 2 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 52 questions + mini-lectures</p></div>
-<div style={{marginTop:32}}><Link href="/lessons/practice-3" className="button yellow">Practice 3 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 53 questions</p></div>
-<div style={{marginTop:32}}><Link href="/lessons/practice-4" className="button yellow">Practice 4 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 51 questions</p></div>
-<div style={{marginTop:32}}><Link href="/lessons/practice-5" className="button yellow">Practice 5 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 51 questions</p></div>
-<div style={{marginTop:32}}><Link href="/lessons/practice-6" className="button yellow">Practice 6 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 53 questions</p></div>
-<div style={{marginTop:32}}><Link href="/lessons/practice-7" className="button yellow">Practice 7 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 50 questions</p></div>
-<div style={{marginTop:32}}><Link href="/lessons/practice-8" className="button yellow">Practice 8 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 52 questions</p></div>
-<div style={{marginTop:32}}><Link href="/lessons/practice-9" className="button yellow">Practice 9 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 51 questions · evidence + review</p></div>
-<div style={{marginTop:32}}><Link href="/lessons/practice-10" className="button yellow">Practice 10 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 52 questions · evidence + review</p></div>
-<div style={{marginTop:32}}><Link href="/lessons/practice-11" className="button yellow">Practice 11 <span>↗︎</span></Link><p style={{fontSize:12,color:"#87738f",marginTop:18}}>English + Mathematics + Reading + Science · 50 questions</p></div>
-</main><footer style={{padding:'20px 0',fontSize:12}}>Created by <a href="https://t.me/disanura">Диас Муратов · @disanura ↗︎</a></footer></div>}
+import {cookies} from 'next/headers';
+import {redirect} from 'next/navigation';
+import {readSession, sessionCookie} from '../../lib/student-session.mjs';
+import LessonList from './lesson-list';
+import styles from './lesson-navigation.module.css';
+
+export const metadata = {title: 'Lessons · ACT space'};
+
+export default async function Lessons() {
+ const session = readSession((await cookies()).get(sessionCookie)?.value);
+ if (!session) redirect('/login?next=/lessons');
+ return <div lang="en" className="wrap">
+  <header className="nav">
+   <Link href="/" className="brand"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#a77abb" strokeWidth="1.7" aria-hidden="true"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M4.2 19.8L19.8 4.2"/></svg> ACT<span className="brand-light">space.</span></Link>
+   <div className={styles.logout}>
+    <Link href="/">← Home</Link>
+    <form action="/api/student-session" method="post"><button name="action" value="logout" type="submit" lang="ru">Выйти</button></form>
+   </div>
+  </header>
+  <main style={{minHeight:'70vh',padding:'60px 0'}}>
+   <span className="eyebrow">YOUR NEXT CHAPTER</span>
+   <h1 style={{fontSize:'clamp(38px,6vw,64px)',lineHeight:1.1,letterSpacing:'-2px'}}>A little progress.<br/><span className="purple">One lesson at a time.</span></h1>
+   <p>Explore your starting point with an interactive ACT diagnostic.</p>
+   <LessonList key={session.scope} scope={session.scope}/>
+  </main>
+  <footer style={{padding:'20px 0',fontSize:12}}>Created by <a href="https://t.me/disanura">Диас Муратов · @disanura ↗︎</a></footer>
+ </div>;
+}

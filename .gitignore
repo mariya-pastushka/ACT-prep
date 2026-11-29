@@ -5,3 +5,5 @@ out/
 *.tar.gz
 
 .openai/
+.env.local
+.students.local.json

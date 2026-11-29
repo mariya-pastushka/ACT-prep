@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import LessonLinks from '../lesson-links';
 import { useEffect, useState } from 'react';
 import { englishPracticeResult, restoreEnglishAttempt } from '../../../lib/english-practice.mjs';
 import styles from '../trial/trial.module.css';
@@ -139,7 +140,7 @@ export default function SciencePractice({
   return <div lang="en" className={styles.lesson}>
     <header className="wrap nav">
       <Link href="/" className="brand"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#a77abb" strokeWidth="1.7" aria-hidden="true"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M4.2 19.8L19.8 4.2"/></svg> ACT<span className="brand-light">space.</span></Link>
-      <Link href="/lessons">← Lessons</Link>
+      <LessonLinks/>
     </header>
     <main className="wrap">
       <div className={styles.masthead}>

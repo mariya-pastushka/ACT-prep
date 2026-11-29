@@ -1,0 +1,16 @@
+export const trial = {
+ label: 'Trial Lesson', href: '/lessons/trial',
+ description: '45-minute guided lesson · 25 questions + a writing task',
+};
+
+const subjects = 'English + Mathematics + Reading + Science';
+const totals = [50, 52, 53, 51, 51, 53, 50, 52, 51, 52, 50];
+
+export const practices = totals.map((total, index) => {
+ const number = index + 1;
+ const detail = number <= 2 ? ' · mini-lectures' : number === 9 || number === 10 ? ' · evidence + review' : '';
+ return {
+  number, label: 'Practice ' + number, href: '/lessons/practice-' + number,
+  description: subjects + ' · ' + total + ' questions' + detail,
+ };
+});

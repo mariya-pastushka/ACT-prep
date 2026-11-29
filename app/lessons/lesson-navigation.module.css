@@ -1,0 +1,20 @@
+.catalog { padding: 0; margin: 24px 0 0; list-style: none; }
+.catalog li + li { margin-top: 32px; }
+.controls { display: flex; gap: 12px; align-items: center; }
+.description, .hint { font-size: 12px; color: #73617d; }
+.description { margin: 14px 0 0; }
+.mark { width: 43px; height: 43px; flex-shrink: 0; display: grid; place-items: center; border-radius: 11px; border: 1px solid #dba3bb; background: #f6dce7; color: #8e2855; font: inherit; font-weight: 700; font-size: 22px; cursor: pointer; }
+.mark:hover, .mark[aria-pressed="true"] { background: #edbdd2; }
+.mark:focus-visible, .logout button:focus-visible { outline: 3px solid #9262af; outline-offset: 4px; }
+.mark:disabled { cursor: default; }
+.marked { position: relative; }
+.marked::after { content: ''; position: absolute; inset: calc(50% - 1px) 10px auto; height: 2px; border-radius: 2px; background: #a53968; pointer-events: none; }
+.links { display: flex; align-items: center; justify-content: flex-end; gap: 8px 12px; flex-wrap: wrap; }
+nav.links { display: flex; font-size: 12px; }
+.step { padding: 6px 10px; border: 1px solid #d9cbe3; border-radius: 20px; white-space: nowrap; }
+.logout { display: flex; gap: 14px; align-items: center; }
+.logout button { background: none; border: 0; padding: 0; color: #8e2855; font: inherit; cursor: pointer; }
+@media (max-width: 650px) {
+ nav.links { gap: 3px 8px; font-size: 11px; }
+ .step { padding: 3px 8px; }
+}
