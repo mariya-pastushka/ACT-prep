@@ -17,3 +17,5 @@ After submission, give a complete step-by-step Russian solution under every ques
 ## SAT Reading and Writing practice
 
 Keep the supplied English passages, prompts, answer order, and numbering. Write explanations in Russian and retain the English terms and phrases the student needs to recognize on the test. Put the contextual Russian translation in parentheses immediately after each English term or quote in the explanation. For each question, teach one transferable reading or grammar technique, point to the evidence that makes the correct answer fit, and explain separately why each distractor fails.
+
+For new Reading and Writing questions, include a collapsible vocabulary list with selected source words or phrases, their parts of speech, and contextual Russian translations. Include a separate collapsible Russian passage translation that preserves the original paragraph and verse breaks.

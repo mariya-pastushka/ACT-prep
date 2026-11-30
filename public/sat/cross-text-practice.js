@@ -1,5 +1,6 @@
 const practiceSets = new Map([
   ['cross-text-connections', { title: 'Cross-Text Connections', load: () => import('./cross-text-questions.js') }],
+  ['text-structure-purpose', { title: 'Text Structure and Purpose', load: () => import('./text-structure-questions.js') }],
   ['transitions', { title: 'Transitions', load: () => import('./transitions-questions.js') }],
   ['lines-angles-triangles', { title: 'Lines, angles, and triangles', load: () => import('./lines-angles-questions.js') }],
 ]);
@@ -101,6 +102,24 @@ function renderPassages() {
     article.append(element('h2', question().texts.length === 1 ? 'Passage' : `Text ${index + 1}`), content);
     ui.passages.append(article);
   });
+}
+
+function renderReadingSupport() {
+  const { vocabulary, translation } = question();
+  ui['vocabulary-panel'].open = false;
+  ui['translation-panel'].open = false;
+  ui['vocabulary-panel'].hidden = !vocabulary?.length;
+  ui['translation-panel'].hidden = !translation?.length;
+
+  const terms = (vocabulary ?? []).map(([term, part, meaning]) => {
+    const row = element('div');
+    const word = element('dt', term);
+    word.lang = 'en';
+    row.append(word, element('dd', part, 'practice-part-of-speech'), element('dd', meaning));
+    return row;
+  });
+  ui.vocabulary.replaceChildren(...terms);
+  ui.translation.replaceChildren(...(translation ?? []).map((paragraph) => element('p', paragraph)));
 }
 
 function captureSelection() {
@@ -316,6 +335,7 @@ function renderQuestion() {
   ui.previous.disabled = index === 0;
   ui.next.textContent = index === questions.length - 1 ? 'Results' : 'Next';
   renderPassages();
+  renderReadingSupport();
   renderChoices();
   updateAnswerControls();
   renderExplanation();
