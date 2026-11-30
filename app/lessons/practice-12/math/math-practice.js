@@ -9,7 +9,7 @@ const test = {
  title: 'Practice 12',
  storageKey: 'act-space-practice-12-math-v1',
  questions: mathQuestions,
- nav: [{label:'Mathematics', current:true}],
+ nav: [{label:'English', href:'/lessons/practice-12'}, {label:'Mathematics', current:true}],
  instructions: 'Choose one answer per question. Use the labeled quantities and the shapes of the graphs.',
  intro: 'После сдачи под каждой задачей появится разбор на русском: нужное правило, шаги решения и проверка.',
 };

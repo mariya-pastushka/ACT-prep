@@ -15,7 +15,7 @@ export default function LessonLinks() {
  return <nav className={styles.links} aria-label="Practice navigation">
   <Link href="/lessons">← Lessons</Link>
   {previous && <Link href={previous.href + section} className={styles.step}>← {previous.label}</Link>}
-  {next && <Link href={next.mathOnly ? next.href : next.href + section} className={styles.step}
-   aria-label={'Next practice: ' + next.label + (next.mathOnly ? ' · Mathematics' : '')}>{next.label} →</Link>}
+  {next && <Link href={next.href + (next.sections && !next.sections.includes(section) ? '' : section)} className={styles.step}
+   aria-label={'Next practice: ' + next.label}>{next.label} →</Link>}
  </nav>;
 }

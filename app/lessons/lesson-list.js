@@ -28,10 +28,10 @@ export default function LessonList({scope}) {
   return () => window.removeEventListener('storage', sync);
  }, [key]);
 
- function toggle(href) {
+ function toggle(markKey) {
   try {
    const current = readMarks(key);
-   const updated = current.includes(href) ? current.filter(item => item !== href) : [...current, href];
+   const updated = current.includes(markKey) ? current.filter(item => item !== markKey) : [...current, markKey];
    localStorage.setItem(key, JSON.stringify(updated));
    setMarks(updated);
    setError(false);
@@ -44,8 +44,8 @@ export default function LessonList({scope}) {
   <p className={styles.hint} lang="ru">Нажми на квадрат рядом с тестом, чтобы отметить прохождение.</p>
   {error && <p className={styles.hint} role="alert" lang="ru">Браузер не смог сохранить отметку.</p>}
   <ul className={styles.catalog}>
-   {[trial, ...practices].map(({label, href, description}) => {
-    const marked = marks.includes(href);
+   {[trial, ...practices].map(({label, href, description, markKey = href}) => {
+    const marked = marks.includes(markKey);
     return <li key={href}>
      <div className={styles.controls}>
       <Link className={'button yellow ' + (marked ? styles.marked : '')} href={href}>
@@ -53,7 +53,7 @@ export default function LessonList({scope}) {
       </Link>
       <button type="button" className={styles.mark} aria-label={label + ' · completed'}
        title={marked ? 'Снять отметку' : 'Отметить как пройденное'}
-       aria-pressed={marked} disabled={!ready} onClick={() => toggle(href)}>
+       aria-pressed={marked} disabled={!ready} onClick={() => toggle(markKey)}>
        {marked && <span aria-hidden="true">✓</span>}
       </button>
      </div>
