@@ -6,11 +6,17 @@ export const trial = {
 const subjects = 'English + Mathematics + Reading + Science';
 const totals = [50, 52, 53, 51, 51, 53, 50, 52, 51, 52, 50];
 
-export const practices = totals.map((total, index) => {
+export const practices = [...totals.map((total, index) => {
  const number = index + 1;
  const detail = number <= 2 ? ' · mini-lectures' : number === 9 || number === 10 ? ' · evidence + review' : '';
  return {
   number, label: 'Practice ' + number, href: '/lessons/practice-' + number,
   description: subjects + ' · ' + total + ' questions' + detail,
  };
-});
+}), {
+ number: 12,
+ label: 'Practice 12',
+ href: '/lessons/practice-12/math',
+ description: 'Mathematics · 15 questions',
+ mathOnly: true,
+}];
