@@ -1,6 +1,7 @@
 const practiceSets = new Map([
   ['cross-text-connections', { title: 'Cross-Text Connections', load: () => import('./cross-text-questions.js') }],
   ['text-structure-purpose', { title: 'Text Structure and Purpose', load: () => import('./text-structure-questions.js') }],
+  ['words-in-context', { title: 'Words in Context', load: () => import('./words-in-context-questions.js') }],
   ['transitions', { title: 'Transitions', load: () => import('./transitions-questions.js') }],
   ['lines-angles-triangles', { title: 'Lines, angles, and triangles', load: () => import('./lines-angles-questions.js') }],
 ]);
