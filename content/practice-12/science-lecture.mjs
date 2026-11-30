@@ -1,0 +1,48 @@
+export const scienceLecture = [
+ {
+  title:'Use the correct units and comparison',
+  titleRu:'Прочитай единицы и выбери способ сравнения',
+  questions:[1,5,6],
+  ru:'В таблице 1 оптимумы даны в ppm. Таблица 2 показывает отклонения по единой шкале относительно собственного оптимума каждого минерала. 100% означает ровно оптимум, 210% — в 2,10 раза больше оптимума. Чтобы сравнить азот на разных фермах, прочитай одну строку. Чтобы оценить разброс разных минералов для одной фермы, прочитай один столбец и вычти минимум из максимума. В таблице 3 для вопроса о кислороде ищи число клеток на мм³.',
+  en:'Table 1 gives concentrations in ppm. Table 2 gives percentages of each mineral’s ideal value. Compare one row to rank farms on a mineral, or measure the spread down one farm’s column.',
+  exercise:'A farm has readings of 80%, 94%, and 105% of ideal. How wide is the spread?',
+  exerciseRu:'У фермы три показателя: 80%, 94% и 105% от оптимума. Каков размах?',
+  answer:'25 percentage points, because 105 − 80 = 25.',
+  answerRu:'25 процентных пунктов. Вычитаем минимум 80 из максимума 105.',
+ },
+ {
+  title:'Follow the procedure and estimate between rows',
+  titleRu:'Проследи, что взвесили, и научись оценивать между строками',
+  questions:[2,3,4],
+  ru:'В Study 2 долю считают по массе сухого образца. При первом взвешивании воды уже нет. Уменьшение массы после нагрева и удаления золы используют для оценки органического вещества. Долю по массе из Study 2 отличай от доли по объёму во вводном определении. Чтобы оценить неизвестную долю по количеству клеток, найди две соседние строки, между которыми лежит это количество, и возьми проценты из этих же строк.',
+  en:'Compare the dry mass before heating with the remaining mass after ash removal. To estimate from cell density, bracket the count first and use the organic percentages from those same rows.',
+  exercise:'A dry sample weighs 80 g before heating and 76 g after ash removal. What percentage of its dry mass was lost?',
+  exerciseRu:'Сухой образец весил 80 г до нагрева и 76 г после удаления золы. Какой процент сухой массы потерян?',
+  answer:'5%. The loss is 4 g, and 4 ÷ 80 × 100% = 5%.',
+  answerRu:'5%. Потеря равна 4 г, а за базу берём исходную сухую массу в 80 г.',
+ },
+ {
+  title:'Read absolute temperature, loss, and threshold separately',
+  titleRu:'Различай температуру, её падение и время достижения порога',
+  questions:[7,8,9,10,11],
+  ru:'В Figure 2 высота кривой — текущая температура. В Figure 3 высота — на сколько градусов смесь остыла относительно 180°F. Чтобы прочитать потери через 30 минут, начни с x = 30. Для начального сравнения возьми x = 0. Для вопроса «кто первым достигает 100°F потерь?» начни с y = 100 и ищи самое левое пересечение. Стрелку упорядоченности используй как часть модели этого задания. Второй закон термодинамики относится к суммарной энтропии системы и окружения, поэтому стрелка графика сама по себе не задаёт общего закона для любой охлаждаемой жидкости.',
+  en:'Figure 2 shows temperature itself. Figure 3 shows the difference from 180°F. For a fixed-time reading, start on x. For the first curve to reach a threshold, start on y and compare intersection times.',
+  exercise:'A mixture’s loss rises from 60°F to 80°F. What happens to its temperature, using the 180°F reference?',
+  exerciseRu:'Падение температуры выросло с 60°F до 80°F. Как изменилась сама температура при отсчёте от 180°F?',
+  answer:'It fell from 120°F to 100°F.',
+  answerRu:'Она снизилась со 120°F до 100°F. Из 180°F сначала вычитаем 60°F, затем 80°F.',
+ },
+];
+
+export const scienceVocabulary = [
+ ['parts per million (ppm)','A concentration unit expressing parts per one million parts.','Части на миллион, единица концентрации.'],
+ ['percent of ideal','A measured value divided by its own ideal value, expressed as a percentage.','Процент от оптимального значения. 100% соответствует оптимуму.'],
+ ['well defined','In this passage, a soil with similar mineral levels relative to each mineral’s optimum.','По условию — почва, у которой относительные уровни минералов близки друг к другу.'],
+ ['desiccate','Remove water from the soil sample.','Высушить, удалить воду из образца.'],
+ ['organic matter','Material made by living organisms. Study 2 estimates its share of dry mass.','Органическое вещество. В Study 2 оценивают его долю в сухой массе почвы.'],
+ ['living cells per mm³','A cell count per cubic millimeter of soil.','Число живых клеток на кубический миллиметр почвы.'],
+ ['spread / range','The maximum minus the minimum when quantifying the displayed spread.','Размах при сравнении разброса. Максимум минус минимум.'],
+ ['conduct heat','Transfer thermal energy through a material.','Проводить тепло, например через стеклянную стенку.'],
+ ['degrees Fahrenheit lost','The drop in temperature from the stated starting reference.','На сколько градусов Фаренгейта температура снизилась относительно исходной.'],
+ ['orderliness / threshold','Degree of order in the passage’s model / a specified value to reach.','Упорядоченность в модели задания / заданное пороговое значение.'],
+];
