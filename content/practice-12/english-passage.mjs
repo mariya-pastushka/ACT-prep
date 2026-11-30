@@ -30,6 +30,7 @@ const paragraphs = [
 
 export const passage = {
  title: 'A Diamond in the Rough',
+ source: 'Transcribed from the supplied screenshots. The tested wording and punctuation are preserved.',
  paragraphs,
 };
 
