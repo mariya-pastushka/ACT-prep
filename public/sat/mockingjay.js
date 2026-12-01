@@ -5,6 +5,7 @@ const practiceLinks = {
   'Transitions': '/sat/cross-text-connections?set=transitions',
   'Lines, angles, and triangles': '/sat/cross-text-connections?set=lines-angles-triangles',
   'Equivalent expressions': '/sat/cross-text-connections?set=equivalent-expressions',
+  'Nonlinear equations in one variable and systems of equations': '/sat/cross-text-connections?set=nonlinear-equations',
 };
 
 const sections = [

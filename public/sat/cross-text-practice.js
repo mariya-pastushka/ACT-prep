@@ -5,6 +5,7 @@ const practiceSets = new Map([
   ['transitions', { title: 'Transitions', load: () => import('./transitions-questions.js') }],
   ['lines-angles-triangles', { title: 'Lines, angles, and triangles', isMath: true, load: () => import('./lines-angles-questions.js') }],
   ['equivalent-expressions', { title: 'Equivalent expressions', isMath: true, load: () => import('./equivalent-expressions-questions.js') }],
+  ['nonlinear-equations', { title: 'Nonlinear equations in one variable and systems of equations', isMath: true, load: () => import('./nonlinear-equations-questions.js') }],
 ]);
 const requestedSet = new URLSearchParams(window.location.search).get('set');
 const setName = practiceSets.has(requestedSet) ? requestedSet : 'cross-text-connections';
