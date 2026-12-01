@@ -6,6 +6,7 @@ const practiceSets = new Map([
   ['lines-angles-triangles', { title: 'Lines, angles, and triangles', isMath: true, load: () => import('./lines-angles-questions.js') }],
   ['equivalent-expressions', { title: 'Equivalent expressions', isMath: true, load: () => import('./equivalent-expressions-questions.js') }],
   ['nonlinear-equations', { title: 'Nonlinear equations in one variable and systems of equations', isMath: true, load: () => import('./nonlinear-equations-questions.js') }],
+  ['nonlinear-functions', { title: 'Nonlinear functions', isMath: true, load: () => import('./nonlinear-functions-questions.js') }],
 ]);
 const requestedSet = new URLSearchParams(window.location.search).get('set');
 const setName = practiceSets.has(requestedSet) ? requestedSet : 'cross-text-connections';
@@ -119,6 +120,31 @@ function renderContent(node, content) {
   return node;
 }
 
+function renderQuestionContext(data) {
+  const context = ui['question-context'];
+  context.replaceChildren();
+  context.hidden = !data;
+  if (!data) return;
+
+  const intro = element('p', data.text);
+  intro.id = 'question-context-text';
+  intro.tabIndex = -1;
+  const table = element('table');
+  table.setAttribute('aria-labelledby', intro.id);
+  const header = table.createTHead().insertRow();
+  for (const label of data.columns) {
+    const cell = element('th', label);
+    cell.scope = 'col';
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const values of data.rows) {
+    const row = body.insertRow();
+    for (const value of values) row.append(element('td', String(value).replace('-', '−')));
+  }
+  context.append(intro, table);
+}
+
 function renderReadingSupport() {
   const { vocabulary, translation } = question();
   ui['vocabulary-panel'].open = false;
@@ -184,7 +210,7 @@ function choiceText(choice) {
     text.textContent = choice;
     return text;
   }
-  if (choice.math) return renderContent(text, choice);
+  if (Array.isArray(choice) || choice.math) return renderContent(text, choice);
   const mathNode = (tag) => document.createElementNS('http://www.w3.org/1998/Math/MathML', tag);
   const math = mathNode('math');
   const fraction = mathNode('mfrac');
@@ -342,6 +368,7 @@ function renderQuestion() {
   selection = undefined;
   ui.number.textContent = state.current;
   ui.difficulty.textContent = question().difficulty;
+  renderQuestionContext(question().table);
   renderContent(ui.prompt, question().prompt);
   ui['question-notes'].value = response().notes ?? '';
   ui['highlight-status'].textContent = 'Select text in either passage to highlight it in blue.';
@@ -363,7 +390,8 @@ function goTo(id) {
   state.current = id;
   renderQuestion();
   save();
-  ui.prompt.focus({ preventScroll: true });
+  const questionStart = ui['question-context'].querySelector('p') ?? ui.prompt;
+  questionStart.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 

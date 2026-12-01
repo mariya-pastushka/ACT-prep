@@ -120,6 +120,11 @@
 .practice-question-bar .practice-control:first-of-type { margin-left: auto; }
 #prompt { margin: 18px 0 14px; font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.5; letter-spacing: -.015em; }
 #prompt { white-space: pre-line; }
+.practice-question-context { margin-top: 18px; }
+.practice-question-context p { margin: 0 0 12px; line-height: 1.55; }
+.practice-question-context table { min-width: min(100%, 226px); margin-inline: auto; border-collapse: collapse; }
+.practice-question-context :is(th, td) { padding: 6px 12px; border: 1px solid var(--practice-border); text-align: center; }
+.practice-question-context th { background: var(--practice-green); color: var(--practice-teal); }
 #question-support #reading-support:not([hidden]) { margin-bottom: 16px; }
 #question-support .practice-reading-support { margin-top: 8px; }
 #prompt math, .practice-choice-text math, .practice-translation math { font-size: 1.08em; }

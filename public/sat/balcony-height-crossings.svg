@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 234" font-family="system-ui, sans-serif" font-size="14">
+  <path d="M60 40V190H347" fill="none" stroke="#483d36" stroke-width="1.5"/>
+  <path d="M60 179.5Q192 -89.3 324 179.5" fill="none" stroke="#315f57" stroke-width="3"/>
+  <path d="M61 78.7H336M126 79V190M258 79V190" fill="none" stroke="#975034" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g fill="#975034">
+    <circle cx="126" cy="78.7" r="4.5"/>
+    <circle cx="258" cy="78.7" r="4.5"/>
+    <text x="51" y="83" text-anchor="end">53</text>
+    <text x="126" y="210" text-anchor="middle">1</text>
+    <text x="258" y="210" text-anchor="middle">3</text>
+  </g>
+  <g fill="#483d36">
+    <text x="51" y="195" text-anchor="end">0</text>
+    <text x="60" y="24">Высота, футы</text>
+    <text x="347" y="227" text-anchor="end">Время, секунды</text>
+  </g>
+</svg>
