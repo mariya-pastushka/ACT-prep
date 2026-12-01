@@ -14,6 +14,8 @@ For new Mathematics sets, keep the supplied English questions, answer order, num
 
 After submission, give a complete step-by-step Russian solution under every question. Write for a beginner: define the relevant rule, show where the numbers or relationships come from, explain each algebraic step, and check the answer. Use an annotated figure when it helps. Skip a separate lecture at the end of new Mathematics sets.
 
+For new SAT Math sets, add an optional Russian translation of each question and a short glossary of the mathematical terms used in it. Keep mathematical notation intact in the translation.
+
 ## SAT Reading and Writing practice
 
 Keep the supplied English passages, prompts, answer order, and numbering. Write explanations in Russian and retain the English terms and phrases the student needs to recognize on the test. Put the contextual Russian translation in parentheses immediately after each English term or quote in the explanation. For each question, teach one transferable reading or grammar technique, point to the evidence that makes the correct answer fit, and explain separately why each distractor fails.

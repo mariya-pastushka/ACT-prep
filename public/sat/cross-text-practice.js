@@ -3,13 +3,14 @@ const practiceSets = new Map([
   ['text-structure-purpose', { title: 'Text Structure and Purpose', load: () => import('./text-structure-questions.js') }],
   ['words-in-context', { title: 'Words in Context', load: () => import('./words-in-context-questions.js') }],
   ['transitions', { title: 'Transitions', load: () => import('./transitions-questions.js') }],
-  ['lines-angles-triangles', { title: 'Lines, angles, and triangles', load: () => import('./lines-angles-questions.js') }],
+  ['lines-angles-triangles', { title: 'Lines, angles, and triangles', isMath: true, load: () => import('./lines-angles-questions.js') }],
+  ['equivalent-expressions', { title: 'Equivalent expressions', isMath: true, load: () => import('./equivalent-expressions-questions.js') }],
 ]);
 const requestedSet = new URLSearchParams(window.location.search).get('set');
 const setName = practiceSets.has(requestedSet) ? requestedSet : 'cross-text-connections';
 const practiceSet = practiceSets.get(setName);
 const { questions, totalQuestions } = await practiceSet.load();
-const isMath = setName === 'lines-angles-triangles';
+const isMath = Boolean(practiceSet.isMath);
 
 const letters = ['A', 'B', 'C', 'D'];
 const questionsById = new Map(questions.map((question) => [question.id, question]));
@@ -17,7 +18,10 @@ const storageKey = `sat:mockingjay:${setName}:v1`;
 const ui = Object.fromEntries(Array.from(document.querySelectorAll('[id]'), (element) => [element.id, element]));
 document.title = `${practiceSet.title} — SAT space`;
 ui['practice-title'].textContent = practiceSet.title;
-if (isMath) ui['practice-return'].textContent = 'Mockingjay / Math';
+if (isMath) {
+  ui['practice-return'].textContent = 'Mockingjay / Math';
+  ui['question-support'].append(ui['reading-support']);
+}
 const state = { current: questions[0].id, responses: {}, elapsed: 0, paused: false, hideClock: false };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -105,12 +109,22 @@ function renderPassages() {
   });
 }
 
+function renderContent(node, content) {
+  node.replaceChildren();
+  for (const part of Array.isArray(content) ? content : [content]) {
+    if (typeof part === 'string') node.append(part);
+    else node.insertAdjacentHTML('beforeend', part.math);
+  }
+  return node;
+}
+
 function renderReadingSupport() {
   const { vocabulary, translation } = question();
   ui['vocabulary-panel'].open = false;
   ui['translation-panel'].open = false;
   ui['vocabulary-panel'].hidden = !vocabulary?.length;
   ui['translation-panel'].hidden = !translation?.length;
+  ui['reading-support'].hidden = ui['vocabulary-panel'].hidden && ui['translation-panel'].hidden;
 
   const terms = (vocabulary ?? []).map(([term, part, meaning]) => {
     const row = element('div');
@@ -120,7 +134,7 @@ function renderReadingSupport() {
     return row;
   });
   ui.vocabulary.replaceChildren(...terms);
-  ui.translation.replaceChildren(...(translation ?? []).map((paragraph) => element('p', paragraph)));
+  ui.translation.replaceChildren(...(translation ?? []).map((paragraph) => renderContent(element('p'), paragraph)));
 }
 
 function captureSelection() {
@@ -169,6 +183,7 @@ function choiceText(choice) {
     text.textContent = choice;
     return text;
   }
+  if (choice.math) return renderContent(text, choice);
   const mathNode = (tag) => document.createElementNS('http://www.w3.org/1998/Math/MathML', tag);
   const math = mathNode('math');
   const fraction = mathNode('mfrac');
@@ -326,7 +341,7 @@ function renderQuestion() {
   selection = undefined;
   ui.number.textContent = state.current;
   ui.difficulty.textContent = question().difficulty;
-  ui.prompt.textContent = question().prompt;
+  renderContent(ui.prompt, question().prompt);
   ui['question-notes'].value = response().notes ?? '';
   ui['highlight-status'].textContent = 'Select text in either passage to highlight it in blue.';
   ui.explanation.hidden = true;

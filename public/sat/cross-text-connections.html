@@ -45,14 +45,16 @@
         <textarea id="question-notes" rows="3"></textarea>
       </div>
       <div id="passages"></div>
-      <details id="vocabulary-panel" class="practice-reading-support" lang="ru" hidden>
-        <summary><span lang="en">Vocabulary</span></summary>
-        <dl id="vocabulary" class="practice-vocabulary"></dl>
-      </details>
-      <details id="translation-panel" class="practice-reading-support" lang="ru" hidden>
-        <summary>Перевод задания</summary>
-        <div id="translation" class="practice-translation"></div>
-      </details>
+      <div id="reading-support" hidden>
+        <details id="vocabulary-panel" class="practice-reading-support" lang="ru" hidden>
+          <summary><span lang="en">Vocabulary</span></summary>
+          <dl id="vocabulary" class="practice-vocabulary"></dl>
+        </details>
+        <details id="translation-panel" class="practice-reading-support" lang="ru" hidden>
+          <summary>Перевод задания</summary>
+          <div id="translation" class="practice-translation"></div>
+        </details>
+      </div>
       <section id="number-directions" class="practice-number-directions" hidden>
         <h2>Student-produced response</h2>
         <p>Enter one integer, decimal, or fraction. Use a period for decimals and leave out spaces, units, commas, and degree symbols.</p>
@@ -67,6 +69,7 @@
         <button type="button" id="eliminate" class="practice-control" aria-pressed="false">Eliminate choices</button>
       </div>
       <h2 id="prompt" tabindex="-1"></h2>
+      <div id="question-support"></div>
       <div id="choices" class="practice-choices"></div>
       <div id="number-response" class="practice-number-response" hidden>
         <label for="number-answer">Your answer</label>

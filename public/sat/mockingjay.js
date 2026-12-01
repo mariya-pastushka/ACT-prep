@@ -4,6 +4,7 @@ const practiceLinks = {
   'Words in Context': '/sat/cross-text-connections?set=words-in-context',
   'Transitions': '/sat/cross-text-connections?set=transitions',
   'Lines, angles, and triangles': '/sat/cross-text-connections?set=lines-angles-triangles',
+  'Equivalent expressions': '/sat/cross-text-connections?set=equivalent-expressions',
 };
 
 const sections = [

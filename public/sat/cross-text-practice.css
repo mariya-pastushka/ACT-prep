@@ -119,6 +119,10 @@
 .practice-number { min-width: 33px; padding: 4px 8px; border-radius: 8px; background: var(--practice-green); color: var(--practice-teal); text-align: center; font-weight: 750; }
 .practice-question-bar .practice-control:first-of-type { margin-left: auto; }
 #prompt { margin: 18px 0 14px; font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.5; letter-spacing: -.015em; }
+#prompt { white-space: pre-line; }
+#question-support #reading-support:not([hidden]) { margin-bottom: 16px; }
+#question-support .practice-reading-support { margin-top: 8px; }
+#prompt math, .practice-choice-text math, .practice-translation math { font-size: 1.08em; }
 .practice-choices { display: grid; gap: 8px; margin-bottom: 15px; }
 .practice-choice-row { display: flex; gap: 6px; align-items: center; }
 .practice-choice {
