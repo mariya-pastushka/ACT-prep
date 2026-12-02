@@ -8,6 +8,7 @@ const practiceSets = new Map([
   ['nonlinear-equations', { title: 'Nonlinear equations in one variable and systems of equations', isMath: true, load: () => import('./nonlinear-equations-questions.js') }],
   ['nonlinear-functions', { title: 'Nonlinear functions', isMath: true, load: () => import('./nonlinear-functions-questions.js') }],
   ['linear-equations-one-variable', { title: 'Linear equations in one variable', isMath: true, load: () => import('./linear-equations-one-variable-questions.js') }],
+  ['linear-equations-two-variables', { title: 'Linear equations in two variables', isMath: true, load: () => import('./linear-equations-two-variables-questions.js') }],
 ]);
 const requestedSet = new URLSearchParams(window.location.search).get('set');
 const setName = practiceSets.has(requestedSet) ? requestedSet : 'cross-text-connections';

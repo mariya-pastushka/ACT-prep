@@ -8,6 +8,7 @@ const practiceLinks = {
   'Nonlinear equations in one variable and systems of equations': '/sat/cross-text-connections?set=nonlinear-equations',
   'Nonlinear functions': '/sat/cross-text-connections?set=nonlinear-functions',
   'Linear equations in one variable': '/sat/cross-text-connections?set=linear-equations-one-variable',
+  'Linear equations in two variables': '/sat/cross-text-connections?set=linear-equations-two-variables',
 };
 
 const sections = [

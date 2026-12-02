@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 218" font-family="system-ui, sans-serif" font-size="13">
+  <path d="M35 154H183V200H35Z" fill="#e4f1e9"/>
+  <path d="M35 154H333M183 200V22" fill="none" stroke="#62574e" stroke-width="1.5"/>
+  <path d="M57 176.5L295 100" fill="none" stroke="#245b4d" stroke-width="3"/>
+  <path d="M169 28L295 190" fill="none" stroke="#a65533" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <g fill="#245b4d">
+    <circle cx="127" cy="154" r="3.5"/>
+    <circle cx="183" cy="136" r="3.5"/>
+    <circle cx="71" cy="172" r="3.5"/>
+    <text x="84" y="143">(−4, 0)</text>
+    <text x="188" y="130">(0, 1)</text>
+    <text x="77" y="187">(−8, −1)</text>
+    <text x="286" y="91">k = −2</text>
+  </g>
+  <g fill="#894329">
+    <circle cx="183" cy="46" r="3.5"/>
+    <text x="193" y="47">(0, 6)</text>
+    <text x="298" y="191">k = 3</text>
+  </g>
+  <g fill="#483d36">
+    <circle cx="239" cy="118" r="4"/>
+    <text x="249" y="117">(4, 2)</text>
+    <text x="338" y="159">x</text>
+    <text x="177" y="17">y</text>
+    <text x="46" y="197">III</text>
+  </g>
+</svg>
