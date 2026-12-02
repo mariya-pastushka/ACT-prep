@@ -3,6 +3,7 @@ export default {
  images: {unoptimized: true},
  async rewrites() {
   return [
+   {source: '/nish', destination: '/nish/index.html'},
    {source: '/sat', destination: '/sat/index.html'},
    {source: '/sat/resources', destination: '/sat/resources.html'},
    {source: '/sat/mockingjay', destination: '/sat/mockingjay.html'},

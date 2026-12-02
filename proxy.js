@@ -11,5 +11,5 @@ export function proxy(request) {
 }
 
 export const config = {
- matcher: ['/', '/lessons/:path*', '/sat/:path*'],
+ matcher: ['/', '/lessons/:path*', '/sat/:path*', '/nish/:path*'],
 };
