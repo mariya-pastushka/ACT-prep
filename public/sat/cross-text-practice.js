@@ -10,6 +10,7 @@ const practiceSets = new Map([
   ['linear-equations-one-variable', { title: 'Linear equations in one variable', isMath: true, load: () => import('./linear-equations-one-variable-questions.js') }],
   ['linear-equations-two-variables', { title: 'Linear equations in two variables', isMath: true, load: () => import('./linear-equations-two-variables-questions.js') }],
   ['linear-functions', { title: 'Linear functions', isMath: true, load: () => import('./linear-functions-questions.js') }],
+  ['evaluating-statistical-claims', { title: 'Evaluating statistical claims: observational studies and experiments', isMath: true, load: () => import('./evaluating-statistical-claims-questions.js') }],
 ]);
 const requestedSet = new URLSearchParams(window.location.search).get('set');
 const setName = practiceSets.has(requestedSet) ? requestedSet : 'cross-text-connections';
@@ -372,7 +373,9 @@ function renderQuestion() {
   eliminateMode = false;
   selection = undefined;
   ui.number.textContent = state.current;
-  ui.difficulty.textContent = question().difficulty;
+  const { difficulty } = question();
+  ui.difficulty.textContent = difficulty ?? '';
+  ui.difficulty.hidden = !difficulty;
   renderQuestionContext(question().table);
   renderContent(ui.prompt, question().prompt);
   ui['question-notes'].value = response().notes ?? '';
