@@ -7,6 +7,7 @@ const practiceLinks = {
   'Equivalent expressions': '/sat/cross-text-connections?set=equivalent-expressions',
   'Nonlinear equations in one variable and systems of equations': '/sat/cross-text-connections?set=nonlinear-equations',
   'Nonlinear functions': '/sat/cross-text-connections?set=nonlinear-functions',
+  'Linear equations in one variable': '/sat/cross-text-connections?set=linear-equations-one-variable',
 };
 
 const sections = [

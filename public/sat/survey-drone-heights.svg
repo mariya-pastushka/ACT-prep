@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 234" font-family="system-ui, sans-serif" font-size="14">
+  <path d="M64 37V194H350" fill="none" stroke="#483d36" stroke-width="1.5"/>
+  <path d="M64 89H280V194" fill="none" stroke="#746b65" stroke-dasharray="4 4"/>
+  <path d="M64 170L328 71" fill="none" stroke="#315f57" stroke-width="3"/>
+  <path d="M64 62L328 95" fill="none" stroke="#975034" stroke-width="3"/>
+  <circle cx="280" cy="89" r="4.5" fill="#483d36"/>
+  <g fill="#483d36">
+    <text x="64" y="24">Высота, м</text>
+    <text x="350" y="229" text-anchor="end">Время, с</text>
+    <text x="55" y="198" text-anchor="end">0</text>
+    <text x="55" y="175" text-anchor="end">12</text>
+    <text x="55" y="94" text-anchor="end">52,5</text>
+    <text x="55" y="67" text-anchor="end">66</text>
+    <text x="280" y="214" text-anchor="middle">9</text>
+  </g>
+  <text x="146" y="150" fill="#315f57">Первый дрон</text>
+  <text x="116" y="59" fill="#975034">Второй дрон</text>
+</svg>

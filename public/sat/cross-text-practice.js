@@ -7,6 +7,7 @@ const practiceSets = new Map([
   ['equivalent-expressions', { title: 'Equivalent expressions', isMath: true, load: () => import('./equivalent-expressions-questions.js') }],
   ['nonlinear-equations', { title: 'Nonlinear equations in one variable and systems of equations', isMath: true, load: () => import('./nonlinear-equations-questions.js') }],
   ['nonlinear-functions', { title: 'Nonlinear functions', isMath: true, load: () => import('./nonlinear-functions-questions.js') }],
+  ['linear-equations-one-variable', { title: 'Linear equations in one variable', isMath: true, load: () => import('./linear-equations-one-variable-questions.js') }],
 ]);
 const requestedSet = new URLSearchParams(window.location.search).get('set');
 const setName = practiceSets.has(requestedSet) ? requestedSet : 'cross-text-connections';
@@ -59,7 +60,9 @@ function hasAnswer(item, work) {
 }
 
 function isCorrect(item, work) {
-  return isNumeric(item) ? readNumber(work?.selected) === item.answer : work?.selected === item.answer;
+  if (!isNumeric(item)) return work?.selected === item.answer;
+  const value = readNumber(work?.selected);
+  return value === item.answer || Boolean(item.decimalAnswers?.includes(value));
 }
 
 function elapsedMilliseconds() {
@@ -285,7 +288,7 @@ function updateAnswerControls() {
   ui.eliminate.disabled = Boolean(checked);
   ui.feedback.textContent = !checked ? '' : correct
     ? 'Correct.'
-    : `Incorrect. Correct answer: ${question().answer}.`;
+    : `Incorrect. Correct answer: ${item.answerLabel ?? item.answer}.`;
   ui.feedback.dataset.result = !checked ? '' : correct ? 'correct' : 'missed';
 }
 
@@ -325,8 +328,8 @@ function toggleFlag() {
 }
 
 function renderExplanation() {
-  const { answer, strategy, explanations, steps, figure } = question();
-  const heading = element('h3', `Разбор · правильный ответ ${answer}`);
+  const { answer, answerLabel = answer, strategy, explanations, steps, figure } = question();
+  const heading = element('h3', `Разбор · правильный ответ ${answerLabel}`);
   heading.id = 'explanation-title';
   if (steps) {
     const list = element('ol', undefined, 'math-steps');
