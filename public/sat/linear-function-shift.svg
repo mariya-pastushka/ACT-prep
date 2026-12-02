@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 229" font-family="system-ui, sans-serif" font-size="13">
+  <path d="M35 175H340M133 211V21" fill="none" stroke="#62574e" stroke-width="1.5"/>
+  <path d="M58 31L308 191" fill="none" stroke="#245b4d" stroke-width="3"/>
+  <path d="M58 95L233 207" fill="none" stroke="#a65533" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M83 111H183" fill="none" stroke="#62574e" stroke-dasharray="3 4"/>
+  <g fill="#245b4d">
+    <circle cx="133" cy="79" r="4"/>
+    <circle cx="183" cy="111" r="4"/>
+    <circle cx="283" cy="175" r="4"/>
+    <text x="65" y="28">y = f(x)</text>
+    <text x="144" y="75">(0, 12)</text>
+    <text x="194" y="106">(2, 8)</text>
+    <text x="282" y="162">(6, 0)</text>
+  </g>
+  <g fill="#894329">
+    <circle cx="83" cy="111" r="4"/>
+    <text x="37" y="130">(−2, 8)</text>
+    <text x="220" y="220">y = f(x + 4)</text>
+  </g>
+  <g fill="#483d36">
+    <text x="345" y="180">x</text>
+    <text x="126" y="16">y</text>
+  </g>
+</svg>

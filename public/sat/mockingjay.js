@@ -9,6 +9,7 @@ const practiceLinks = {
   'Nonlinear functions': '/sat/cross-text-connections?set=nonlinear-functions',
   'Linear equations in one variable': '/sat/cross-text-connections?set=linear-equations-one-variable',
   'Linear equations in two variables': '/sat/cross-text-connections?set=linear-equations-two-variables',
+  'Linear functions': '/sat/cross-text-connections?set=linear-functions',
 };
 
 const sections = [
