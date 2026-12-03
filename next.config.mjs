@@ -4,6 +4,7 @@ export default {
  async rewrites() {
   return [
    {source: '/nish', destination: '/nish/index.html'},
+   {source: '/nish/practice', destination: '/nish/practice.html'},
    {source: '/sat', destination: '/sat/index.html'},
    {source: '/sat/resources', destination: '/sat/resources.html'},
    {source: '/sat/mockingjay', destination: '/sat/mockingjay.html'},

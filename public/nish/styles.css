@@ -72,6 +72,14 @@ em { color: var(--berry); font-style: normal; }
 .enrollment h2, .calculator h2 { font-size: 1.65rem; letter-spacing: -.045em; }
 .enrollment p { max-width: 69ch; }
 .enrollment .button { flex-shrink: 0; }
+.prep-island { margin-top: clamp(30px, 5vw, 62px); padding: clamp(22px, 4vw, 42px); border-radius: 17px; background: var(--mint); }
+.prep-heading h2 { margin-bottom: .2em; }
+.prep-heading > p:last-child { color: var(--muted); }
+.prep-subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: .7rem; padding: 0; margin: 1.3rem 0 0; list-style: none; }
+.prep-subjects a { display: block; height: 100%; padding: .85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; }
+.prep-subjects a:hover { border-color: var(--berry); }
+.prep-subjects strong { display: block; color: var(--ink); }
+.prep-subjects span { display: block; margin-top: .28rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
 .section { margin-block: clamp(58px, 8vw, 108px); }
 .days, .score-grid, .thresholds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .day { padding: clamp(22px, 3.25vw, 38px); border-radius: 16px; background: var(--mint); }
