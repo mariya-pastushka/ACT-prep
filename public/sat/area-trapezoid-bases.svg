@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 196" font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+  <path d="M115 48H247L300 148H69Z" fill="#e2f0e6" stroke="#245b4d" stroke-width="2.5"/>
+  <path d="M115 48V148" stroke="#985136" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M115 134H129V148" fill="none" stroke="#985136" stroke-width="1.5"/>
+  <text x="181" y="34" fill="#245b4d">8 дюймов</text>
+  <text x="185" y="173" fill="#245b4d">14 дюймов</text>
+  <text x="164" y="106" fill="#985136">5 дюймов</text>
+</svg>

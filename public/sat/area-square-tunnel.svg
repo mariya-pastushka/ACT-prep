@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 191" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+  <g fill="#483d36" font-weight="600">
+    <text x="84" y="22">Вид на грань</text>
+    <text x="258" y="22">Продольное сечение</text>
+  </g>
+  <rect x="29" y="39" width="110" height="110" fill="#faf0e8" stroke="#985136" stroke-width="2"/>
+  <rect x="73" y="83" width="22" height="22" fill="white" stroke="#245b4d" stroke-width="2"/>
+  <g fill="#faf0e8" stroke="#985136" stroke-width="2">
+    <path d="M203 39H313V83H203Z"/>
+    <path d="M203 105H313V149H203Z"/>
+  </g>
+  <path d="M203 83H313M203 105H313" fill="none" stroke="#245b4d" stroke-width="3"/>
+  <g fill="#483d36">
+    <text x="84" y="170">Проём 2 × 2 см</text>
+    <text x="258" y="170">Длина канала 10 см</text>
+    <text x="258" y="99" fill="#245b4d">Сквозной канал</text>
+  </g>
+</svg>

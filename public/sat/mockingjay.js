@@ -12,6 +12,7 @@ const practiceLinks = {
   'Linear functions': '/sat/cross-text-connections?set=linear-functions',
   'Linear inequalities in one or two variables': '/sat/cross-text-connections?set=linear-inequalities',
   'Systems of two linear equations in two variables': '/sat/cross-text-connections?set=systems-of-linear-equations',
+  'Area and volume': '/sat/cross-text-connections?set=area-and-volume',
   'Evaluating statistical claims: observational studies and experiments': '/sat/cross-text-connections?set=evaluating-statistical-claims',
 };
 
