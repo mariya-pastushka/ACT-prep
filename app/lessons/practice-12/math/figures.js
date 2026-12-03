@@ -25,12 +25,12 @@ const balances = {
 
 function Balance({label, solved}) {
  const projected = balances[label].map((balance, month)=>[91+month*23,166-balance*.82]);
- return <svg viewBox="0 0 305 204" role="img" aria-label={solved ? 'Начальный баланс положительный, затем равные подъёмы и одно падение' : 'Balance graph ' + label}>
-  <path d="M15 166H294M91 194V24" className={css.axis}/>
-  <polyline points={projected.map(point=>point.join(',')).join(' ')} className={css.ink}/>
-  {projected.map(([x,y])=><circle key={x} cx={x} cy={y} r="3.8" fill="currentColor"/>)}
+ return <svg width="305" height="204" viewBox="0 0 305 204" role="img" aria-label={solved ? 'Начальный баланс положительный, затем равные подъёмы и одно падение' : 'Balance graph ' + label}>
+  <path d="M15 166H294M91 194V24" fill="none" stroke="#766881" strokeWidth="1.5"/>
+  <polyline points={projected.map(point=>point.join(',')).join(' ')} fill="none" stroke="#43334e" strokeWidth="2.5" strokeLinejoin="round"/>
+  {projected.map(([x,y])=><circle key={x} cx={x} cy={y} r="3.8" fill="#43334e"/>)}
   {solved && <>
-   <path d="M137 112L160 132" className={css.highlight}/>
+   <path d={`M${projected[2].join(' ')}L${projected[3].join(' ')}`} className={css.highlight}/>
    <text x="142" y="101" className={css.small}>снятие</text>
    <text x="82" y="135" textAnchor="end" className={css.small}>$1 000</text>
    <text x="292" y="188" textAnchor="end" className={css.small}>месяцы</text>
