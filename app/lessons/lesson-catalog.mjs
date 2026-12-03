@@ -19,4 +19,10 @@ export const practices = [...totals.map((total, index) => {
  href: '/lessons/practice-12',
  markKey: '/lessons/practice-12/math',
  description: subjects + ' · 51 questions',
+}, {
+ number: 13,
+ label: 'Practice 13',
+ href: '/lessons/practice-13',
+ description: 'Mathematics · 15 questions',
+ sections: ['/math'],
 }];
