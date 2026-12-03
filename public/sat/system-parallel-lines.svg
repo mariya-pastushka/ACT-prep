@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 212" font-family="system-ui, sans-serif" font-size="15">
+  <defs><clipPath id="plot"><rect x="28" y="19" width="304" height="163"/></clipPath></defs>
+  <path d="M28 97H332M118 182V19" fill="none" stroke="#62574e" stroke-width="1.5"/>
+  <g clip-path="url(#plot)" fill="none" stroke-width="2.8">
+    <path d="M70 202L238 -60.5" stroke="#245b4d"/>
+    <path d="M70 239.5L238 -23" stroke="#985136"/>
+  </g>
+  <g fill="#483d36">
+    <text x="338" y="102">x</text>
+    <text x="112" y="15">y</text>
+    <text x="103" y="92">0</text>
+  </g>
+  <g fill="#245b4d">
+    <circle cx="118" cy="127" r="3.5"/>
+    <text x="42" y="125">(0, −2)</text>
+    <path d="M29 199H51" fill="none" stroke="#245b4d" stroke-width="2.8"/>
+    <text x="59" y="204">5x − 2y = 4</text>
+  </g>
+  <g fill="#985136">
+    <circle cx="118" cy="164.5" r="3.5"/>
+    <text x="127" y="173">(0; −4,5)</text>
+    <path d="M197 199H219" fill="none" stroke="#985136" stroke-width="2.8"/>
+    <text x="227" y="204">5x − 2y = 9</text>
+  </g>
+</svg>
