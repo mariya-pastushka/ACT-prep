@@ -10,6 +10,7 @@ const practiceSets = new Map([
   ['linear-equations-one-variable', { title: 'Linear equations in one variable', isMath: true, load: () => import('./linear-equations-one-variable-questions.js') }],
   ['linear-equations-two-variables', { title: 'Linear equations in two variables', isMath: true, load: () => import('./linear-equations-two-variables-questions.js') }],
   ['linear-functions', { title: 'Linear functions', isMath: true, load: () => import('./linear-functions-questions.js') }],
+  ['linear-inequalities', { title: 'Linear inequalities in one or two variables', isMath: true, load: () => import('./linear-inequalities-questions.js') }],
   ['evaluating-statistical-claims', { title: 'Evaluating statistical claims: observational studies and experiments', isMath: true, load: () => import('./evaluating-statistical-claims-questions.js') }],
 ]);
 const requestedSet = new URLSearchParams(window.location.search).get('set');

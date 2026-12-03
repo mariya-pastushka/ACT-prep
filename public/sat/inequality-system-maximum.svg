@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 220" font-family="system-ui, sans-serif" font-size="14">
+  <defs><clipPath id="plot"><rect x="34" y="22" width="285" height="180"/></clipPath></defs>
+  <g clip-path="url(#plot)">
+    <path d="M34 -63L194 97L34 257Z" fill="#e2f0e6"/>
+    <path d="M34 177H319M74 22V202" fill="none" stroke="#62574e" stroke-width="1.4"/>
+    <path d="M34 -63L314 217" fill="none" stroke="#245b4d" stroke-width="2.5"/>
+    <path d="M34 257L314 -23" fill="none" stroke="#8e482e" stroke-width="2.5"/>
+  </g>
+  <circle cx="194" cy="97" r="5" fill="#275044" stroke="white" stroke-width="1.5"/>
+  <g fill="#483d36">
+    <text x="326" y="182">x</text>
+    <text x="69" y="19">y</text>
+    <text x="199" y="116">(6, 4)</text>
+  </g>
+  <text x="225" y="163" fill="#245b4d">y = 10 − x</text>
+  <text x="247" y="39" fill="#8e482e">y = x − 2</text>
+  <text x="92" y="102" fill="#245b4d">Решения</text>
+</svg>

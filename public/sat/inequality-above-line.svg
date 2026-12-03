@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 223" font-family="system-ui, sans-serif" font-size="14">
+  <defs><clipPath id="plot"><rect x="33" y="26" width="297" height="172"/></clipPath></defs>
+  <g clip-path="url(#plot)">
+    <path d="M33 26H330V-30L33 240Z" fill="#e2f0e6"/>
+    <path d="M33 120H330M99 26V198" fill="none" stroke="#62574e" stroke-width="1.4"/>
+    <path d="M33 240L330 -30" fill="none" stroke="#245b4d" stroke-width="2.5"/>
+  </g>
+  <g fill="#245b4d">
+    <circle cx="99" cy="180" r="4"/>
+    <circle cx="231" cy="60" r="4"/>
+    <text x="108" y="189">(0, −3)</text>
+    <text x="241" y="61">(4, 3)</text>
+    <text x="119" y="61">Решения</text>
+  </g>
+  <g fill="#483d36">
+    <text x="337" y="125">x</text>
+    <text x="94" y="20">y</text>
+  </g>
+</svg>

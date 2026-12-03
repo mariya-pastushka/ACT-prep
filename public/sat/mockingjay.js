@@ -10,6 +10,7 @@ const practiceLinks = {
   'Linear equations in one variable': '/sat/cross-text-connections?set=linear-equations-one-variable',
   'Linear equations in two variables': '/sat/cross-text-connections?set=linear-equations-two-variables',
   'Linear functions': '/sat/cross-text-connections?set=linear-functions',
+  'Linear inequalities in one or two variables': '/sat/cross-text-connections?set=linear-inequalities',
   'Evaluating statistical claims: observational studies and experiments': '/sat/cross-text-connections?set=evaluating-statistical-claims',
 };
 

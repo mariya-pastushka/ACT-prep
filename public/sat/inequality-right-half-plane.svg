@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 206" font-family="system-ui, sans-serif" font-size="15">
+  <rect x="96" y="25" width="229" height="151" fill="#e2f0e6"/>
+  <path d="M30 108H331M164 176V21" fill="none" stroke="#62574e" stroke-width="1.5"/>
+  <path d="M96 25V176" fill="none" stroke="#245b4d" stroke-width="2.7" stroke-dasharray="6 5"/>
+  <g fill="#483d36">
+    <text x="337" y="113">x</text>
+    <text x="159" y="17">y</text>
+    <text x="171" y="129">0</text>
+    <text x="96" y="130" text-anchor="middle">−2</text>
+  </g>
+  <g fill="#245b4d">
+    <text x="87" y="195" text-anchor="middle">x = −2</text>
+    <text x="234" y="74" text-anchor="middle">x &gt; −2</text>
+  </g>
+</svg>

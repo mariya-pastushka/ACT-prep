@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 229" font-family="system-ui, sans-serif" font-size="14">
+  <defs><clipPath id="plot"><rect x="42" y="27" width="294" height="165"/></clipPath></defs>
+  <g clip-path="url(#plot)">
+    <rect x="196" y="27" width="140" height="165" fill="#f7eee7"/>
+    <path d="M42 97.2L196 128L42 251.2Z" fill="#e2f0e6"/>
+    <path d="M42 170H336M56 192V27" fill="none" stroke="#62574e" stroke-width="1.4"/>
+    <path d="M196 27V192" fill="none" stroke="#7d604f" stroke-width="1.5"/>
+    <path d="M42 251.2L336 16" fill="none" stroke="#8e482e" stroke-width="2.5"/>
+    <path d="M42 97.2L336 156" fill="none" stroke="#245b4d" stroke-width="2.5"/>
+  </g>
+  <circle cx="196" cy="128" r="5" fill="#275044" stroke="white" stroke-width="1.5"/>
+  <g fill="#483d36">
+    <text x="343" y="175">x</text>
+    <text x="51" y="22">y</text>
+    <text x="200" y="73">x ≥ 4</text>
+    <text x="205" y="119">(4, 3)</text>
+    <text x="196" y="211" text-anchor="middle">x = 4</text>
+  </g>
+  <text x="91" y="89" fill="#245b4d">y = −x/2 + 5</text>
+  <text x="248" y="53" fill="#8e482e">y = 2x − 5</text>
+</svg>
