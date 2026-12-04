@@ -1,5 +1,7 @@
 (() => {
   const modules = window.toeflReading;
+  const support = window.toeflReadingSupport;
+  const clozeWordPattern = /([a-z]+)\[([a-z]+)\]/gi;
   const screens = modules.flatMap(({ number, screens }) =>
     screens.map(screen => ({ ...screen, module: number })),
   );
@@ -40,12 +42,13 @@
     updateProgress();
   }
 
-  function renderCloze({ start, text }) {
+  function renderCloze(screen) {
+    const { start, text } = screen;
     const card = element('article', '', 'card cloze-card');
     const paragraph = element('p');
     let cursor = 0;
     let number = start;
-    for (const match of text.matchAll(/([a-z]+)\[([a-z]+)\]/gi)) {
+    for (const match of text.matchAll(clozeWordPattern)) {
       const [pattern, prefix, suffix] = match;
       const questionNumber = number++;
       paragraph.append(text.slice(cursor, match.index));
@@ -68,11 +71,12 @@
       cursor = match.index + pattern.length;
     }
     paragraph.append(text.slice(cursor));
-    card.append(element('h2', 'Fill in the missing letters in the paragraph.'), paragraph);
+    card.append(element('h2', 'Fill in the missing letters in the paragraph.'), paragraph, renderSolutions(screen));
     return card;
   }
 
-  function renderChoice({ start, passage, prompt, options }) {
+  function renderChoice(screen) {
+    const { start, passage, prompt, options } = screen;
     const layout = element('div', '', 'exercise-grid');
     const question = element('div', '', 'card answer-form');
     const fieldset = element('fieldset');
@@ -92,7 +96,7 @@
       label.append(input, element('b', letter), element('span', option));
       fieldset.append(label);
     });
-    question.append(fieldset);
+    question.append(fieldset, renderSolutions(screen));
     layout.append(renderPassage(passage), question);
     return layout;
   }
@@ -141,6 +145,78 @@
     return container;
   }
 
+  function answerDetails(screen) {
+    if (screen.options) {
+      const key = screen.keys[0];
+      return [{
+        english: key + '. ' + screen.options['ABCD'.indexOf(key)],
+        russian: support.choices[screen.start],
+        explanation: screen.explanation,
+      }];
+    }
+    const words = support.cloze[screen.start].words;
+    return Array.from(screen.text.matchAll(clozeWordPattern), ([, prefix, suffix], index) => {
+      const [russian, explanation] = words[index];
+      return { english: prefix + suffix, suffix, russian, explanation };
+    });
+  }
+
+  function answerLine(label, text, language) {
+    const line = element('p', label + ' ');
+    const value = element('span', text);
+    if (language) value.lang = language;
+    line.append(value);
+    return line;
+  }
+
+  function renderAnswer({ english, suffix, russian, explanation }) {
+    const block = element('div', '', 'answer-detail');
+    block.lang = 'ru';
+    if (suffix) block.append(answerLine('Буквы:', suffix, 'en'));
+    block.append(
+      answerLine(suffix ? 'Целое слово:' : 'Правильный ответ:', english, 'en'),
+      answerLine('Перевод:', russian),
+      element('p', explanation),
+    );
+    return block;
+  }
+
+  function renderSolutions(screen) {
+    const solutions = element('details', '', 'reading-solutions');
+    solutions.lang = 'ru';
+    const answers = answerDetails(screen);
+    const isCloze = Boolean(screen.text);
+    solutions.append(element('summary', isCloze ? 'Показать решения и перевод' : 'Показать решение'));
+    if (!isCloze) {
+      solutions.append(renderAnswer(answers[0]));
+      return solutions;
+    }
+
+    const words = element('ol', '', 'word-solutions');
+    words.start = screen.start;
+    for (const answer of answers) {
+      const item = element('li');
+      item.append(renderAnswer(answer));
+      words.append(item);
+    }
+    const passage = element('details', '', 'completed-passage');
+    const english = element('p');
+    english.lang = 'en';
+    let cursor = 0;
+    for (const match of screen.text.matchAll(/\[([a-z]+)\]/gi)) {
+      english.append(screen.text.slice(cursor, match.index), element('strong', match[1]));
+      cursor = match.index + match[0].length;
+    }
+    english.append(screen.text.slice(cursor));
+    passage.append(
+      element('summary', 'Весь текст с ответами и переводом'),
+      english,
+      element('p', support.cloze[screen.start].translation),
+    );
+    solutions.append(words, passage);
+    return solutions;
+  }
+
   function openScreen(index) {
     current = index;
     reading.hidden = false;
@@ -154,7 +230,7 @@
     let correct = 0;
     let unanswered = 0;
     for (const screen of screens) {
-      const words = screen.text ? [...screen.text.matchAll(/([a-z]+)\[([a-z]+)\]/gi)] : [];
+      const solutions = answerDetails(screen);
       screen.keys.forEach((key, index) => {
         const number = screen.start + index;
         const response = responses.get(number)?.trim() ?? '';
@@ -164,14 +240,8 @@
         const status = matches ? 'верно' : response ? 'неверно' : 'без ответа';
         const detail = element('details');
         detail.append(element('summary', 'Вопрос ' + number + ' · ' + status));
-        const expected = screen.options ? key + '. ' + screen.options['ABCD'.indexOf(key)] : words[index][1] + key;
-        const answer = element('span', expected);
-        answer.lang = 'en';
-        const line = element('p', 'Правильный ответ: ');
-        line.append(answer);
-        detail.append(line);
-        if (response) detail.append(element('p', 'Твой ответ: ' + response));
-        if (screen.explanation) detail.append(element('p', screen.explanation));
+        if (response) detail.append(answerLine('Твой ответ:', response, 'en'));
+        detail.append(renderAnswer(solutions[index]));
         review.append(detail);
       });
     }
