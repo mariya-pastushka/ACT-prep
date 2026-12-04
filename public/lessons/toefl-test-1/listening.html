@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>TOEFL Practice · Test 1 Listening</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./listening-data.js"></script>
+  <script defer src="./listening.js"></script>
+</head>
+<body>
+  <a class="skip" href="#track-title">Skip to listening track</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="./index.html" class="brand">TOEFL <span>Practice</span></a>
+      <nav class="test-sections" aria-label="Test sections">
+        <a href="./index.html">Reading</a>
+        <a href="./listening.html" aria-current="page">Listening</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Listening</h1>
+        <p id="test-count">Test 1 · Module 1</p>
+      </div>
+      <label id="track-picker">Go to track <select id="track-select"></select></label>
+    </div>
+    <p class="listening-source">Original TOEFL iBT–style practice. Play each recording, then answer the questions. Use the transcript to review.</p>
+    <p class="audio-error" id="load-error" role="alert" hidden>The listening questions could not be loaded. Try refreshing the page.</p>
+    <div id="listening-exercise" hidden>
+      <div class="progress-row">
+        <p id="track-position"></p>
+        <p id="listening-answered"></p>
+      </div>
+      <progress id="listening-progress" value="0" aria-label="Questions answered"></progress>
+      <div class="exercise-grid">
+        <article class="card passage">
+          <h2 id="track-title" tabindex="-1"></h2>
+          <audio id="listening-audio" controls preload="none" aria-labelledby="track-title"></audio>
+          <p id="audio-error" class="audio-error" hidden>Audio could not load. <a id="audio-file" href="./listening-audio/">Open the audio file directly</a>.</p>
+          <details class="listening-notes" id="listening-notes">
+            <summary>Transcript</summary>
+            <div id="track-notes"></div>
+          </details>
+        </article>
+        <form class="card answer-form" id="listening-questions"></form>
+      </div>
+      <div class="controls">
+        <button id="listening-back" type="button">Back</button>
+        <button id="listening-next" class="primary" type="button">Next track</button>
+      </div>
+    </div>
+    <section id="listening-results" lang="ru" hidden aria-labelledby="listening-result-title">
+      <h2 id="listening-result-title" tabindex="-1">Результат Listening</h2>
+      <p id="listening-summary"></p>
+      <button id="listening-review" type="button">Вернуться к заданиям</button>
+      <button id="listening-restart" type="button">Начать заново</button>
+      <div id="answers"></div>
+    </section>
+    <noscript>Enable JavaScript to take this Listening practice test.</noscript>
+  </main>
+</body>
+</html>
