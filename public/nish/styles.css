@@ -134,6 +134,7 @@ td { font-variant-numeric: tabular-nums; }
 @media (max-width: 620px) {
   .nav { flex-wrap: wrap; padding-block: .9rem; gap: .65rem; }
   .nav nav:first-of-type { order: 1; width: 100%; }
+  .exams a { padding-inline: .6rem; }
   .hero, .days { grid-template-columns: 1fr; }
   .hero-art { min-height: 295px; }
   .enrollment, .footer { align-items: flex-start; flex-direction: column; }
