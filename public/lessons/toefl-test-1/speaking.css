@@ -1,0 +1,15 @@
+.speaking-wrap { max-width: 980px; }
+.recording-privacy { margin: .95rem 0 1.4rem; color: var(--muted); }
+.mode-card { max-width: 710px; }
+.mode-buttons, .task-top, .speaking-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; }
+.mode-card p { color: var(--muted); margin-top: 1rem; }
+.task-top { justify-content: space-between; margin-bottom: .8rem; }
+.task-top p { margin: 0; font-weight: 700; }
+.speaking-status { justify-content: space-between; min-height: 3rem; margin: .8rem 0; padding: .5rem .7rem; background: var(--paper); border-radius: 9px; }
+#speaking-timer { color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; }
+#active-mode, #no-response { color: var(--muted); }
+.notice { color: #8a2847; }
+.recording-card audio { width: 100%; }
+#speaking-review-list { padding-left: 1.6rem; }
+#speaking-review-list li { padding: .25rem 0 .5rem; }
+#speaking-review-list button { font-weight: 550; text-align: left; }

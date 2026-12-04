@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>TOEFL Practice · Test 1 Speaking</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./speaking.css">
+  <script defer src="./speaking-data.js"></script>
+  <script defer src="./speaking-storage.js"></script>
+  <script defer src="./speaking.js"></script>
+</head>
+<body>
+  <a class="skip" href="#speaking-main">К заданиям</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="./index.html" class="brand" lang="en">TOEFL <span>Practice</span></a>
+      <nav class="test-sections" aria-label="Разделы теста" lang="en">
+        <a href="./index.html">Reading</a>
+        <a href="./listening.html">Listening</a>
+        <a href="./speaking.html" aria-current="page">Speaking</a>
+      </nav>
+    </div>
+  </header>
+  <main id="speaking-main" class="wrap speaking-wrap">
+    <div class="intro">
+      <div>
+        <h1 lang="en">Speaking</h1>
+        <p>Test 1 · 7 повторений и 4 вопроса интервью</p>
+      </div>
+    </div>
+    <p class="recording-privacy">Для записи понадобится доступ к микрофону. Готовые ответы хранятся в этом браузере, на этом устройстве.</p>
+    <p id="speaking-load-error" class="notice" role="alert" hidden>Задания не загрузились. Обнови страницу и попробуй снова.</p>
+    <section id="speaking-mode" class="card mode-card" aria-labelledby="mode-title">
+      <h2 id="mode-title" tabindex="-1">Как будешь отвечать?</h2>
+      <div class="mode-buttons">
+        <button type="button" class="primary" data-prep="0" disabled>Сразу, как на экзамене</button>
+        <button type="button" data-prep="10" disabled>С 10 секундами подготовки</button>
+      </div>
+      <p>Отсчёт начинается после аудио. В обоих режимах можно вернуться к предыдущему заданию и перезаписать ответ.</p>
+    </section>
+    <section id="speaking-task" aria-labelledby="speaking-title" hidden>
+      <div class="task-top">
+        <p id="speaking-position"></p>
+        <button type="button" id="change-mode">Сменить режим</button>
+      </div>
+      <div class="exercise-grid">
+        <article class="card passage prompt-card">
+          <h2 id="speaking-title" lang="en" tabindex="-1"></h2>
+          <p id="speaking-theme"></p>
+          <p id="speaking-instruction"></p>
+          <p id="active-mode"></p>
+          <audio id="speaking-prompt" preload="none"></audio>
+          <div class="speaking-status">
+            <span id="speaking-stage" role="status"></span>
+            <span id="speaking-timer" aria-hidden="true"></span>
+          </div>
+          <button type="button" id="start-prompt" class="primary">Начать задание</button>
+          <button type="button" id="stop-recording" hidden>Закончить запись</button>
+          <p id="speaking-message" class="notice" role="status" hidden></p>
+        </article>
+        <article class="card recording-card">
+          <h2>Твой ответ</h2>
+          <p id="no-response">Здесь появится запись ответа.</p>
+          <div id="response-player" hidden>
+            <audio id="speaking-response" controls preload="metadata" aria-label="Запись твоего ответа"></audio>
+            <button type="button" id="delete-response">Удалить запись</button>
+            <details class="question-solutions" id="prompt-text">
+              <summary>Текст задания</summary>
+              <p id="speaking-transcript" lang="en"></p>
+            </details>
+          </div>
+        </article>
+      </div>
+      <div class="controls">
+        <button type="button" id="speaking-back">Назад</button>
+        <button type="button" class="primary" id="speaking-next">Дальше</button>
+      </div>
+    </section>
+    <section class="card" id="speaking-review" aria-labelledby="speaking-review-title" hidden>
+      <h2 id="speaking-review-title" tabindex="-1">Работа над ответами</h2>
+      <p id="speaking-summary"></p>
+      <ol id="speaking-review-list"></ol>
+      <button type="button" id="return-to-speaking">Вернуться к заданиям</button>
+    </section>
+    <noscript>Включи JavaScript, чтобы записывать ответы.</noscript>
+  </main>
+</body>
+</html>
