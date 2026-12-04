@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>TOEFL Practice · Test 1 Reading</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./reading.js"></script>
+  <script defer src="./lesson.js"></script>
+</head>
+<body>
+  <a class="skip" href="#exercise">Skip to exercise</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="./index.html" class="brand">TOEFL <span>Practice</span></a>
+      <span class="test-name">Test 1</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Reading</h1>
+        <p>Two modules · 50 questions</p>
+      </div>
+      <nav id="modules" aria-label="Reading modules">
+        <button type="button" data-module="1">Module 1</button>
+        <button type="button" data-module="2">Module 2</button>
+      </nav>
+    </div>
+    <div id="reading">
+      <div class="progress-row">
+        <p id="position"></p>
+        <p id="answered"></p>
+      </div>
+      <progress id="progress" max="50" value="0" aria-label="Questions answered"></progress>
+      <section id="exercise" tabindex="-1" aria-labelledby="position"></section>
+      <div class="controls">
+        <button id="back" type="button">Back</button>
+        <button id="next" class="primary" type="button">Next</button>
+      </div>
+    </div>
+    <section id="results" lang="ru" hidden aria-labelledby="result-title">
+      <h2 id="result-title" tabindex="-1">Результат Reading</h2>
+      <p id="summary"></p>
+      <button id="review" type="button">Вернуться к вопросам</button>
+      <button id="restart" type="button">Начать заново</button>
+      <div id="answers"></div>
+    </section>
+    <noscript>Enable JavaScript to take this Reading practice test.</noscript>
+  </main>
+</body>
+</html>
