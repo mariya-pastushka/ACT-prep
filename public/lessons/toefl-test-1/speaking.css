@@ -1,4 +1,6 @@
 .speaking-wrap { max-width: 980px; }
+.material-link { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--paper); font-weight: 700; text-decoration: none; }
+.material-link:hover { border-color: var(--accent); background: var(--wash); }
 .recording-privacy { margin: .95rem 0 1.4rem; color: var(--muted); }
 .mode-card { max-width: 710px; }
 .mode-buttons, .task-top, .speaking-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; }

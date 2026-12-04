@@ -1,0 +1,37 @@
+.material-hero { padding: clamp(20px, 5vw, 52px); background: var(--wash); }
+.material-hero h1 { margin: .25rem 0 .85rem; font-size: clamp(2rem, 6.5vw, 4.3rem); line-height: 1.05; letter-spacing: -.06em; }
+.material-hero > p { max-width: 63ch; }
+.material-kicker { color: var(--accent); font-weight: 750; }
+.material-nav { margin-top: 1.1rem; }
+.material-nav a { padding: .4rem .7rem; background: var(--paper); border: 1px solid var(--border); border-radius: 999px; text-decoration: none; font-size: .9rem; font-weight: 650; }
+.material-nav a:hover { border-color: var(--accent); }
+.material-section { margin-top: clamp(32px, 6vw, 70px); scroll-margin-top: 1rem; }
+.material-section > h2 { margin: 0 0 .5rem; font-size: clamp(1.6rem, 4vw, 2.45rem); line-height: 1.15; letter-spacing: -.04em; }
+.material-section > p { max-width: 75ch; margin: 0 0 1rem; color: var(--muted); }
+.material-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.material-grid h3, .speaking-drill h3 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.vocab-list { margin: .75rem 0 0; }
+.vocab-list dt, .phrase-list dt { font-weight: 750; color: var(--accent); }
+.vocab-list dd { margin: .12rem 0 .7rem; }
+.vocab-list dd span { display: block; color: var(--muted); }
+.material-tip { padding: .65rem .8rem; background: var(--wash); border-radius: 8px; }
+.material-example { margin-top: .6rem; padding-left: .65rem; border-left: 3px solid var(--border); font-weight: 650; }
+.phrase-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .55rem .85rem; }
+.phrase-list dd { margin: 0; }
+.model-list { display: grid; gap: .55rem; margin-top: 1rem; }
+.model-list details { padding: clamp(12px, 2vw, 20px); }
+.model-list summary { cursor: pointer; font-weight: 750; }
+.tense-item + .tense-item { margin-top: .65rem; padding-top: .65rem; border-top: 1px solid var(--border); }
+.tense-item label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 210px); align-items: center; gap: .4rem 1rem; }
+.tense-item select { min-width: 0; min-height: 44px; padding: .35rem .55rem; border: 1px solid var(--border); border-radius: 9px; font: inherit; color: var(--ink); background: var(--paper); }
+.tense-feedback { padding: .5rem .65rem; border-radius: 8px; background: var(--wash); }
+.tense-feedback strong { color: var(--accent); }
+.material-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+#tense-result { font-weight: 750; }
+.speaking-drill { margin-top: 1rem; }
+
+@media (max-width: 620px) {
+  .material-grid, .tense-item label { grid-template-columns: 1fr; }
+  .phrase-list { grid-template-columns: 1fr; gap: .12rem; }
+  .phrase-list dd:not(:last-child) { margin-bottom: .6rem; }
+}
