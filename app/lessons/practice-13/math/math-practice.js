@@ -9,7 +9,11 @@ const test = {
  title:'Practice 13',
  storageKey:'act-space-practice-13-math-v1',
  questions:mathQuestions,
- nav:[{label:'English',href:'/lessons/practice-13'},{label:'Mathematics',current:true}],
+ nav:[
+  {label:'English',href:'/lessons/practice-13'},
+  {label:'Mathematics',current:true},
+  {label:'Reading',href:'/lessons/practice-13/reading'},
+ ],
  instructions:'Choose one answer per question. Use the given values and diagrams.',
  intro:'После сдачи под каждым вопросом откроется решение на русском с правилом, вычислениями и проверкой.',
 };
