@@ -8,11 +8,12 @@
   let questionNumber = 0;
   const tracks = window.toeflListening.map(track => ({
     ...track,
-    questions: track.questions.map(([prompt, options, answer, explanation]) => ({
+    questions: track.questions.map(([prompt, options, answer, translation, explanation]) => ({
       number: ++questionNumber,
       prompt,
       options,
       answer,
+      translation,
       explanation,
     })),
   }));
@@ -42,7 +43,27 @@
     progress.value = responses.size;
   }
 
-  function renderQuestion({ number, prompt, options }) {
+  function answerLine(label, options, index) {
+    const line = element('p', label + ' ');
+    const option = element('span', 'ABCD'[index] + '. ' + options[index]);
+    option.lang = 'en';
+    line.append(option);
+    return line;
+  }
+
+  function renderExplanation({ options, answer, translation, explanation }) {
+    const block = element('div', '', 'answer-detail');
+    block.lang = 'ru';
+    block.append(
+      answerLine('Правильный ответ:', options, answer),
+      element('p', 'Перевод: ' + translation),
+      element('p', explanation),
+    );
+    return block;
+  }
+
+  function renderQuestion(question) {
+    const { number, prompt, options } = question;
     const fields = element('fieldset');
     fields.append(element('legend', number + '. ' + prompt));
     for (const [index, option] of options.entries()) {
@@ -58,6 +79,10 @@
       label.append(radio, element('b', 'ABCD'[index]), element('span', option));
       fields.append(label);
     }
+    const solution = element('details', '', 'question-solutions');
+    solution.lang = 'ru';
+    solution.append(element('summary', 'Показать решение'), renderExplanation(question));
+    fields.append(solution);
     return fields;
   }
 
@@ -96,7 +121,8 @@
   function finish() {
     audio.pause();
     let correct = 0;
-    const review = tracks.flatMap(track => track.questions.map(({ number, prompt, options, answer, explanation }) => {
+    const review = tracks.flatMap(track => track.questions.map(item => {
+      const { number, prompt, options, answer } = item;
       const given = responses.get(number);
       const isCorrect = given === answer;
       if (isCorrect) correct++;
@@ -104,18 +130,11 @@
       const detail = element('details');
       const question = element('p', prompt);
       question.lang = 'en';
-      const correctAnswer = element('span', 'ABCD'[answer] + '. ' + options[answer]);
-      correctAnswer.lang = 'en';
-      const line = element('p', 'Правильный ответ: ');
-      line.append(correctAnswer);
-      detail.append(element('summary', 'Вопрос ' + number + ' · ' + status), question, line, element('p', explanation));
+      detail.append(element('summary', 'Вопрос ' + number + ' · ' + status), question);
       if (given !== undefined && !isCorrect) {
-        const selected = element('span', 'ABCD'[given] + '. ' + options[given]);
-        selected.lang = 'en';
-        const selection = element('p', 'Твой ответ: ');
-        selection.append(selected);
-        detail.append(selection);
+        detail.append(answerLine('Твой ответ:', options, given));
       }
+      detail.append(renderExplanation(item));
       return detail;
     }));
     byId('listening-summary').textContent = correct + ' из ' + total + ' верно. Без ответа: ' + (total - responses.size) + '.';

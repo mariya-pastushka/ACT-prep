@@ -182,7 +182,7 @@
   }
 
   function renderSolutions(screen) {
-    const solutions = element('details', '', 'reading-solutions');
+    const solutions = element('details', '', 'question-solutions');
     solutions.lang = 'ru';
     const answers = answerDetails(screen);
     const isCloze = Boolean(screen.text);
