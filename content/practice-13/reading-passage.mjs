@@ -1,3 +1,5 @@
+import {paragraphTranslations} from './reading-translation.mjs';
+
 // Each newline corresponds to a printed line in the supplied passage.
 const printedParagraphs = [
  `I’m shivering in the air conditioning. I’ve never gotten
@@ -111,4 +113,5 @@ export const readingPassage = {
  sourceLines:lineGroups.flat(),
  lineRanges:lineGroups.map(lines => ({from:lines[0].number,to:lines.at(-1).number})),
  paragraphs:lineGroups.map(lines => lines.map(line => line.text + line.joinAfter).join('')),
+ paragraphTranslations,
 };

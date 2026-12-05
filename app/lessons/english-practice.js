@@ -143,6 +143,7 @@ export default function EnglishPractice({ test, splitReading = false }) {
     {practiceEnglish.paragraphs.map((paragraph, index) => {
       const range = practiceEnglish.lineRanges?.[index];
       const lines = range && practiceEnglish.sourceLines.filter(line => line.number >= range.from && line.number <= range.to);
+      const translation = practiceEnglish.paragraphTranslations?.[index];
       return <div key={index} id={`paragraph-${index + 1}`}>
         {numberParagraphs && <h3 className={local.paragraphNumber}>Paragraph {index + 1} <span>[{index + 1}]</span></h3>}
         {splitReading && lines ? <NumberedPassageParagraph lines={lines} />
@@ -151,6 +152,12 @@ export default function EnglishPractice({ test, splitReading = false }) {
             <p className={local.readingText}>{lines.map(line => <span key={line.number} id={`source-line-${line.number}`}
               tabIndex={-1} className={local.sourceLine} title={`Source line ${line.number}`}>{line.text}{line.joinAfter}</span>)}</p>
           </> : <PassageParagraph paragraph={paragraph} />}
+        {translation && (
+          <details className={readingLayout.paragraphTranslation} lang="ru">
+            <summary aria-label={`Перевод абзаца ${index + 1}`}>Перевод</summary>
+            <p>{translation}</p>
+          </details>
+        )}
         {insertions.filter(marker => marker.afterParagraph === index).map(marker => (
           <a key={marker.questionId} className={local.insertion} href={`#question-${marker.questionId}`}>{marker.label}</a>
         ))}
