@@ -1,0 +1,48 @@
+export const scienceLecture = [
+ {
+  title:'Read a reaction pathway one arrow at a time',
+  titleRu:'Читай цепочку по одной стрелке',
+  questions:[1,2,3],
+  ru:'У каждой стрелки есть исходное вещество перед ней, продукт после неё и фермент, который помогает реакции идти. По модели задачи при блоке шага накапливается вещество перед этой стрелкой. В Table 2 номер фермента читается напротив гена, а минус у гена обозначает повреждение.',
+  en:'Identify each arrow’s input and output. For a blocked step, the passage predicts a buildup of the input. Use the gene table to identify which enzyme is missing.',
+  exercise:'In a pathway P → Q → R, the first step works and the second is blocked. What builds up?',
+  exerciseRu:'В цепочке P → Q → R первый шаг работает, а второй заблокирован. Какое вещество накапливается?',
+  answer:'Q. It is the product of step 1 and the input to the blocked step 2.',
+  answerRu:'Q. Оно продолжает образовываться на первом шаге и не расходуется на втором.',
+ },
+ {
+  title:'Find the baseline and compare matching rows',
+  titleRu:'Найди контроль и сравни нужные ячейки',
+  questions:[4,5,6],
+  ru:'Строка без добавки показывает исходный результат. При поиске блокировки прочитай один столбец и найди границу между последней добавкой, которая не помогла, и первой, которая помогла. Затем найди эту пару веществ на схеме. Если вопрос задаёт условие для нескольких штаммов, сохраняй тот же набор столбцов при переходе на другую строку.',
+  en:'Use the no-supplement row as the baseline. To locate a block, find adjacent compounds that give different growth outcomes for the same strain.',
+  exercise:'An organism cannot use Q to reach R, but providing R lets it grow. Which arrow is blocked in P → Q → R?',
+  exerciseRu:'Добавка Q не помогает получить R, а с готовым R наблюдается рост. Какая стрелка в P → Q → R заблокирована?',
+  answer:'Q → R. Supplying the product bypasses that conversion.',
+  answerRu:'Q → R. Готовый продукт позволяет обойти именно это превращение.',
+ },
+ {
+  title:'Use the legend, units, and date together',
+  titleRu:'Сверяй легенду, единицы и дату',
+  questions:[7,8,9,10,11],
+  ru:'Для поиска пика веди взгляд по одному ряду. Для сравнения нескольких рядов замри на одной дате и сравни высоты. Чтобы проверить слово always (всегда), ищи хотя бы одну дату, на которой сравнение не выполняется. В этом задании Figure 1 второго текста показывает случаи на 1 000 человек, а Figure 2 — смерти на 1 000. Проверяй величину на оси y и год на оси x.',
+  en:'Use the legend to follow one series for a peak. Compare markers vertically for a fixed month. One counterexample defeats an “always” claim. Figure 1 counts cases and Figure 2 counts deaths.',
+  exercise:'A plot shows B = 31 and C = 33 on one date. Can B be higher than C on every date?',
+  exerciseRu:'На одной дате B = 31, а C = 33. Может ли B быть выше C на всех датах?',
+  answer:'No. That date alone contradicts the claim because 31 is less than 33.',
+  answerRu:'Нет. Достаточно этой даты: 31 меньше 33.',
+ },
+];
+
+export const scienceVocabulary = [
+ ['enzyme / catalyze','An enzyme helps a reaction proceed / to facilitate a reaction.','Фермент / катализировать, помогать реакции идти.'],
+ ['reactant / product','The input to a reaction / the output it forms.','Исходное вещество / продукт реакции.'],
+ ['pathway','A sequence in which one reaction’s output can feed the next.','Цепочка реакций, в которой продукт одного шага может стать исходным веществом следующего.'],
+ ['strain','A distinct variant or line within an organism, such as W–Z in the table.','Штамм, разновидность или линия организма.'],
+ ['BNS / supplement','Basic nutrition solution / a compound added to the solution.','Базовый питательный раствор / вещество, добавленное к нему.'],
+ ['control','A comparison condition. In Question 5, the baseline is plain BNS.','Контрольное условие для сравнения. В №5 это чистый BNS.'],
+ ['incidence','New cases in a defined population over a stated period.','Число новых случаев за период. На рисунке 1 показатели приведены на 1 000 человек.'],
+ ['mortality','A measure of deaths in a population during a stated period.','Смертность. На рисунке 2 приведено число смертей на 1 000 обследованных.'],
+ ['least / greatest','The smallest / largest value in the specified comparison.','Минимальное / максимальное значение в указанном сравнении.'],
+ ['inconsistent with','In conflict with a claim, such as a point that disproves an “always” statement.','Не согласуется с утверждением. Для «всегда» достаточно одного контрпримера.'],
+];

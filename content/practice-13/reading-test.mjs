@@ -17,6 +17,7 @@ export const readingTest = {
   {label:'English',href:'/lessons/practice-13'},
   {label:'Mathematics',href:'/lessons/practice-13/math'},
   {label:'Reading',current:true},
+  {label:'Science',href:'/lessons/practice-13/science'},
  ],
  instructions:'Read the passage and answer Questions 1–10. On desktop and tablet, scroll the passage and questions separately. After checking, select a line reference to highlight the evidence.',
  introNote:'После сдачи откроются объяснения на английском и подробные разборы на русском. Нажми на ссылку со строками, чтобы подсветить нужный отрывок.',

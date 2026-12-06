@@ -23,8 +23,8 @@ export const practices = [...totals.map((total, index) => {
  number: 13,
  label: 'Practice 13',
  href: '/lessons/practice-13',
- description: 'English + Mathematics + Reading · 40 questions',
- sections: ['', '/math', '/reading'],
+ description: subjects + ' · 51 questions',
+ sections: ['', '/math', '/reading', '/science'],
 }, {
  number: 14,
  label: 'Practice 14',
