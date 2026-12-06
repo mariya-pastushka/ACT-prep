@@ -9,6 +9,7 @@ export const englishTest = {
  nav:[
   {label:'English',current:true},
   {label:'Mathematics',href:'/lessons/practice-14/math'},
+  {label:'Reading',href:'/lessons/practice-14/reading'},
  ],
  passage,questions,evidenceRu,lecture,lectureRu,
  readingNotebook:vocabularyNotebook,
