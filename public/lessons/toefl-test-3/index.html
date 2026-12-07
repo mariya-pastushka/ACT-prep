@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f7f2">
+  <title>TOEFL · Урок 3 · Запоминание на слух</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./sentences.js"></script>
+  <script defer src="./trainer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К уроку</a>
+  <header class="masthead wrap">
+    <a class="brand" href="./index.html">TOEFL <span>Урок 3</span></a>
+    <nav class="site-nav" aria-label="Уроки TOEFL">
+      <a href="../toefl-test-1/index.html">Урок 1</a>
+      <a href="../toefl-test-2/index.html">Урок 2</a>
+      <a href="./index.html" aria-current="page">Урок 3</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="lesson-title">
+      <div>
+        <p class="eyebrow">TOEFL iBT · Урок 3</p>
+        <h1 id="lesson-title">Запоминание<br> <em>на слух</em></h1>
+        <p class="lead">Научись удерживать английское предложение целиком и повторять его в исходном порядке.</p>
+        <a href="#practice" class="button primary">К 30 упражнениям <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-example">
+        <h2>Три группы в одной фразе</h2>
+        <ul class="chunks sample" lang="en" aria-label="Пример смысловых групп">
+          <li>I'll meet you</li>
+          <li>by the library</li>
+          <li>after class.</li>
+        </ul>
+        <p>Кто и что сделает → где → когда</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="method-title">
+      <h2 id="method-title">Как удержать предложение</h2>
+      <div class="method-grid">
+        <article class="card">
+          <h3>Слушай группами</h3>
+          <p>Дослушай фразу до конца. Пока слушаешь, собери 2–4 смысловые группы: кто действует, что делает, где или когда. Например, <em lang="en">in front of the library</em> удобнее держать в памяти как одно место.</p>
+        </article>
+        <article class="card">
+          <h3>Сохраняй связки</h3>
+          <p>Лови слова <em lang="en">if, when, because</em>. Они подсказывают, как связаны части фразы. В коротких группах обращай внимание на артикли, предлоги и окончания. Они тоже входят в точный повтор.</p>
+        </article>
+        <article class="card">
+          <h3>Восстанавливай по порядку</h3>
+          <p>Сразу повтори вслух от первой группы до последней. Если потерялась концовка, дослушай фразу ещё раз, проверь последнюю группу, скрой разбор и повтори предложение целиком.</p>
+        </article>
+      </div>
+      <aside class="practice-tip">
+        <strong>Если фраза пока слишком длинная</strong>
+        <p>Сначала повтори её по группам с короткими паузами. Затем повтори одной фразой. На следующем упражнении снова начни с обычной скорости.</p>
+      </aside>
+    </section>
+
+    <section class="lesson-section" id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">Тренажёр</h2>
+      <p class="section-lead">Прослушай фразу и повтори вслух. Для точной сверки запиши её по памяти в поле или открой разбор после устной попытки.</p>
+      <p id="load-error" role="alert" hidden>Задания не загрузились. Обнови страницу и попробуй снова.</p>
+      <div id="trainer" hidden>
+        <nav class="levels" aria-label="Уровни сложности">
+          <button type="button" data-level-start="0"><strong>Лёгкие</strong><span>1–10 · Короткие фразы</span></button>
+          <button type="button" data-level-start="10"><strong>Средние</strong><span>11–20 · Больше деталей</span></button>
+          <button type="button" data-level-start="20"><strong>Сложные</strong><span>21–30 · Несколько частей</span></button>
+        </nav>
+        <div class="progress-line">
+          <label id="progress-label" for="lesson-progress">Разобрано 0 из 30</label>
+          <progress id="lesson-progress" value="0" max="30"></progress>
+        </div>
+        <article id="exercise" class="card exercise" aria-labelledby="exercise-title">
+          <div class="exercise-head">
+            <h3 id="exercise-title" tabindex="-1">Задание 1 из 30</h3>
+            <p id="level-label"></p>
+          </div>
+          <div class="audio-panel">
+            <audio id="prompt-audio" preload="none"></audio>
+            <div class="buttons">
+              <button type="button" class="primary" id="listen"><span aria-hidden="true">▶</span> Слушать</button>
+              <button type="button" id="slow">Медленнее</button>
+              <button type="button" id="stop" disabled>Остановить</button>
+            </div>
+            <p id="audio-status" role="status">Английская фраза прозвучит после нажатия.</p>
+          </div>
+          <label for="response">Предложение по памяти</label>
+          <p id="response-help">Поле по желанию. Сверка учитывает порядок слов. Заглавные буквы и знаки между словами можно опустить.</p>
+          <textarea id="response" rows="2" lang="en" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" maxlength="400" aria-describedby="response-help"></textarea>
+          <div class="buttons answer-buttons">
+            <button type="button" id="check" disabled>Сверить слова</button>
+            <button type="button" id="show-review" aria-controls="review" aria-expanded="false">Показать разбор</button>
+          </div>
+          <section id="review" class="review" aria-labelledby="review-title" hidden>
+            <h4 id="review-title" tabindex="-1">Фраза по смысловым группам</h4>
+            <ul class="chunks" id="answer-chunks" lang="en"></ul>
+            <p id="translation"></p>
+            <div id="comparison" class="comparison" role="status" hidden>
+              <p id="match-score"></p>
+              <p id="missed-line" hidden>Пропущены, заменены или переставлены <strong id="missed-words" lang="en"></strong></p>
+              <p id="extra-line" hidden>В твоём тексте не совпали <strong id="extra-words" lang="en"></strong></p>
+            </div>
+            <p id="exercise-tip" class="exercise-tip"></p>
+          </section>
+          <div class="buttons exercise-nav">
+            <button type="button" id="previous">Назад</button>
+            <button type="button" id="next" class="primary">Дальше <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <section class="card finish" id="finish" aria-labelledby="finish-title" hidden>
+          <h3 id="finish-title" tabindex="-1">Ты дошёл до конца</h3>
+          <p id="finish-count"></p>
+          <div class="buttons">
+            <button type="button" id="resume" class="primary">К первому без разбора</button>
+            <button type="button" id="return-last">К последней фразе</button>
+          </div>
+        </section>
+      </div>
+      <noscript>Для запуска упражнений включи JavaScript.</noscript>
+    </section>
+  </main>
+</body>
+</html>
