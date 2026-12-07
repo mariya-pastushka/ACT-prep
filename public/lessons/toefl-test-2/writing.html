@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>TOEFL · Урок 2 · Writing</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./writing-data.js"></script>
+  <script defer src="./writing.js"></script>
+</head>
+<body>
+  <a class="skip" href="#writing-main">К заданиям</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="./index.html" class="brand">TOEFL <span>Урок 2</span></a>
+      <nav class="test-sections" aria-label="Разделы урока">
+        <a href="./index.html">Лекция</a>
+        <a href="./speaking.html" lang="en">Speaking</a>
+        <a href="./writing.html" aria-current="page" lang="en">Writing</a>
+      </nav>
+    </div>
+  </header>
+  <main id="writing-main" class="wrap">
+    <header class="intro">
+      <div>
+        <h1 lang="en">Writing</h1>
+        <p>Урок 2 · 10 предложений, письмо и ответ в обсуждении.</p>
+      </div>
+      <a class="button" href="./index.html#writing-rules">Правила Writing</a>
+    </header>
+    <nav class="tool-nav" aria-label="Типы заданий" lang="en">
+      <a class="button" href="#sentence">Build a Sentence</a>
+      <a class="button" href="#email">Write an Email</a>
+      <a class="button" href="#discussion">Academic Discussion</a>
+    </nav>
+
+    <section class="writing-section card" id="sentence" aria-labelledby="sentence-title">
+      <h2 id="sentence-title" lang="en">Build a Sentence</h2>
+      <p class="writing-meta">Нажимай на части реплики в нужном порядке. Чтобы убрать часть, снова нажми на неё в собранном ответе.</p>
+      <div id="builder" hidden>
+        <p class="build-progress" id="build-progress" aria-live="polite"></p>
+        <div lang="en">
+          <p class="sentence-prompt" id="build-prompt" tabindex="-1"></p>
+          <p id="build-context"></p>
+        </div>
+        <p class="sentence-caption" id="available-caption">Доступные части</p>
+        <div class="token-row" id="available-words" role="group" aria-labelledby="available-caption" lang="en"></div>
+        <p class="sentence-caption" id="chosen-caption">Твоя реплика</p>
+        <div class="token-row chosen-words" id="chosen-words" role="group" aria-labelledby="chosen-caption" lang="en"></div>
+        <div class="controls build-controls">
+          <button type="button" id="build-back">Назад</button>
+          <button type="button" id="build-check" class="primary">Проверить</button>
+          <button type="button" id="build-clear">Очистить</button>
+          <button type="button" id="build-next" class="build-next">Дальше</button>
+        </div>
+        <div class="sentence-feedback" id="build-feedback" role="status" hidden>
+          <strong id="build-result"></strong>
+          <p id="build-answer" lang="en"></p>
+          <p id="build-explanation"></p>
+        </div>
+      </div>
+      <p id="builder-load-error" role="alert" hidden>Задания не загрузились. Попробуй обновить страницу.</p>
+      <noscript>Включи JavaScript для интерактивных заданий и таймеров.</noscript>
+    </section>
+
+    <section class="writing-section" id="email" aria-labelledby="email-title">
+      <h2 id="email-title" lang="en">Write an Email</h2>
+      <p class="writing-meta">7 минут. Проверь, что в письме есть ответ на все три пункта.</p>
+      <div class="exercise-grid">
+        <article class="card lilac" lang="en">
+          <h3 class="prompt-label">A change of shift</h3>
+          <p>You signed up to welcome visitors at the campus garden on Friday afternoon. A required lab session has just been rescheduled for the same time. Write an email to the volunteer coordinator, Ms. Patel.</p>
+          <ul class="points">
+            <li>Explain why you cannot attend the Friday shift.</li>
+            <li>Offer a specific time when you can help instead.</li>
+            <li>Ask what you should bring for your new assignment.</li>
+          </ul>
+        </article>
+        <div class="card draft-card" data-writing-minutes="7">
+          <label class="writing-label" for="email-draft">Твоё письмо</label>
+          <textarea class="writing-draft" id="email-draft" lang="en" spellcheck="false"></textarea>
+          <div class="draft-meta"><span>Черновик остаётся на открытой странице.</span><span class="word-count">0 слов</span></div>
+          <div class="timer-tools" hidden>
+            <span class="timer-display" aria-label="Оставшееся время">7:00</span>
+            <button type="button" class="timer-start">Запустить таймер</button>
+            <button type="button" class="timer-reset" disabled>Сбросить таймер</button>
+            <p class="timer-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+      <details class="card">
+        <summary>Самопроверка и образец письма</summary>
+        <ul class="points">
+          <li>Понятно ли из первого абзаца, какую смену нужно поменять и почему?</li>
+          <li>Есть ли конкретный день и время в качестве замены?</li>
+          <li>Есть ли вопрос о том, что взять, и вежливая подпись?</li>
+        </ul>
+        <div class="example" lang="en">
+          <p>Dear Ms. Patel,</p>
+          <p>I’m writing about my Friday afternoon shift at the campus garden. My instructor just moved a required lab session to that afternoon, so I won’t be able to welcome visitors as planned.</p>
+          <p>Would it be possible to move my shift to Saturday between 10 a.m. and noon? I’d be happy to greet visitors or help prepare the planting tables. Could you also let me know whether I should bring work gloves or any other supplies?</p>
+          <p>Thank you for your help.<br>Best regards,<br>Alex</p>
+        </div>
+        <p>Ответ закрывает все три пункта. Вопрос начинается с вежливой рамки, а после <span lang="en">whether</span> сохраняется порядок утверждения.</p>
+      </details>
+    </section>
+
+    <section class="writing-section" id="discussion" aria-labelledby="discussion-title">
+      <h2 id="discussion-title" lang="en">Write for an Academic Discussion</h2>
+      <p class="writing-meta">10 минут. Ориентир ETS — не менее 100 слов. Добавь в обсуждение свою мысль и поддержи её примером.</p>
+      <div class="exercise-grid">
+        <article class="card lilac" lang="en">
+          <h3 class="prompt-label">Volunteering during orientation</h3>
+          <p><b>Professor Young.</b> Some universities include an optional community service activity in their orientation program. Other universities simply share a list of local organizations and let students contact them on their own. Which approach would be more helpful for first-year students? Explain your position and contribute a new idea to the discussion.</p>
+          <p class="peer-post"><b>Nina.</b> I would provide a list. Students have different interests, and they might be more likely to stay involved if they find a project they care about.</p>
+          <p class="peer-post"><b>Evan.</b> I would organize a group activity during orientation. Working together gives new students something in common and makes it easier to start a conversation.</p>
+        </article>
+        <div class="card draft-card" data-writing-minutes="10">
+          <label class="writing-label" for="discussion-draft">Твой пост</label>
+          <textarea class="writing-draft" id="discussion-draft" lang="en" spellcheck="false"></textarea>
+          <div class="draft-meta"><span>Черновик остаётся на открытой странице.</span><span class="word-count">0 слов</span></div>
+          <div class="timer-tools" hidden>
+            <span class="timer-display" aria-label="Оставшееся время">10:00</span>
+            <button type="button" class="timer-start">Запустить таймер</button>
+            <button type="button" class="timer-reset" disabled>Сбросить таймер</button>
+            <p class="timer-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+      <details class="card">
+        <summary>Самопроверка и образец поста</summary>
+        <ul class="points">
+          <li>Ясна ли моя позиция после первого предложения?</li>
+          <li>Есть ли связь с идеей одного участника и собственный аргумент?</li>
+          <li>Показывает ли мой пример, как именно работает эта идея?</li>
+        </ul>
+        <p class="example" lang="en">I would offer an organized volunteer activity during orientation. Evan makes a good point about meeting other students. Another benefit is that a guided event shows people how volunteering actually works. A student who has never volunteered may not know what to wear, whom to contact, or what skills are expected. For example, a campus garden could run a one-hour session where a coordinator demonstrates a simple task and pairs each newcomer with an experienced volunteer. Afterward, the coordinator could share a list of other projects. That would give students the confidence to explore on their own while preserving the choice Nina values.</p>
+        <p>Автор развивает мысль Эвана: первые шаги становятся понятнее, если их показать на короткой смене. Пример с куратором и опытным волонтёром объясняет, как это устроить.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
