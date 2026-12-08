@@ -19,6 +19,7 @@
     <header class="catalog-heading">
       <p class="eyebrow">Подготовка к НИШ · 5 класс</p>
       <h1 id="subject-title">Темы курса</h1>
+      <p id="lesson-context" class="catalog-note" hidden></p>
     </header>
     <p id="missing-subject" hidden>Предмет не найден. <a href="/nish#prep">Выбери предмет</a>.</p>
     <noscript><p>Чтобы посмотреть темы, включи JavaScript.</p></noscript>
@@ -27,6 +28,32 @@
       <p class="catalog-note">Задания появятся позже.</p>
       <ol id="topic-list" class="topic-list"></ol>
     </section>
+    <div id="math-catalog" hidden>
+      <p id="missing-lesson" class="catalog-note" hidden>Подтема не найдена. Выбери её из списка во II четверти.</p>
+    </div>
+    <article id="math-lesson" hidden>
+      <section class="lesson-section" aria-labelledby="lecture-title">
+        <h2 id="lecture-title">Лекция</h2>
+        <div id="lesson-lecture"></div>
+      </section>
+      <section class="lesson-section" aria-labelledby="examples-title">
+        <h2 id="examples-title">Примеры с решениями</h2>
+        <div id="lesson-examples"></div>
+      </section>
+      <section class="lesson-section" aria-labelledby="quiz-title">
+        <h2 id="quiz-title">Практика</h2>
+        <p class="catalog-note">Выбери по одному ответу. После проверки под каждым заданием появится решение.</p>
+        <form id="lesson-quiz">
+          <div id="quiz-questions"></div>
+          <div class="quiz-actions">
+            <button id="check-quiz" class="button pink" type="submit">Проверить ответы</button>
+            <button id="retry-quiz" class="button outline" type="reset" hidden>Решить заново</button>
+          </div>
+          <p id="quiz-result" class="result" role="status" tabindex="-1" hidden></p>
+        </form>
+      </section>
+      <nav id="lesson-nav" class="lesson-nav" aria-label="Подтемы по дробям"></nav>
+    </article>
   </main>
 </body>
 </html>

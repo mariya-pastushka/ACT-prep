@@ -14,3 +14,76 @@
   font-weight: 650;
 }
 .topic-list li::marker { color: var(--green); }
+
+#math-catalog, .lesson-section { margin-top: clamp(20px, 4vw, 32px); }
+.course-quarter, .lesson-section {
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+}
+.course-quarter { margin-top: .9rem; }
+.course-quarter h2, .lesson-section h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+.course-topics { margin: .65rem 0 0; padding-inline-start: 1.55rem; }
+.course-topic { padding: .4rem 0 .4rem .25rem; }
+.course-topic::marker { color: var(--green); font-weight: 750; }
+.topic-content h3 { font-size: clamp(1.15rem, 3.7vw, 1.5rem); }
+.lesson-links { margin: .85rem 0 0; padding: 0; list-style: none; }
+.lesson-links li + li { margin-top: .42rem; }
+.lesson-links a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.lesson-links a:hover { background: var(--mint); border-color: var(--green); }
+.lesson-number { min-width: 2em; color: var(--green); font-variant-numeric: tabular-nums; text-align: center; }
+.lesson-heading h1 { font-size: clamp(1.85rem, 5vw, 3rem); }
+#lesson-context { margin-top: .6rem; }
+#lesson-lecture p + p { margin-top: .8rem; }
+.fraction-figure { margin: 1rem 0 0; padding: .85rem; border-radius: 10px; background: var(--mint); }
+.fraction-figure-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: .5rem; margin-bottom: .45rem; }
+.fraction-bar { display: flex; border: 1px solid var(--green); height: 1.5rem; border-radius: 4px; overflow: hidden; }
+.fraction-bar span { flex: 1; background: var(--surface); }
+.fraction-bar span + span { border-inline-start: 1px solid var(--green); }
+.fraction-bar .shaded { background: var(--green); border-inline-start-color: var(--mint); }
+.fraction-figure figcaption { color: var(--muted); }
+.worked-example, .quiz-card {
+  margin-top: .85rem;
+  padding: clamp(12px, 3vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.worked-example h3 { font-size: 1.1rem; line-height: 1.5; letter-spacing: -.015em; }
+.solution-steps { padding-inline-start: 1.4rem; margin: .55rem 0 0; }
+.solution-steps li + li { margin-top: .35rem; }
+.quiz-card fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.quiz-card legend { max-width: 100%; margin-bottom: .65rem; padding: 0; font-weight: 750; }
+.quiz-choices { display: grid; gap: .45rem; }
+.quiz-choices label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.quiz-choices label:has(input:checked) { border-color: var(--green); background: var(--mint); }
+.quiz-choices label:has(input:enabled) { cursor: pointer; }
+.quiz-choices input { flex: none; width: 1rem; height: 1rem; min-height: auto; margin: 0; padding: 0; accent-color: var(--green); }
+.quiz-feedback { margin-top: .8rem; padding: .7rem .85rem; border-radius: 9px; background: var(--mint); }
+.quiz-feedback[data-correct="false"] { background: #f6edf1; }
+.quiz-actions, .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.15rem; }
+.quiz-actions button:disabled { opacity: .65; cursor: default; }
+#quiz-result { margin-top: .8rem; }
+math { font-family: math, "Cambria Math", serif; }

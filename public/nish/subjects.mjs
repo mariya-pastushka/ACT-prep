@@ -1,12 +1,24 @@
+import { fractionLessons } from './fractions.mjs';
+
 export const subjects = {
   math: {
     name: 'Математика',
-    topics: [
-      'Натуральные числа и порядок действий',
-      'Делимость чисел',
-      'Обыкновенные дроби',
-      'Периметр и площадь',
-      'Текстовые задачи',
+    quarters: [
+      {
+        name: 'I четверть',
+        topics: [
+          { number: 1, title: 'Натуральные числа и порядок действий' },
+          { number: 2, title: 'Делимость чисел' },
+          { number: 3, title: 'Периметр и площадь' },
+          { number: 4, title: 'Текстовые задачи' },
+        ],
+      },
+      {
+        name: 'II четверть',
+        topics: [{ number: 5, title: 'Действия с обыкновенными дробями', lessons: fractionLessons }],
+      },
+      { name: 'III четверть', topics: [] },
+      { name: 'IV четверть', topics: [] },
     ],
   },
   logic: {
