@@ -9,7 +9,7 @@ import shared from './practice-1/practice.module.css';
 import css from './practice-2/math/math.module.css';
 const initial=()=>({answers:{},submitted:false});
 export default function MathPractice({test, MathFigure}){
- const {title,id,questions,storageKey,nav,instructions,intro,lecture,chartIntroduction,vocabulary}=test;
+ const {title,id,questions,storageKey,previousStorageKey,nav,instructions,intro,lecture,chartIntroduction,vocabulary}=test;
  const lectureId=id+"-lecture";
  const questionId=n=>id+"-question-"+n;
  const theoryId=n=>id+"-theory-"+n;
@@ -18,7 +18,14 @@ export default function MathPractice({test, MathFigure}){
  const [warning,setWarning]=useState('');
  const [confirm,setConfirm]=useState('');
  useEffect(()=>{
-  try{const raw=localStorage.getItem(storageKey);if(raw)setData(restoreEnglishAttempt(JSON.parse(raw),questions))}
+  try{
+   const current=localStorage.getItem(storageKey);
+   const previous=!current && previousStorageKey ? localStorage.getItem(previousStorageKey) : null;
+   if(current || previous){
+    const restored=restoreEnglishAttempt(JSON.parse(current || previous),questions);
+    setData(previous ? {...restored,submitted:false} : restored);
+   }
+  }
   catch{setWarning('Не удалось прочитать сохранённую попытку. Не закрывай вкладку до завершения работы.')}
   setReady(true);
  },[]);

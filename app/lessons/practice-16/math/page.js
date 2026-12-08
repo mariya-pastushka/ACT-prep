@@ -2,7 +2,7 @@ import Practice16Math from './math-practice';
 
 export const metadata = {
  title:'Practice 16 · Mathematics · ACT space',
- description:'10 ACT Mathematics questions with diagrams and step-by-step Russian solutions.',
+ description:'15 ACT Mathematics questions with diagrams and step-by-step Russian solutions.',
 };
 
 export default function Page() {

@@ -27,6 +27,12 @@
   font-weight: 700;
 }
 
+.speedActions {
+  padding-inline-start: 2.2rem;
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
 @media (max-width: 440px) {
   .accounts { font-size: .75rem; }
   .accounts th, .accounts td { padding: .35rem .2rem; }

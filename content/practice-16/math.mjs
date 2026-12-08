@@ -2,11 +2,15 @@ import {row as m, frac as f, power as p, root as r, sub as s} from '../practice-
 
 const accountsIntro = ["The employees at Belinda's Paint Store are having a competition to see who can create the most new accounts over a period from January to June in a certain year. Data is missing because one of the employees began to erase it from the white board, thinking that the competition was over. The numbers in the chart below have been confirmed with the assistant manager's personal records."];
 
-function question(id, key, topic, prompt, options, given, rule, steps, check, mistake, visuals = {}) {
+function question(id, key, topic, prompt, options, given, rule, steps, check, mistake, settings = {}) {
  const labels = id % 2 ? 'FGHJK' : 'ABCDE';
+ const {extraChoices = [], ...details} = settings;
  return {
-  id, key, topic, prompt, given:[given], rule:[rule], steps, check:[check], mistake:[mistake], ...visuals,
-  choices:options.map((option,index)=>({label:labels[index],content:[typeof option === 'number' ? m(option) : option]})),
+  id, key, topic, prompt, given:[given], rule:[rule], steps, check:[check], mistake:[mistake], ...details,
+  choices:[
+   ...options.map((option,index)=>({label:labels[index],content:[typeof option === 'number' ? m(option) : option]})),
+   ...extraChoices,
+  ],
  };
 }
 
@@ -139,4 +143,75 @@ export const mathQuestions = [
   ],
   'При подстановке √13 получаем |13 − 11| − 2 = 0. Варианты с множителями 2, 4 и 11 дают квадраты больше 13. Ответ D.',
   'Одного выполнения уравнения мало. Положительный корень 3 есть среди вариантов, но отсекается словом NOT.'),
+
+ question(11,'G','Интервалы на графике скорости',
+  ['Below is the graph that a specialty automobile manufacturer uses to plot the speed tests done on his new cars. The speed is recorded in units of ',f('m','s'),' and is conducted for a period of 9 seconds. A certain order of 3 of the following 6 actions describes the results of the speed test depicted in the graph below. Which order is it?'],
+  ['IV, II, VI','III, II, V','I, III, V','III, I, VI','V, I, II'],
+  'По горизонтали отложено время в секундах, по вертикали — скорость в метрах в секунду. Нужно описать по порядку три участка графика.',
+  'Если график скорости поднимается, скорость растёт. На горизонтальном участке она постоянна. Если график опускается, скорость падает. Длительность участка равна разности времени в его конце и начале.',
+  [
+   ['От 0 до 4 секунд скорость растёт с 10 до 20 м/с. Рост длится 4 секунды, это пункт III.',m('4 − 0 = 4')],
+   ['От 4 до 7 секунд скорость держится на 20 м/с. Постоянная скорость длится 3 секунды, это пункт II.',m('7 − 4 = 3')],
+   ['От 7 до 9 секунд скорость падает с 20 до 0 м/с. Снижение длится 2 секунды, это пункт V.',m('9 − 7 = 2')],
+  ],
+  'Длительности 4, 3 и 2 секунды в сумме дают все 9 секунд испытания. Порядок III, II, V. Ответ G.',
+  'Число 7 на оси времени отмечает начало снижения. Чтобы узнать длительность, вычти его из 9.',{figure:'speed'}),
+
+ question(12,'B','Длина дуги при повороте по часовой стрелке',
+  ['As shown in the figure below, a compass has marks for every 10° and “North” and “South” are the endpoints of a line segment. If the point of the needle of this compass travels 42 mm as it moves in a clockwise direction from “East” to “North,” how long is the needle to the nearest tenth of a millimeter?'],
+  [6.7,8.9,13.4,14,17.8],
+  'Конец стрелки проходит по окружности 42 мм. Длина стрелки равна радиусу этой окружности. Поворот идёт от востока к северу по часовой стрелке.',
+  'Длина дуги составляет такую же долю от полной длины окружности 2πr, какую угол поворота составляет от 360°.',
+  [
+   ['Иди от E (восток) по часовой стрелке через S (юг) и W (запад) к N (север). Получаются три четверти оборота по 90°.',m('90° + 90° + 90° = 270°')],
+   ['Умножь длину всей окружности на три четверти и приравняй к 42 мм.',m(f(270,360),' · 2πr = 42'),m(f(3,2),' · πr = 42')],
+   ['Вырази радиус и округли до десятых миллиметра.',m('r = ',f(28,'π'),' ≈ 8.91')],
+  ],
+  'При радиусе около 8,9 мм длина всего круга около 55,9 мм. Три четверти от неё дают примерно 42 мм. Ответ B.',
+  'Поворот на 90° от востока к северу шёл бы против часовой стрелки. Указанное направление даёт 270°.',{figure:'compass'}),
+
+ question(13,'L','Тангенс в четвёртой четверти',
+  ['For ',m('θ'),', an angle whose measure is between 270° and 360°, ',m('cos θ = ',f(5,13)),'. Which of the following equals ',m('tan θ'),'?'],
+  [f('−5',12),f('−5',13),f(5,13),f(5,12),f(12,13)],
+  'Угол находится в IV четверти. Косинус равен 5/13. Нужно найти тангенс.',
+  'На координатной плоскости косинус равен x/r, синус равен y/r, а тангенс равен y/x. В IV четверти x положителен, а y отрицателен.',
+  [
+   ['Возьми гипотенузу r = 13 и горизонтальный катет x = 5. Найди длину вертикального катета по теореме Пифагора.',m(p('y',2),' = ',p(13,2),' − ',p(5,2),' = 144'),m('|y| = ',r(144),' = 12')],
+   ['Конец луча ниже оси x, поэтому y = −12.'],
+   ['Раздели вертикальную координату на горизонтальную.',m('tan θ = ',f('−12',5))],
+  ],
+  'Тот же ответ даёт деление синуса −12/13 на косинус 5/13. На скриншоте нет −12/5, поэтому на сайте добавлен вариант L.',
+  'Дробь −5/12 из варианта F получается, если поменять местами катеты. Это котангенс.',{
+   solutionFigure:'quadrant',
+   extraChoices:[{label:'L',content:[f('−12',5)]}],
+  }),
+
+ question(14,'F','Перебор делителей и проверка условий',
+  ['Consider all positive integer values ',m('a'),' and ',m('b'),' such that the product ',m('ab = 8'),'. For how many values does there exist a positive integer ',m('c'),' that satisfies both ',m(p(2,'a'),' = c'),' and ',m('cb = 256'),'?'],
+  ['Infinitely many',6,4,2,0],
+  'Ищем положительные целые a и b с произведением 8. Для каждой пары c однозначно задаётся формулой c = 2ᵃ. После этого нужно проверить cb = 256.',
+  'Число a должно делить 8 без остатка, поскольку b = 8/a — целое. Подставь каждый положительный делитель 8 и проверь оба условия.',
+  [
+   ['Перебери делители 1, 2, 4 и 8. Для каждого вычисли b и c. Порядок важен, поскольку в показателе степени стоит a.'],
+   ['В первых трёх случаях получаются произведения 16, 16 и 32.',m(p(2,1),' · 8 = 16'),m(p(2,2),' · 4 = 16'),m(p(2,4),' · 2 = 32')],
+   ['В последнем случае a = 8, b = 1, c = 256. Произведение cb равно 256.',m(p(2,8),' · 1 = 256')],
+  ],
+  'Подходит одна упорядоченная пара (8, 1), поэтому добавлен вариант F. Если считать отдельные значения a и b в этой паре, их два. Для этой трактовки исходной формулировки сайт принимает также D.',
+  'Четыре пары удовлетворяют условию ab = 8. Дополнительное условие cb = 256 оставляет одну пару.',{
+   acceptedKeys:['D'],
+   extraChoices:[{label:'F',content:[m(1)]}],
+  }),
+
+ question(15,'J','Пространственная диагональ куба и диаметр сферы',
+  ['A sphere is inscribed in a cube with a diagonal of ',m('3',r(3)),' ft. In feet, what is the diameter of the sphere?'],
+  [m('3',r(2)),2,m('2',r(2)),3,m('3',r(3))],
+  'В куб вписана сфера. Пространственная диагональ куба равна 3√3 фута. Нужно найти диаметр сферы.',
+  'Сфера касается двух противоположных граней. Диаметр между точками касания равен расстоянию между гранями, то есть длине ребра куба. Чтобы найти ребро по диагонали, дважды применим теорему Пифагора.',
+  [
+   ['Пусть a — длина ребра. Диагональ квадратной грани с катетами a и a равна a√2.',m(r(m(p('a',2),' + ',p('a',2))),' = a',r(2))],
+   ['Пространственная диагональ d соединяет противоположные вершины куба. Вместе с диагональю грани и перпендикулярным ребром она образует прямоугольный треугольник.',m(p('d',2),' = 2',p('a',2),' + ',p('a',2),' = 3',p('a',2)),m('d = a',r(3))],
+   ['Приравняй к 3√3 и раздели на √3. Ребро равно 3 футам. Столько же составляет диаметр сферы.',m('a = ',f(m('3',r(3)),r(3)),' = 3')],
+  ],
+  'У куба с ребром 3 пространственная диагональ равна √(9 + 9 + 9) = 3√3. Значит, диаметр вписанной сферы равен 3 футам. Ответ J.',
+  'Диагональ одной грани здесь равна 3√2, это вариант F. Диаметр идёт поперёк куба между противоположными гранями.',{figure:'cube'}),
 ];

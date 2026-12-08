@@ -125,7 +125,120 @@ function Baseball({solved}) {
  </svg>;
 }
 
-const diagrams = {circle:Circle, parabola:Parabola, sine:Sine, baseball:Baseball};
+const speedActions = [
+ 'Constant speed for 1 second',
+ 'Constant speed for 3 seconds',
+ 'Speed increase for 4 seconds',
+ 'Speed increase for 9 seconds',
+ 'Speed decrease for 2 seconds',
+ 'Speed decrease for 7 seconds',
+];
+
+function Speed({solved}) {
+ return <>
+  <svg viewBox="0 0 341 239" role="img"
+   aria-label={solved ? 'Скорость растёт с 0 до 4 секунд, постоянна с 4 до 7 секунд и падает с 7 до 9 секунд.' : 'Speed against time, with connected points at (0, 10), (4, 20), (7, 20), and (9, 0).'}>
+   <path className={css.axis} d="M54 187H318 M54 187V24 M312 183L318 187L312 191 M50 30L54 24L58 30"/>
+   {Array.from({length:9},(_,index)=>{
+    const second=index+1;
+    const x=54+27*second;
+    return <g key={second}>
+     <path className={css.axis} d={`M${x} 182v10`}/>
+     <text className={css.small} x={x} y="209" textAnchor="middle">{second}</text>
+    </g>;
+   })}
+   {[5,10,15,20,25].map(speed=>{
+    const y=187-5.5*speed;
+    return <g key={speed}>
+     <path className={css.axis} d={`M49 ${y}h10`}/>
+     <text className={css.small} x="45" y={y+4} textAnchor="end">{speed}</text>
+    </g>;
+   })}
+   <text className={css.small} x="174" y="229" textAnchor="middle">{solved ? 'секунды' : 'seconds'}</text>
+   <text className={css.small} x="16" y="118" textAnchor="middle" transform="rotate(-90 16 118)">{solved ? 'метры в секунду' : 'meters per second'}</text>
+   {solved && <path className={css.helper} d="M162 77V187 M243 77V187"/>}
+   <path className={solved ? css.highlight : css.ink} d="M54 132L162 77H243L297 187"/>
+   <circle cx="162" cy="77" r="3.5" fill="#43334e"/>
+   <circle cx="243" cy="77" r="3.5" fill="#43334e"/>
+   {solved && <g textAnchor="middle">
+    <text className={css.small} x="106" y="88">III</text>
+    <text className={css.small} x="204" y="65">II</text>
+    <text className={css.small} x="283" y="128">V</text>
+   </g>}
+  </svg>
+  {!solved && <ol type="I" className={local.speedActions}>{speedActions.map(action=><li key={action}>{action}</li>)}</ol>}
+ </>;
+}
+
+function CompassFace({cx,north}) {
+ const cy=97;
+ const radius=67;
+ return <g>
+  <circle cx={cx} cy={cy} r={radius} className={css.ink}/>
+  {Array.from({length:36},(_,index)=>{
+   const angle=index*Math.PI/18;
+   const inner=radius-(index%9===0 ? 11 : 7);
+   return <path key={index} className={css.axis}
+    d={`M${cx+inner*Math.sin(angle)} ${cy-inner*Math.cos(angle)}L${cx+radius*Math.sin(angle)} ${cy-radius*Math.cos(angle)}`}/>;
+  })}
+  {[['N',0,-45],['S',0,51],['W',-47,4],['E',47,4]].map(([label,x,y])=><text
+   key={label} x={cx+x} y={cy+y} textAnchor="middle" className={css.small}>{label}</text>)}
+  <path d={north ? `M${cx} ${cy}v-63` : `M${cx} ${cy}h63`}
+   stroke="#43334e" strokeWidth="5" strokeLinecap="round" fill="none"/>
+  <circle cx={cx} cy={cy} r="3.5" fill="#43334e"/>
+ </g>;
+}
+
+function Compass({solved}) {
+ return <svg viewBox="0 0 357 200" role="img"
+  aria-label={solved ? 'По часовой стрелке от востока через юг и запад к северу получается дуга 270 градусов и 42 мм.' : 'Two compasses marked every 10 degrees. The first needle points East. The second points North.'}>
+  <CompassFace cx={94} north={false}/><CompassFace cx={264} north/>
+  {solved ? <>
+   <path className={css.highlight} d="M173 97A79 79 0 1 1 94 18 M85 14L94 18L85 22"/>
+   <text x="94" y="193" textAnchor="middle" className={css.point}>270° · 42 мм</text>
+  </> : <path className={css.ink} d="M167 98A73 73 0 0 1 139 155 M140 147L139 155L147 153"/>}
+ </svg>;
+}
+
+function Quadrant() {
+ return <svg viewBox="0 0 281 207" role="img"
+  aria-label="Прямоугольный треугольник в четвёртой четверти. Горизонтальная координата 5, вертикальная −12, гипотенуза 13.">
+  <path className={css.axis} d="M36 38H240 M84 25V183 M234 34L240 38L234 42 M80 31L84 25L88 31"/>
+  <text x="247" y="44" className={css.point}>x</text>
+  <text x="92" y="28" className={css.point}>y</text>
+  <path d="M84 38H139V170Z" fill="#eee3f5" stroke="#43334e" strokeWidth="2"/>
+  <path className={css.ink} d="M129 38V48H139"/>
+  <circle cx="139" cy="170" r="4" fill="#43334e"/>
+  <text x="111" y="32" textAnchor="middle" className={css.point}>5</text>
+  <text x="148" y="108" className={css.point}>−12</text>
+  <text x="99" y="115" textAnchor="end" className={css.point}>13</text>
+  <text x="150" y="173" className={css.small}>(5, −12)</text>
+ </svg>;
+}
+
+function Cube({solved}) {
+ return <svg viewBox="0 0 303 233" role="img"
+  aria-label={solved ? 'Пространственная диагональ соединяет противоположные вершины куба. Диаметр сферы равен ребру, 3 фута.' : 'A sphere inscribed inside a cube.'}>
+  <path className={css.helper} d="M55 199L98 163H229 M98 163V32"/>
+  <circle cx="142" cy="116" r="73" fill="#e7dcec" stroke="#79548b" strokeWidth="1.6"/>
+  <path className={css.ink} d="M55 68H186V199H55Z M55 68L98 32H229V163L186 199 M186 68L229 32"/>
+  {solved && <>
+   <path className={css.helper} d="M55 199L186 68"/>
+   <path className={css.highlight} d="M55 199L229 32"/>
+   <text x="240" y="62" className={css.point}>a√3</text>
+   <path d="M69 116H215" stroke="#43334e" strokeWidth="2.4" fill="none"/>
+   <circle cx="69" cy="116" r="3.5" fill="#43334e"/>
+   <circle cx="215" cy="116" r="3.5" fill="#43334e"/>
+   <text x="220" y="121" className={css.small}>3 фута</text>
+   <text x="121" y="221" textAnchor="middle" className={css.point}>a = 3</text>
+  </>}
+ </svg>;
+}
+
+const diagrams = {
+ circle:Circle, parabola:Parabola, sine:Sine, baseball:Baseball,
+ speed:Speed, compass:Compass, quadrant:Quadrant, cube:Cube,
+};
 
 export default function MathFigure({type,solved}) {
  const Diagram = diagrams[type];
