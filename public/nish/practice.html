@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf8f4">
-  <title>Практика · НИШ space</title>
+  <title>Темы курса · НИШ space</title>
   <link rel="stylesheet" href="/nish/styles.css">
   <link rel="stylesheet" href="/nish/practice.css">
   <script type="module" src="/nish/practice.mjs"></script>
@@ -16,22 +16,17 @@
     <a href="/nish#prep" class="button outline">Все предметы</a>
   </header>
   <main id="main" class="practice-wrap">
-    <header class="module-heading">
+    <header class="catalog-heading">
       <p class="eyebrow">Подготовка к НИШ · 5 класс</p>
-      <h1 id="subject-title">Практика</h1>
-      <p id="module-title"></p>
+      <h1 id="subject-title">Темы курса</h1>
     </header>
-    <p id="missing-module" hidden>Модуль не найден. <a href="/nish#prep">Выбери предмет</a>.</p>
-    <noscript><p>Для выполнения модуля включи JavaScript.</p></noscript>
-    <form id="module-form" hidden>
-      <p class="module-hint">Выбери по одному ответу в каждом задании. После проверки появятся объяснения.</p>
-      <div id="questions"></div>
-      <div class="module-actions">
-        <button class="button pink" type="submit">Проверить ответы</button>
-        <button class="button outline" type="reset" hidden>Решить заново</button>
-      </div>
-      <p id="module-result" class="result" role="status" tabindex="-1" hidden></p>
-    </form>
+    <p id="missing-subject" hidden>Предмет не найден. <a href="/nish#prep">Выбери предмет</a>.</p>
+    <noscript><p>Чтобы посмотреть темы, включи JavaScript.</p></noscript>
+    <section id="catalog" aria-labelledby="catalog-title" hidden>
+      <h2 id="catalog-title">Темы тренажёра</h2>
+      <p class="catalog-note">Задания появятся позже.</p>
+      <ol id="topic-list" class="topic-list"></ol>
+    </section>
   </main>
 </body>
 </html>

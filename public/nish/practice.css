@@ -1,18 +1,16 @@
 .practice-wrap { width: min(780px, calc(100% - 40px)); margin: clamp(12px, 3vw, 36px) auto 72px; }
-.module-heading { padding: clamp(22px, 4vw, 42px); border-radius: 17px; background: var(--mint); }
-.module-heading h1 { margin-block: .18em; font-size: clamp(2.35rem, 6.5vw, 4rem); overflow-wrap: anywhere; }
-#module-title { color: var(--muted); }
-#missing-module, .module-hint { margin: 1.5rem 0; }
-.module-hint { color: var(--muted); }
-.question { margin-bottom: .9rem; padding: clamp(15px, 3vw, 26px); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.question fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
-.question legend { max-width: 100%; margin-bottom: .75rem; padding: 0; font-weight: 750; }
-.answer-options { display: grid; gap: .42rem; }
-.answer-options label { display: flex; align-items: baseline; gap: .6rem; min-height: 44px; padding: .45rem .7rem; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
-.answer-options label:hover, .answer-options label:has(input:checked) { border-color: var(--green); background: var(--mint); }
-.answer-options input { width: 1rem; height: 1rem; min-height: auto; padding: 0; margin: 0; flex-shrink: 0; accent-color: var(--green); }
-.feedback { margin-top: .85rem; padding: .7rem .85rem; border-radius: 9px; background: var(--mint); }
-.feedback[data-kind="retry"] { background: #f6edf1; }
-.feedback p { margin-top: .3rem; }
-.module-actions { display: flex; gap: .65rem; flex-wrap: wrap; margin: 1.25rem 0 .85rem; }
-#module-result { font-weight: 750; }
+.catalog-heading { padding: clamp(22px, 4vw, 42px); border-radius: 17px; background: var(--mint); }
+.catalog-heading h1 { margin-block: .18em; font-size: clamp(2rem, 6.5vw, 4rem); overflow-wrap: anywhere; }
+#catalog, #missing-subject, noscript p { margin-top: 1.5rem; }
+#catalog-title { font-size: clamp(1.45rem, 4vw, 1.85rem); margin-bottom: .3em; }
+.catalog-note { color: var(--muted); }
+.topic-list { display: grid; gap: .65rem; margin: 1rem 0 0; padding: 0; }
+.topic-list li {
+  list-style-position: inside;
+  padding: .85rem clamp(.85rem, 3vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 650;
+}
+.topic-list li::marker { color: var(--green); }
