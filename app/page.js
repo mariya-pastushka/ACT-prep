@@ -9,6 +9,7 @@ export default function Home(){const [scores,setScores]=useState([28,30,32]);con
     <a href="#score">Как считают балл</a>
     <a href="/sat">Подготовка к SAT</a>
     <a href="/nish">Подготовка к НИШ</a>
+    <a href="/toefl">Курс TOEFL</a>
   </nav>
   <a className="nav-cta" href="/lessons">Начать свой путь <span>↗︎</span></a>
 </header>
