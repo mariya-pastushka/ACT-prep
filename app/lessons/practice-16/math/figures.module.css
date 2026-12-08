@@ -1,0 +1,33 @@
+.tableFigure {
+  margin-inline: 0;
+  max-width: 570px;
+  overflow-x: auto;
+}
+
+.accounts {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.accounts th,
+.accounts td {
+  padding: .45rem clamp(.1rem, 1vw, .6rem);
+  border: 1px solid #e3d7e9;
+}
+
+.accounts thead {
+  background: #eee3f5;
+}
+
+.accounts .highlighted {
+  background: #fbefc9;
+  font-weight: 700;
+}
+
+@media (max-width: 440px) {
+  .accounts { font-size: .75rem; }
+  .accounts th, .accounts td { padding: .35rem .2rem; }
+}
