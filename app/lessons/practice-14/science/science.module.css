@@ -53,6 +53,33 @@
   display: none;
 }
 
+.motionRules {
+  display: grid;
+  gap: 10px;
+  padding-inline-start: 24px;
+}
+
+.graphChoices.graphChoices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.graphChoice.graphChoice {
+  align-items: start;
+  min-width: 0;
+}
+
+.velocityGraph {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  min-width: 0;
+  height: auto;
+}
+
+@media (max-width: 650px) {
+  .graphChoices.graphChoices { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 540px) {
   .scrollHint { display: block; }
 }

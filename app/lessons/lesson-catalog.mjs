@@ -29,7 +29,7 @@ export const practices = [...totals.map((total, index) => {
  number: 14,
  label: 'Practice 14',
  href: '/lessons/practice-14',
- description: subjects + ' · 46 questions',
+ description: subjects + ' · 53 questions',
  sections: ['', '/math', '/reading', '/science'],
 }, {
  number: 16,

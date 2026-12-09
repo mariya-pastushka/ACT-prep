@@ -61,3 +61,26 @@ export function ElectrophoresisPassage() {
   <ExperimentFigure number={3} image={experiment2} side="to the left"/>
  </section>;
 }
+
+export function GravityPassage() {
+ return <section className={base.dataBlock} aria-labelledby="s14-gravity">
+  <h2 id="s14-gravity" className={shared.anchor}>Gravity and falling objects</h2>
+  <p>Students studying gravity and motion were given the following information:</p>
+  <ul className={css.motionRules}>
+   <li><em>Gravity</em> is an attractive force between two bodies that is directly related to their mass and indirectly related to the square of the distance between their centers.</li>
+   <li id="s14-gravity-acceleration" tabIndex={-1} className={shared.anchor}><em>Acceleration due to gravity</em> is the acceleration of an object that results from the force of gravity.</li>
+   <li><em>Weight</em> is the force on an object that results from gravity, and is not the same as mass.</li>
+   <li><em>Drag</em> is a force directly related to the velocity of a moving object and which results from air resistance and acts to slow an object down.</li>
+   <li id="s14-terminal" tabIndex={-1} className={shared.anchor}>When the drag on a free falling object is equivalent to the weight of that object, the object maintains a constant velocity called <em>terminal velocity</em>.</li>
+  </ul>
+  <p>The students' teacher then described the following experiment:</p>
+  <p>The experimenter dropped a ball from a known height and recorded the time it took to hit the ground. In a second location, a second ball was dropped from the same height and the experimenter observed that it took a longer time to fall to the ground.</p>
+  <p>Providing no additional information, the teacher asked her three students to provide an explanation of the experimental conditions that would account for the different times it took the two balls to fall.</p>
+  <h3>Student 1</h3>
+  <p id="s14-student-1" tabIndex={-1} className={shared.anchor}>Both trials were conducted in air with the same atmospheric properties. The balls had the same mass and weight, but the second ball had a larger radius and surface area. Therefore, the second ball was subjected to more drag and reached a lower terminal velocity than the first. This resulted in an increased fall time.</p>
+  <h3>Student 2</h3>
+  <p id="s14-student-2" tabIndex={-1} className={shared.anchor}>Each ball had identical dimensions, but the first ball was made of a denser material giving it both greater mass and weight. Each ball was dropped through air with the same atmospheric properties. Since the second ball was subjected to less gravitational force and weighed less, it reached a lower terminal velocity compared to the first. Therefore, the second ball took more time to hit the ground.</p>
+  <h3>Student 3</h3>
+  <p id="s14-student-3" tabIndex={-1} className={shared.anchor}>Both balls had the same dimensions and mass. The first ball was dropped above the Earth, while the second ball was dropped above the Moon. The first ball reached terminal velocity in the Earth's atmosphere. The second ball was not subjected to any atmosphere or air resistance. However, there was substantially less gravitational force on the second ball and subsequently it weighed less than the first ball. The overall net result was that the second ball fell more slowly and took longer to hit the ground.</p>
+ </section>;
+}

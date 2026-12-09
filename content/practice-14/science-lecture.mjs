@@ -21,6 +21,28 @@ export const scienceLecture = [
   answer:'45 mm. The percentage is the vertical value.',
   answerRu:'45 мм. Процент считывается по вертикальной оси.',
  },
+ {
+  title:'Read a falling object’s velocity–time graph',
+  titleRu:'Как увидеть разгон и установившуюся скорость',
+  questions:[7,9,10,11,13],
+  ru:'Выбери направление вниз за положительное. При падении вес тянет вниз, а сопротивление воздуха направлено вверх. Разность сил задаёт ускорение: ma = mg − F₍drag₎. Чем быстрее движется шар, тем сильнее сопротивление в модели задачи. При равенстве сил a = 0. На графике скорости это горизонтальный участок. При сравнении двух таких участков выше расположен тот, которому соответствует бо́льшая установившаяся скорость.',
+  en:'Take downward as positive. Weight acts downward and drag upward. A rising velocity–time curve shows acceleration. A horizontal segment above zero shows steady downward motion. The higher plateau corresponds to the greater terminal velocity.',
+  exercise:'Two falling balls have the same weight. At a given speed, ball 2 experiences more drag. Which ball reaches the lower steady speed?',
+  exerciseRu:'Два падающих шара весят одинаково. При одной и той же скорости сопротивление у шара 2 больше. У какого шара ниже установившаяся скорость?',
+  answer:'Ball 2. Its drag balances the same weight at a lower speed.',
+  answerRu:'У шара 2. Сопротивление уравновешивает тот же вес при меньшей скорости.',
+ },
+ {
+  title:'Compare explanations when the conditions change',
+  titleRu:'Как проверять три версии при новых условиях',
+  questions:[8,12,13],
+  ru:'Выпиши причину, которую называет каждый ученик. Ученик 1 меняет размер, ученик 2 сравнивает веса, ученик 3 меняет место падения. Затем отметь, что изменилось в новом опыте. В одном вакууме сопротивление равно нулю и ускорение свободного падения для двух шаров одинаково. Если оба отпущены из покоя, то h = gt²/2. Одна и та же высота h при одинаковом g даёт одинаковое время t. В вопросе с «all» проверяй утверждение у каждого ученика отдельно.',
+  en:'List the mechanism each student proposes, then identify what the new trial changes. In a single vacuum the balls experience the same gravitational acceleration with no drag. Equal starting heights and zero initial speeds give equal fall times.',
+  exercise:'Does an equal fall time in a single vacuum contradict a student who predicts different fall times on Earth and on the Moon?',
+  exerciseRu:'Противоречит ли одинаковое время в одном вакууме версии, по которой шары падают за разное время на Земле и Луне?',
+  answer:'No. The new trial has a common gravitational field, while the student compared two different fields.',
+  answerRu:'Нет. В новом опыте ускорение свободного падения для двух шаров одинаковое, а ученик сравнивал места с разными ускорениями.',
+ },
 ];
 
 export const scienceVocabulary = [
@@ -33,4 +55,9 @@ export const scienceVocabulary = [
  ['peak / baseline','The top of a plotted curve / its zero detection level in these plots.','Вершина кривой / её нулевой уровень на этих графиках.'],
  ['resolution','How well nearby signals can be separated in the plot.','Разрешение, то есть насколько отчётливо разделяются сигналы.'],
  ['extrapolate','Estimate a value outside the range of observations.','Оценить значение за пределами измеренных данных.'],
+ ['drag','A force from air resistance that acts opposite the motion.','Сила сопротивления воздуха, направленная против движения.'],
+ ['weight / mass','Weight is a gravitational force. Mass measures inertia and stays the same when the object moves between Earth and Moon.','Вес / масса. В тексте весом называют силу тяжести. Масса того же шара на Земле и Луне одинакова.'],
+ ['terminal velocity','The constant velocity reached when drag balances weight during a fall.','Установившаяся скорость падения, при которой сопротивление уравновешивает вес.'],
+ ['vacuum','In the trial, a space with no air resistance.','Вакуум. В условиях опыта сопротивление воздуха отсутствует.'],
+ ['consistent with','Compatible with a claim or prediction.','Совместимый с утверждением или предсказанием.'],
 ];
