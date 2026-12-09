@@ -1,0 +1,58 @@
+.apparatus {
+  display: block;
+  width: min(100%, 350px);
+  height: auto;
+  margin: 12px auto 0;
+}
+
+.tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.chartScroll {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.chartScroll:focus-visible {
+  outline: 2px solid #89619c;
+  outline-offset: 2px;
+}
+
+.chart {
+  position: relative;
+  width: min(100%, 460px);
+  min-width: 380px;
+  margin-inline: auto;
+}
+
+.chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panel {
+  position: absolute;
+  inset-inline: 1px;
+  height: 32%;
+  scroll-margin-top: 24px;
+  pointer-events: none;
+}
+
+.panel:target {
+  outline: 2px solid #89619c;
+  outline-offset: -2px;
+  background: #f4db851c;
+}
+
+.scrollHint {
+  display: none;
+}
+
+@media (max-width: 540px) {
+  .scrollHint { display: block; }
+}

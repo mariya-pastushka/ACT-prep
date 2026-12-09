@@ -13,6 +13,7 @@ const test = {
   {label:'English',href:'/lessons/practice-14'},
   {label:'Mathematics',current:true},
   {label:'Reading',href:'/lessons/practice-14/reading'},
+  {label:'Science',href:'/lessons/practice-14/science'},
  ],
  instructions:'Choose one answer per question. Use the given values and diagrams.',
  intro:'После сдачи под каждым вопросом откроется решение на русском с правилом, вычислениями и проверкой.',
