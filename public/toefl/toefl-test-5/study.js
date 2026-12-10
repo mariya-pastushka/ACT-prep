@@ -177,6 +177,27 @@ function move(offset) {
   if (document.activeElement.disabled) flip.focus();
 }
 
+function handleCardKey(event) {
+  if (!deck.length || listView || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const focused = event.target;
+  if (focused.closest('input, select, textarea, [contenteditable]')) return;
+
+  // Keyboard users can start from the section heading. Mouse users can also
+  // use shortcuts after scrolling to an unfocused card.
+  const { top, bottom } = flip.getBoundingClientRect();
+  const cardInView = top < window.innerHeight && bottom > 0;
+  if (!get('study').contains(focused) && (focused !== document.body || !cardInView)) return;
+
+  let action;
+  if (event.key === 'ArrowLeft') action = previous;
+  if (event.key === 'ArrowRight') action = next;
+  if (event.key === 'ArrowUp' || event.key === 'ArrowDown') action = flip;
+  if ((event.key === ' ' || event.key === 'Enter') && !focused.closest('button, a')) action = flip;
+  if (!action) return;
+  event.preventDefault();
+  if (!event.repeat && !action.disabled) action.click();
+}
+
 function rate(mark) {
   if (!revealed || !deck[position]) return;
   const entry = deck[position];
@@ -228,6 +249,7 @@ try {
   });
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
+  document.addEventListener('keydown', handleCardKey);
   again.addEventListener('click', () => rate('again'));
   known.addEventListener('click', () => rate('known'));
   get('direction').addEventListener('change', () => {

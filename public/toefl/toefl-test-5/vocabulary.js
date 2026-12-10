@@ -78,7 +78,32 @@ notify|v|уведомлять
 compulsory|adj|обязательный
 eligible|adj|соответствующий требованиям
 punctual|adj|пунктуальный
-independently|adv|самостоятельно`,
+independently|adv|самостоятельно
+orientation|n|вводная программа для новых студентов
+attendance|n|посещаемость
+academic probation|n|испытательный срок из-за низкой успеваемости
+tenure|n|бессрочная преподавательская должность
+credit hour|n|зачётная единица учебной нагрузки
+coursework|n|учебные работы по курсу
+seminar|n|семинар
+tutorial|n|занятие в малой группе с преподавателем
+internship|n|стажировка
+fellowship|n|стипендия или грант для учёбы и исследований
+stipend|n|регулярная стипендиальная выплата
+waiver|n|официальное освобождение от требования или платы
+extension|n|продление срока сдачи
+enrollment cap|n|ограничение числа записавшихся на курс
+waitlist|n|лист ожидания
+assessment|n|оценивание знаний
+proctor|n|наблюдатель на экзамене
+commencement|n|церемония вручения дипломов
+extracurricular|adj|внеучебный
+interdisciplinary|adj|междисциплинарный
+accredited|adj|прошедший официальную аккредитацию
+matriculation|n|официальное вступление в число студентов
+nominate|v|выдвигать кандидатуру
+audit|v|слушать курс без получения зачётных единиц
+provisionally|adv|предварительно, на временных условиях`,
   },
   {
     id: 'research',
@@ -158,7 +183,32 @@ plausible|adj|правдоподобный
 consistent|adj|согласующийся, непротиворечивый
 empirical|adj|основанный на наблюдениях или опыте
 approximately|adv|приблизительно
-consequently|adv|следовательно, как следствие`,
+consequently|adv|следовательно, как следствие
+framework|n|концептуальная основа
+criterion|n|критерий
+control group|n|контрольная группа
+baseline|n|исходный показатель для сравнения
+outlier|n|значение, резко отличающееся от остальных
+margin of error|n|предел статистической погрешности
+generalization|n|обобщение
+validity|n|обоснованность, соответствие цели измерения
+discrepancy|n|расхождение
+extrapolation|n|перенос тенденции за пределы имеющихся данных
+cohort|n|группа участников с общим признаком
+peer review|n|экспертное рецензирование
+benchmark|n|эталонный показатель для сравнения
+substantiate|v|подкреплять фактами
+corroborate|v|подтверждать независимыми данными
+refute|v|опровергать
+synthesize|v|объединять выводы из нескольких источников
+confound|v|искажать связь вмешательством третьего фактора
+account for|v|объяснять, учитывать при анализе
+overlook|v|упускать из виду
+anecdotal|adj|основанный на отдельных наблюдениях
+representative|adj|репрезентативный, типичный для группы
+preliminary|adj|предварительный
+inconclusive|adj|не позволяющий сделать однозначный вывод
+tentatively|adv|предварительно, с оговоркой`,
   },
   {
     id: 'ecology',
@@ -238,7 +288,32 @@ replenish|v|пополнять запасы
 endangered|adj|находящийся под угрозой исчезновения
 sustainable|adj|экологически устойчивый
 pristine|adj|нетронутый, первозданный
-ecologically|adv|с экологической точки зрения`,
+ecologically|adv|с экологической точки зрения
+ecological niche|n|экологическая ниша
+food web|n|пищевая сеть
+keystone species|n|ключевой вид экосистемы
+biomass|n|биомасса
+population density|n|плотность популяции
+ecological footprint|n|экологический след
+stewardship|n|ответственное управление природными ресурсами
+reforestation|n|восстановление лесов
+erosion control|n|меры по предотвращению эрозии
+wastewater|n|сточные воды
+microplastic|n|микропластик
+nutrient cycling|n|круговорот питательных веществ
+biodiversity hotspot|n|регион с особенно высоким биоразнообразием
+overgrazing|n|чрезмерный выпас
+poaching|n|браконьерство
+reintroduce|v|возвращать вид в прежнюю среду обитания
+monitor|v|регулярно отслеживать состояние
+eradicate|v|полностью устранять
+sequester|v|улавливать и надолго связывать углерод
+regenerate|v|восстанавливаться, возобновляться
+biodegradable|adj|биоразлагаемый
+endemic|adj|встречающийся только в определённом регионе
+vulnerable|adj|уязвимый
+intact|adj|сохранившийся без повреждений
+locally|adv|на местном уровне`,
   },
   {
     id: 'earth',
@@ -318,7 +393,32 @@ erode|v|размывать, разрушать выветриванием
 fluctuate|v|колебаться
 renewable|adj|возобновляемый
 arid|adj|засушливый
-seasonally|adv|по сезонам, сезонно`,
+seasonally|adv|по сезонам, сезонно
+aquifer|n|водоносный горизонт
+groundwater|n|подземные воды
+bedrock|n|коренная горная порода
+igneous rock|n|магматическая горная порода
+seismic activity|n|сейсмическая активность
+epicenter|n|эпицентр землетрясения
+landslide|n|оползень
+weathering|n|выветривание горных пород
+deposition|n|отложение осадочного материала
+stratosphere|n|стратосфера
+topography|n|рельеф местности
+monsoon|n|муссон
+air mass|n|воздушная масса
+storm surge|n|штормовой нагон воды
+solar radiation|n|солнечное излучение
+heat capacity|n|теплоёмкость
+geothermal energy|n|геотермальная энергия
+photovoltaic cell|n|солнечный фотоэлемент
+reservoir|n|водохранилище
+retreat|v|отступать о леднике
+recede|v|спадать об уровне воды
+subside|v|оседать о грунте
+submerge|v|погружать под воду, затапливать
+seismic|adj|сейсмический
+intermittent|adj|прерывистый, периодически прекращающийся`,
   },
   {
     id: 'biology',
@@ -398,7 +498,32 @@ rehabilitate|v|восстанавливать утраченные функци�
 chronic|adj|хронический
 acute|adj|острый
 hereditary|adj|наследственный
-genetically|adv|генетически`,
+genetically|adv|генетически
+antibody|n|антитело
+antigen|n|антиген
+vaccination|n|вакцинация
+pathogen|n|возбудитель заболевания
+contagion|n|распространение инфекции при контакте
+incubation period|n|инкубационный период
+prevalence|n|распространённость заболевания в популяции
+incidence|n|частота новых случаев заболевания
+prognosis|n|прогноз течения заболевания
+relapse|n|рецидив
+dehydration|n|обезвоживание
+malnutrition|n|нарушение питания, недостаточное питание
+placebo|n|плацебо
+receptor|n|рецептор
+neurological development|n|развитие нервной системы
+protein synthesis|n|синтез белка
+gene expression|n|экспрессия генов
+chromosome|n|хромосома
+homeostasis|n|поддержание постоянства внутренней среды
+differentiate|v|специализироваться о клетках
+metabolize|v|преобразовывать в процессе обмена веществ
+deteriorate|v|ухудшаться
+alleviate|v|облегчать симптомы
+benign|adj|доброкачественный
+physiological|adj|физиологический`,
   },
   {
     id: 'technology',
@@ -478,7 +603,32 @@ manually|adv|вручную
 remotely|adv|удалённо
 compatible|adj|совместимый
 durable|adj|долговечный
-portable|adj|переносной`,
+portable|adj|переносной
+specification|n|технические требования, спецификация
+tolerance|n|допустимое отклонение размера или параметра
+load-bearing capacity|n|несущая способность
+joint|n|соединение деталей
+assembly|n|сборка, собранный узел
+alloy|n|сплав
+composite|n|композиционный материал
+conductivity|n|проводимость
+insulation|n|изоляция
+energy conversion|n|преобразование энергии
+actuator|n|исполнительный механизм
+feedback loop|n|контур обратной связи
+firmware|n|встроенное программное обеспечение
+encryption|n|шифрование
+backup|n|резервная копия
+redundancy|n|резервирование для повышения надёжности
+scalability|n|способность системы справляться с ростом нагрузки
+throughput|n|объём работы, выполняемый за единицу времени
+fabricate|v|изготавливать детали
+reinforce|v|усиливать конструкцию
+troubleshoot|v|искать и устранять неполадки
+deploy|v|вводить систему в эксплуатацию
+retrofit|v|дооснащать существующее оборудование
+robust|adj|устойчивый к сбоям
+modular|adj|состоящий из сменных модулей`,
   },
   {
     id: 'economics',
@@ -558,7 +708,32 @@ reimburse|v|возмещать расходы
 economically|adv|с экономической точки зрения
 profitable|adj|прибыльный
 competitive|adj|конкурентоспособный
-affordable|adj|доступный по цене`,
+affordable|adj|доступный по цене
+purchasing power|n|покупательная способность
+disposable income|n|располагаемый доход после налогов
+opportunity cost|n|ценность лучшей упущенной альтернативы
+economies of scale|n|снижение затрат на единицу при росте объёма
+market share|n|доля рынка
+cash flow|n|денежный поток
+gross margin|n|доля выручки после вычета себестоимости
+markup|n|ценовая наценка
+dividend|n|дивиденд
+equity|n|собственный капитал
+tariff|n|таможенная пошлина
+quota|n|установленный количественный предел
+logistics|n|логистика
+supply chain|n|цепочка поставок
+turnover|n|текучесть кадров
+overheads|n|накладные расходы
+merger|n|слияние компаний
+bankruptcy|n|банкротство
+bargaining power|n|переговорная сила
+diversify|v|диверсифицировать, распределять по разным направлениям
+levy|v|взимать налог или сбор
+offset|v|компенсировать расходы или убытки
+forecast|v|прогнозировать
+lucrative|adj|приносящий большой доход
+volatile|adj|подверженный резким колебаниям`,
   },
   {
     id: 'society',
@@ -638,7 +813,32 @@ mediate|v|выступать посредником в споре
 inclusive|adj|учитывающий и включающий разные группы
 implicit|adj|неявный
 collectively|adv|совместно, коллективно
-subconsciously|adv|подсознательно`,
+subconsciously|adv|подсознательно
+socialization|n|усвоение норм общества
+reciprocity|n|взаимность
+autonomy|n|самостоятельность, независимость
+attachment|n|эмоциональная привязанность
+peer pressure|n|давление со стороны сверстников
+social support|n|поддержка со стороны окружающих
+cognitive load|n|умственная нагрузка
+working memory|n|рабочая память
+conditioning|n|формирование условной реакции или поведения
+intrinsic motivation|n|внутренняя мотивация
+deterrent|n|сдерживающий фактор
+coping strategy|n|стратегия преодоления стресса
+outreach|n|работа с сообществом, информирование и привлечение
+representation|n|представленность группы
+segregation|n|принудительное разделение групп
+social stratification|n|расслоение общества
+advocacy|n|защита интересов, продвижение идеи
+voter turnout|n|явка избирателей
+adhere to|v|придерживаться правил или норм
+compromise|v|идти на компромисс
+foster|v|способствовать развитию
+engage|v|вовлекать, участвовать
+marginalized|adj|вытесненный на периферию общественной жизни
+interpersonal|adj|межличностный
+disproportionately|adv|непропорционально`,
   },
   {
     id: 'history',
@@ -718,7 +918,32 @@ abolish|v|упразднять
 overthrow|v|свергать власть
 medieval|adj|средневековый
 prehistoric|adj|доисторический
-subsequently|adv|впоследствии`,
+subsequently|adv|впоследствии
+primary source|n|первичный исторический источник
+archive|n|архив
+oral history|n|устная история, записанные воспоминания
+accountability|n|подотчётность власти или должностных лиц
+lineage|n|родословная, линия происхождения
+succession|n|порядок наследования власти
+regime|n|политический режим
+charter|n|хартия, официальная грамота
+protectorate|n|протекторат
+diplomacy|n|дипломатия
+alliance|n|союз государств или групп
+occupation|n|военная оккупация
+ceasefire|n|прекращение огня
+fortification|n|оборонительное укрепление
+monument|n|памятник
+burial site|n|место захоронения
+pottery|n|керамические изделия
+trade route|n|торговый путь
+subsistence|n|обеспечение основных средств к жизни
+attest|v|служить свидетельством
+colonial|adj|колониальный
+reign|v|царствовать, находиться у власти
+attribute|v|приписывать авторство или происхождение
+indigenous|adj|коренной, относящийся к местному населению
+chronologically|adv|в хронологическом порядке`,
   },
   {
     id: 'arts',
@@ -798,6 +1023,31 @@ rehearse|v|репетировать
 evoke|v|вызывать эмоции или ассоциации
 contemporary|adj|современный, относящийся к нашему времени
 abstract|adj|абстрактный
-visually|adv|визуально`,
+visually|adv|визуально
+brushstroke|n|мазок кисти
+pigment|n|красящий пигмент
+engraving|n|гравюра, гравирование
+printmaking|n|искусство создания печатной графики
+still life|n|натюрморт
+landscape|n|пейзаж как жанр
+lighting|n|освещение в кадре или на сцене
+set design|n|оформление сценического пространства
+installation|n|инсталляция, пространственное произведение
+retrospective|n|выставка работ автора за разные годы
+patronage|n|покровительство и финансовая поддержка искусства
+audition|n|прослушивание или творческие пробы
+ensemble|n|ансамбль
+timbre|n|тембр
+tempo|n|темп музыкального исполнения
+lyrics|n|текст песни
+soundtrack|n|звуковая дорожка, саундтрек
+screenplay|n|сценарий фильма
+narrative|n|повествование
+portrayal|n|изображение персонажа, трактовка роли
+juxtapose|v|сопоставлять, помещая рядом
+curate|v|отбирать и организовывать работы для выставки
+narrate|v|рассказывать, вести повествование
+immersive|adj|создающий эффект погружения
+evocative|adj|вызывающий образы или воспоминания`,
   },
 ];

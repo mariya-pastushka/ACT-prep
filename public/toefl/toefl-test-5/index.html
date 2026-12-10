@@ -22,13 +22,13 @@
     <section class="vocab-hero" aria-labelledby="page-title">
       <p class="eyebrow">Урок 5</p>
       <h1 id="page-title">Тематический<br> <em>словарь TOEFL</em></h1>
-      <p>750 слов для университетских ситуаций и академических текстов. Вспомни перевод, переверни карточку и отметь слова, к которым хочешь вернуться.</p>
+      <p>1 000 слов для университетских ситуаций и академических текстов. Вспомни перевод, переверни карточку и отметь слова, к которым хочешь вернуться.</p>
       <a class="button" href="#topics">Выбрать тему <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="vocab-section" id="topics" aria-labelledby="topics-title">
       <h2 id="topics-title">Темы</h2>
-      <p class="section-note">В каждой теме 45 базовых и 30 продвинутых слов. Уровень приблизительный и относится к значению в этой теме.</p>
+      <p class="section-note">В каждой теме 45 слов A2–B1 и 55 слов B2–C1. Уровень приблизительный и относится к значению в этой теме.</p>
       <div id="topic-list" class="topic-grid" role="group" aria-label="Выбор темы"></div>
       <p id="load-error" role="alert" hidden>Словарь не загрузился. Обнови страницу и попробуй снова.</p>
       <noscript>Включи JavaScript, чтобы открыть словарь и карточки.</noscript>
@@ -72,7 +72,7 @@
         <div id="card-stack">
           <div class="flashcard">
             <div class="flashcard-meta"><span id="card-level"></span><span id="card-pos"></span></div>
-            <button type="button" id="flip" class="flip" aria-pressed="false">
+            <button type="button" id="flip" class="flip" aria-pressed="false" aria-keyshortcuts="Space Enter ArrowUp ArrowDown" aria-describedby="keyboard-help">
               <span class="flip-term" id="card-term" lang="en"></span>
               <span class="flip-hint">Перевернуть карточку <span aria-hidden="true">↻</span></span>
             </button>
@@ -81,15 +81,16 @@
           <p class="visually-hidden" id="card-announcement" role="status"></p>
           <div class="practice-controls">
             <div class="card-nav">
-              <button type="button" class="control" id="previous" aria-label="Предыдущая карточка">←</button>
+              <button type="button" class="control" id="previous" aria-label="Предыдущая карточка" aria-keyshortcuts="ArrowLeft">←</button>
               <span id="position"></span>
-              <button type="button" class="control" id="next" aria-label="Следующая карточка">→</button>
+              <button type="button" class="control" id="next" aria-label="Следующая карточка" aria-keyshortcuts="ArrowRight">→</button>
             </div>
             <div class="rating">
               <button type="button" class="control" id="again">На повтор</button>
               <button type="button" class="button" id="known">Знаю</button>
             </div>
           </div>
+          <p id="keyboard-help" class="section-note">На клавиатуре ← и → листают карточки, пробел или ↑ и ↓ переворачивают.</p>
         </div>
         <p id="save-status" class="section-note">Отметки сохраняются в этом браузере.</p>
       </section>
