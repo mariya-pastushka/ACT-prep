@@ -32,16 +32,16 @@ p { margin: 0; }
 .hero p { max-width: 40ch; margin-block: 1.1rem 1.55rem; color: var(--muted); }
 .button { display: inline-flex; gap: .75rem; align-items: center; background: var(--accent); border-radius: 999px; color: white; padding: .64rem 1.12rem; font-weight: 720; text-decoration: none; }
 .button:hover { background: #3a205d; }
-.skills { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
-.skills a { display: flex; justify-content: space-between; align-items: end; gap: .3rem; min-height: 100px; padding: clamp(.75rem, 2.1vw, 1.4rem); border: 1px solid transparent; border-radius: 17px; font-size: clamp(1.02rem, 1.8vw, 1.36rem); font-weight: 760; text-decoration: none; }
-.skills a:nth-child(4n + 1) { background: #e4efea; }
-.skills a:nth-child(4n + 2) { background: #e7e7f7; }
-.skills a:nth-child(4n + 3) { background: #f9e8e8; }
-.skills a:nth-child(4n) { background: #f7eddb; }
-.skills a:hover { border-color: var(--accent); color: var(--accent); }
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.skills li { display: flex; flex-direction: column; justify-content: space-between; align-items: start; gap: .45rem; min-height: 110px; padding: clamp(.75rem, 2.1vw, 1.4rem); border-radius: 17px; font-size: clamp(1.02rem, 1.8vw, 1.36rem); font-weight: 760; }
+.skills svg { align-self: center; width: clamp(48px, 7.8vw, 91px); aspect-ratio: 1; fill: none; stroke: var(--icon); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.skills li:nth-child(1) { background: #e4efea; --icon: #386555; }
+.skills li:nth-child(2) { background: #e7e7f7; --icon: #5c5489; }
+.skills li:nth-child(3) { background: #f9e8e8; --icon: #925068; }
+.skills li:nth-child(4) { background: #f7eddb; --icon: #845e30; }
 #lessons { margin-top: clamp(2.25rem, 5.5vw, 4rem); scroll-margin-top: 1rem; }
 h2 { font-size: clamp(1.9rem, 4vw, 2.85rem); }
-.lesson-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
+.lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
 .lesson { display: flex; flex-direction: column; padding: clamp(1rem, 2.5vw, 1.6rem); background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
 .lesson-number { margin-bottom: .65rem; color: var(--accent); font-size: .92rem; font-weight: 700; }
 .lesson h3 { font-size: 1.32rem; }
@@ -51,11 +51,8 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.85rem); }
 .lesson a:hover { background: var(--lilac); }
 .footer { margin-top: 2.2rem; border-top: 1px solid var(--line); padding-block: 1.15rem 1.8rem; color: var(--muted); font-size: .94rem; }
 
-@media (max-width: 870px) {
-  .lesson-grid { grid-template-columns: 1fr; }
-}
 @media (max-width: 660px) {
   .wrap { width: calc(100% - 1.5rem); }
-  .hero { grid-template-columns: 1fr; }
-  .skills a { min-height: 65px; align-items: center; }
+  .hero, .lesson-grid { grid-template-columns: 1fr; }
+  .skills li { min-height: 95px; }
 }

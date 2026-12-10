@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TOEFL · Урок 4 · Тренажёр</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./lesson.css">
+  <script defer src="./reading-data.js"></script>
+  <script defer src="./writing-data.js"></script>
+  <script defer src="./practice.js"></script>
+</head>
+<body class="lesson-four">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="wrap header">
+    <a class="brand" href="/toefl"><strong>TOEFL</strong> space<span>.</span></a>
+    <nav aria-label="Урок 4"><a href="./index.html">К лекции урока 4</a></nav>
+  </header>
+  <main class="wrap" id="main">
+    <h1 class="practice-heading" id="practice-title">Тренажёр TOEFL</h1>
+    <p class="muted">Reading · 50 заданий, 21 + 9 мин. Writing · 12 заданий, 6 + 7 + 10 мин.</p>
+    <form id="setup" class="panel practice-setup">
+      <fieldset>
+        <legend>Секция</legend>
+        <label><input type="radio" name="section" value="reading" checked> Reading · два модуля</label>
+        <label><input type="radio" name="section" value="writing"> Writing · три типа заданий</label>
+      </fieldset>
+      <fieldset>
+        <legend>Режим</legend>
+        <label><input type="radio" name="mode" value="exam" checked> Как на экзамене</label>
+        <label><input type="radio" name="mode" value="practice"> С паузами</label>
+        <p class="muted">В режиме экзамена блоки идут по порядку, а при включённом таймере следующий блок откроется по истечении времени. В режиме с паузами можно останавливать часы и возвращаться между блоками.</p>
+      </fieldset>
+      <label class="setup-timer"><input type="checkbox" id="auto-clock" checked> Запустить таймер вместе с секцией</label>
+      <button type="submit" class="button" id="begin" disabled>Начать</button>
+    </form>
+    <p id="load-error" role="alert" hidden>Задания не загрузились. Обнови страницу.</p>
+    <section id="session" hidden aria-labelledby="position">
+      <div class="panel session-bar">
+        <div>
+          <h2 id="position" tabindex="-1"></h2>
+          <p id="answered" class="muted"></p>
+        </div>
+        <div class="timer">
+          <span id="clock" class="clock" aria-label="Осталось времени"></span>
+          <button type="button" id="clock-control" class="control">Запустить таймер</button>
+          <button type="button" id="clock-visibility" class="control" aria-controls="clock" aria-expanded="true">Скрыть время</button>
+        </div>
+      </div>
+      <p id="session-status" class="status" role="status"></p>
+      <div id="task"></div>
+      <div class="actions task-nav">
+        <button type="button" id="back" class="control">Назад</button>
+        <button type="button" id="next" class="button">Дальше</button>
+      </div>
+    </section>
+    <section class="lesson-block" id="results" hidden aria-labelledby="result-title">
+      <h2 id="result-title" tabindex="-1">Разбор ответов</h2>
+      <p id="score" class="intro-text"></p>
+      <div id="review" class="lecture-stack"></div>
+      <button type="button" id="restart" class="control practice-link">К выбору секции</button>
+    </section>
+    <noscript>Включи JavaScript, чтобы открыть задания и таймер.</noscript>
+  </main>
+</body>
+</html>
