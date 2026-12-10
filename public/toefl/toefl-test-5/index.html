@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f7f2">
+  <title>TOEFL · Урок 5 · Тематический словарь</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./lesson.css">
+  <script type="module" src="./study.js"></script>
+</head>
+<body class="vocab-page">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="wrap header">
+    <a class="brand" href="/toefl"><strong>TOEFL</strong> space<span>.</span></a>
+    <nav aria-label="Навигация урока">
+      <a href="#topics">Темы</a>
+      <a href="#study">Флешкарточки</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <section class="vocab-hero" aria-labelledby="page-title">
+      <p class="eyebrow">Урок 5</p>
+      <h1 id="page-title">Тематический<br> <em>словарь TOEFL</em></h1>
+      <p>750 слов для университетских ситуаций и академических текстов. Вспомни перевод, переверни карточку и отметь слова, к которым хочешь вернуться.</p>
+      <a class="button" href="#topics">Выбрать тему <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="vocab-section" id="topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">Темы</h2>
+      <p class="section-note">В каждой теме 45 базовых и 30 продвинутых слов. Уровень приблизительный и относится к значению в этой теме.</p>
+      <div id="topic-list" class="topic-grid" role="group" aria-label="Выбор темы"></div>
+      <p id="load-error" role="alert" hidden>Словарь не загрузился. Обнови страницу и попробуй снова.</p>
+      <noscript>Включи JavaScript, чтобы открыть словарь и карточки.</noscript>
+    </section>
+
+    <section class="vocab-section" id="study" aria-labelledby="topic-title" hidden>
+      <div class="study-heading">
+        <div>
+          <p class="eyebrow" id="topic-english" lang="en"></p>
+          <h2 id="topic-title" tabindex="-1"></h2>
+        </div>
+        <p id="topic-progress" class="muted" aria-live="polite"></p>
+      </div>
+      <div class="toolbar">
+        <div class="view-buttons" role="group" aria-label="Формат работы">
+          <button type="button" class="control" id="card-view" aria-pressed="true">Флешкарточки</button>
+          <button type="button" class="control" id="list-view" aria-pressed="false">Список слов</button>
+        </div>
+        <div class="filters">
+          <label for="level-filter">Уровень</label>
+          <select id="level-filter">
+            <option value="all">Все уровни</option>
+            <option value="basic">A2–B1</option>
+            <option value="advanced">B2–C1</option>
+          </select>
+          <label class="repeat-filter"><input id="repeat-only" type="checkbox"> Только на повтор</label>
+        </div>
+      </div>
+      <p id="pos-help" class="section-note">Нажми на метку <span lang="en">noun</span>, <span lang="en">verb</span>, <span lang="en">adjective</span> или <span lang="en">adverb</span>, чтобы на секунду увидеть перевод части речи.</p>
+      <section id="cards" class="study-panel" aria-label="Флешкарточки">
+        <div class="card-tools">
+          <label for="direction">Сторона карточки
+            <select id="direction">
+              <option value="en">Английский → русский</option>
+              <option value="ru">Русский → английский</option>
+            </select>
+          </label>
+          <button type="button" class="control" id="shuffle">Перемешать</button>
+        </div>
+        <p id="empty-deck" class="empty" hidden></p>
+        <div id="card-stack">
+          <div class="flashcard">
+            <div class="flashcard-meta"><span id="card-level"></span><span id="card-pos"></span></div>
+            <button type="button" id="flip" class="flip" aria-pressed="false">
+              <span class="flip-term" id="card-term" lang="en"></span>
+              <span class="flip-hint">Перевернуть карточку <span aria-hidden="true">↻</span></span>
+            </button>
+            <p id="card-status" class="card-status"></p>
+          </div>
+          <p class="visually-hidden" id="card-announcement" role="status"></p>
+          <div class="practice-controls">
+            <div class="card-nav">
+              <button type="button" class="control" id="previous" aria-label="Предыдущая карточка">←</button>
+              <span id="position"></span>
+              <button type="button" class="control" id="next" aria-label="Следующая карточка">→</button>
+            </div>
+            <div class="rating">
+              <button type="button" class="control" id="again">На повтор</button>
+              <button type="button" class="button" id="known">Знаю</button>
+            </div>
+          </div>
+        </div>
+        <p id="save-status" class="section-note">Отметки сохраняются в этом браузере.</p>
+      </section>
+      <section id="word-list" class="study-panel" aria-label="Список слов" hidden>
+        <div class="card-tools">
+          <label for="word-search">Поиск слова или перевода
+            <input type="search" id="word-search" placeholder="Например, evidence или доказательства">
+          </label>
+          <span id="search-count" class="muted" role="status"></span>
+        </div>
+        <table id="word-table" aria-describedby="pos-help">
+          <thead><tr><th scope="col" lang="en">English</th><th scope="col">Перевод</th><th scope="col">Часть речи</th></tr></thead>
+          <tbody id="word-rows"></tbody>
+        </table>
+        <p id="empty-list" class="empty" hidden>Подходящих слов нет. Проверь запрос или измени фильтры.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
