@@ -28,6 +28,43 @@
       <p class="catalog-note">Задания появятся позже.</p>
       <ol id="topic-list" class="topic-list"></ol>
     </section>
+    <div id="logic-trial" hidden>
+      <section id="logic-setup" class="lesson-section" aria-labelledby="logic-setup-title">
+        <h2 id="logic-setup-title" tabindex="-1">Настройки теста</h2>
+        <p class="catalog-note">Сравнивай значения в двух колонках и выбирай один из четырёх ответов. Решения появятся в конце.</p>
+        <form id="logic-settings">
+          <fieldset class="logic-levels">
+            <legend>Уровень сложности</legend>
+            <div id="logic-levels" class="quiz-choices"></div>
+          </fieldset>
+          <label class="logic-timed"><input type="checkbox" name="timed" aria-describedby="logic-time-note"> Включить таймер на 30 секунд за задание</label>
+          <p id="logic-time-note" class="catalog-note">Когда время закончится, выбранный ответ зафиксируется. Если ответа нет, задание будет пропущено.</p>
+          <div class="quiz-actions"><button class="button pink" type="submit">Начать тест</button></div>
+        </form>
+      </section>
+      <section id="logic-playing" class="lesson-section" aria-labelledby="logic-position" hidden>
+        <header class="logic-question-header">
+          <h2 id="logic-position" tabindex="-1"></h2>
+          <span id="logic-timer" class="logic-timer" role="timer" hidden></span>
+        </header>
+        <div id="logic-problem"></div>
+        <form id="logic-answer-form">
+          <fieldset id="logic-answers" class="logic-answers">
+            <legend>Выбери ответ</legend>
+            <div id="logic-choices" class="quiz-choices"></div>
+          </fieldset>
+          <p id="logic-time-status" class="catalog-note" role="status"></p>
+          <div class="quiz-actions"><button id="logic-next" class="button pink" type="submit">Дальше</button></div>
+        </form>
+      </section>
+      <section id="logic-finished" class="lesson-section" aria-labelledby="logic-result-title" hidden>
+        <h2 id="logic-result-title" tabindex="-1">Результат теста</h2>
+        <p id="logic-score" class="result"></p>
+        <div class="quiz-actions"><button id="logic-restart" class="button outline" type="button">Пройти ещё раз</button></div>
+        <h3 class="logic-review-title">Разбор заданий</h3>
+        <ol id="logic-review" class="logic-review"></ol>
+      </section>
+    </div>
     <div id="math-catalog" hidden>
       <p id="missing-lesson" class="catalog-note" hidden>Подтема не найдена. Выбери её из списка во II четверти.</p>
     </div>

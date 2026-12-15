@@ -87,3 +87,45 @@
 .quiz-actions button:disabled { opacity: .65; cursor: default; }
 #quiz-result { margin-top: .8rem; }
 math { font-family: math, "Cambria Math", serif; }
+
+.logic-levels, .logic-answers { min-width: 0; margin: 1rem 0 0; padding: 0; border: 0; }
+.logic-levels legend, .logic-answers legend { padding: 0; margin-bottom: .45rem; font-weight: 750; }
+.logic-levels .quiz-choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.logic-timed {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.logic-timed input { flex: none; width: 1.1rem; height: 1.1rem; min-height: auto; margin: 0; accent-color: var(--green); }
+.logic-question-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .8rem; }
+.logic-question-header h2 { margin: 0; }
+.logic-timer {
+  flex: none;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  background: var(--mint);
+  min-width: 4rem;
+  text-align: center;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.logic-timer-urgent { background: var(--pink); }
+.logic-columns { table-layout: fixed; margin-block: .65rem .9rem; }
+.logic-columns th, .logic-columns td {
+  padding: .5rem clamp(.4rem, 2vw, .85rem);
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.logic-columns td { background: var(--paper); }
+.logic-answers strong { min-width: 1.05rem; }
+#logic-time-status:not(:empty) { margin-top: .85rem; font-weight: 650; }
+.logic-review-title { margin-top: 1.5rem; }
+.logic-review { margin: .8rem 0 0; padding-inline-start: 1.55rem; }
+.logic-review details { margin: 0; padding-block: .55rem; border-bottom: 1px solid var(--line); }
+.logic-review summary { min-height: 30px; }
+.logic-review .logic-problem { margin-top: .75rem; }
