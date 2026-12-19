@@ -1,4 +1,5 @@
 import { fractionLessons } from './fractions.mjs';
+import { wordProblemLessons } from './word-problems.mjs';
 
 export const subjects = {
   math: {
@@ -17,7 +18,10 @@ export const subjects = {
         name: 'II четверть',
         topics: [{ number: 5, title: 'Действия с обыкновенными дробями', lessons: fractionLessons }],
       },
-      { name: 'III четверть', topics: [] },
+      {
+        name: 'III четверть',
+        topics: [{ number: 6, title: 'Текстовые задачи на дроби', lessons: wordProblemLessons }],
+      },
       { name: 'IV четверть', topics: [] },
     ],
   },

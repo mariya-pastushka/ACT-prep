@@ -87,6 +87,7 @@
 .quiz-actions button:disabled { opacity: .65; cursor: default; }
 #quiz-result { margin-top: .8rem; }
 math { font-family: math, "Cambria Math", serif; }
+.task-level { display: block; margin: 0 0 .4rem; color: var(--green); font-size: .85rem; font-weight: 700; }
 
 .logic-levels, .logic-answers { min-width: 0; margin: 1rem 0 0; padding: 0; border: 0; }
 .logic-levels legend, .logic-answers legend { padding: 0; margin-bottom: .45rem; font-weight: 750; }

@@ -70,7 +70,7 @@ function renderTopic(title, lessons) {
 }
 
 function renderLesson(quarter, topic, index) {
-  const { id, title, lecture, examples, quiz } = topic.lessons[index];
+  const { id, title, lecture, examples, quiz, homework, diagram } = topic.lessons[index];
   document.title = title + ' · НИШ space';
   const heading = byId('subject-title');
   heading.textContent = title;
@@ -85,14 +85,27 @@ function renderLesson(quarter, topic, index) {
 
   const lectureBody = byId('lesson-lecture');
   lectureBody.append(...lecture.map(paragraph => mathText('p', paragraph)));
-  if (id === 'common-denominator') lectureBody.append(equivalentFractionsFigure());
+  if (diagram) lectureBody.append(fractionFigure(diagram.rows, diagram.caption));
+  if (id === 'common-denominator') lectureBody.append(fractionFigure([[2, 3], [4, 6]], 'Кусочков стало больше, но закрашенная длина осталась прежней.'));
 
-  byId('lesson-examples').append(...examples.map(({ prompt, steps }) => {
+  byId('lesson-examples').append(...examples.map(({ prompt, steps, level }, index) => {
     const example = element('div', '', 'worked-example');
-    example.append(mathText('h3', prompt), stepList(steps));
+    if (level) example.append(element('p', level + ' уровень', 'task-level'));
+    example.append(mathText('h3', level ? (index + 1) + '. ' + prompt : prompt), stepList(steps));
     return example;
   }));
   setupQuiz(quiz);
+  if (homework) {
+    byId('lesson-sections').hidden = false;
+    byId('lesson-homework').hidden = false;
+    for (const [index, task] of homework.entries()) {
+      const card = element('div', '', 'worked-example');
+      const solution = element('details');
+      solution.append(element('summary', 'Сверить решение'), stepList(task.steps), mathText('p', 'Ответ — ' + task.answer));
+      card.append(element('p', task.level + ' уровень', 'task-level'), mathText('h3', (index + 1) + '. ' + task.prompt), solution);
+      byId('homework-tasks').append(card);
+    }
+  }
 
   const nav = byId('lesson-nav');
   const previous = topic.lessons[index - 1];
@@ -103,9 +116,9 @@ function renderLesson(quarter, topic, index) {
   byId('math-lesson').hidden = false;
 }
 
-function equivalentFractionsFigure() {
+function fractionFigure(rows, caption) {
   const figure = element('figure', '', 'fraction-figure');
-  for (const [numerator, denominator] of [[2, 3], [4, 6]]) {
+  for (const [numerator, denominator] of rows) {
     const row = element('div', '', 'fraction-figure-row');
     const bar = element('div', '', 'fraction-bar');
     bar.setAttribute('aria-hidden', 'true');
@@ -115,7 +128,7 @@ function equivalentFractionsFigure() {
     row.append(mathText('span', numerator + '/' + denominator), bar);
     figure.append(row);
   }
-  figure.append(element('figcaption', 'Кусочков стало больше, но закрашенная длина осталась прежней.'));
+  figure.append(mathText('figcaption', caption));
   return figure;
 }
 
@@ -159,11 +172,13 @@ function setupQuiz(quiz) {
   });
 }
 
-function renderQuestion({ prompt, options, answer, steps }, index) {
+function renderQuestion({ prompt, options, answer, steps, level }, index) {
   const name = 'question-' + index;
   const card = element('div', '', 'quiz-card');
   const fields = element('fieldset');
-  fields.append(mathText('legend', (index + 1) + '. ' + prompt));
+  const legend = mathText('legend', (index + 1) + '. ' + prompt);
+  if (level) legend.prepend(element('span', level + ' уровень', 'task-level'));
+  fields.append(legend);
   const choices = element('div', '', 'quiz-choices');
   for (const option of options) {
     const label = element('label');

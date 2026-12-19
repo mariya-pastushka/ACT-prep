@@ -66,9 +66,15 @@
       </section>
     </div>
     <div id="math-catalog" hidden>
-      <p id="missing-lesson" class="catalog-note" hidden>Подтема не найдена. Выбери её из списка во II четверти.</p>
+      <p id="missing-lesson" class="catalog-note" hidden>Подтема не найдена. Выбери её в каталоге математики.</p>
     </div>
     <article id="math-lesson" hidden>
+      <nav id="lesson-sections" class="lesson-nav" aria-label="Разделы подтемы" hidden>
+        <a class="button outline" href="#lecture-title">Лекция</a>
+        <a class="button outline" href="#examples-title">Примеры</a>
+        <a class="button outline" href="#quiz-title">Практика</a>
+        <a class="button outline" href="#homework-title">Домашнее задание</a>
+      </nav>
       <section class="lesson-section" aria-labelledby="lecture-title">
         <h2 id="lecture-title">Лекция</h2>
         <div id="lesson-lecture"></div>
@@ -88,6 +94,11 @@
           </div>
           <p id="quiz-result" class="result" role="status" tabindex="-1" hidden></p>
         </form>
+      </section>
+      <section id="lesson-homework" class="lesson-section" aria-labelledby="homework-title" hidden>
+        <h2 id="homework-title">Домашнее задание</h2>
+        <p class="catalog-note">Реши задачи в тетради. Запиши действия с единицами измерения, затем открой решение для сверки.</p>
+        <div id="homework-tasks"></div>
       </section>
       <nav id="lesson-nav" class="lesson-nav" aria-label="Подтемы по дробям"></nav>
     </article>
