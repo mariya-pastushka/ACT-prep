@@ -5,7 +5,19 @@ import { showLogicTrial } from './logic-trial.mjs';
 const params = new URLSearchParams(location.search);
 const subject = params.get('subject');
 
-if (subject === 'math') {
+if (params.get('grade') === '6') {
+  document.querySelector('#course-grade').textContent = 'Подготовка к НИШ · 6 класс';
+  document.querySelector('.nav .outline').href = '/nish#prep-6';
+  document.querySelector('#missing-subject a').href = '/nish#prep-6';
+  if (Object.hasOwn(subjects, subject)) {
+    const { name } = subjects[subject];
+    document.title = name + ' · 6 класс · НИШ space';
+    document.querySelector('#subject-title').textContent = name;
+    document.querySelector('#grade-placeholder').hidden = false;
+  } else {
+    document.querySelector('#missing-subject').hidden = false;
+  }
+} else if (subject === 'math') {
   showMathCourse(subjects.math, params.get('lesson'));
 } else if (subject === 'logic') {
   showLogicTrial(subjects.logic.name);
