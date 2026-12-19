@@ -1,6 +1,9 @@
 import { appendMath } from './math-notation.mjs';
 
-const mathUrl = '/nish/practice?subject=math';
+function mathUrl() {
+  return new URLSearchParams(location.search).get('grade') === '6'
+    ? '/nish/practice?grade=6&subject=math' : '/nish/practice?subject=math';
+}
 const byId = id => document.getElementById(id);
 
 export function showMathCourse({ name, quarters }, lessonId) {
@@ -9,7 +12,7 @@ export function showMathCourse({ name, quarters }, lessonId) {
 
   const lessons = quarters.flatMap(quarter => quarter.topics.flatMap(topic =>
     (topic.lessons ?? []).map((lesson, index) => ({ quarter, topic, lesson, index })),
-  ));
+  )).filter(({ lesson }) => lesson.id);
   const current = lessons.findIndex(({ lesson }) => lesson.id === lessonId);
   if (current !== -1) {
     renderLesson(lessons[current], lessons[current - 1]?.lesson, lessons[current + 1]?.lesson);
@@ -58,7 +61,7 @@ function renderTopic(title, lessons) {
   const list = element('ol', '', 'lesson-links');
   lessons.forEach((lesson, index) => {
     const row = element('li');
-    const link = lessonLink(lesson, lesson.title);
+    const link = lesson.id ? lessonLink(lesson, lesson.title) : element('span', lesson.title + ' · Скоро', 'planned-lesson');
     link.prepend(element('span', String(index + 1), 'lesson-number'));
     link.firstElementChild.setAttribute('aria-hidden', 'true');
     row.append(link);
@@ -79,12 +82,13 @@ function renderLesson({ quarter, topic, lesson, index }, previous, next) {
   context.hidden = false;
 
   const back = document.querySelector('.nav .outline');
-  back.href = mathUrl + '#topic-' + topic.number;
+  back.href = mathUrl() + '#topic-' + topic.number;
   back.textContent = 'К курсу математики';
 
   const lectureBody = byId('lesson-lecture');
   lectureBody.append(...lecture.map(paragraph => mathText('p', paragraph)));
   if (diagram) lectureBody.append(fractionFigure(diagram.rows, diagram.caption));
+  if (lesson.animation) lectureBody.append(stepFigure(lesson.animation));
   if (id === 'common-denominator') lectureBody.append(fractionFigure([[2, 3], [4, 6]], 'Кусочков стало больше, но закрашенная длина осталась прежней.'));
 
   byId('lesson-examples').append(...examples.map(({ prompt, steps, level }, index) => {
@@ -112,6 +116,35 @@ function renderLesson({ quarter, topic, lesson, index }, previous, next) {
   }
 
   byId('math-lesson').hidden = false;
+}
+
+function stepFigure(frames) {
+  const figure = element('figure', '', 'fraction-figure');
+  const display = element('div');
+  display.setAttribute('aria-live', 'polite');
+  const previous = element('button', '← Назад', 'button outline');
+  const next = element('button', 'Следующий шаг →', 'button outline');
+  previous.type = next.type = 'button';
+  const controls = element('div', '', 'quiz-actions');
+  controls.append(previous, next);
+  figure.append(display, controls);
+  const max = Math.max(...frames.flatMap(([, , bars]) => bars.map(([, value]) => value)));
+  let index = 0;
+  function draw() {
+    const [formula, caption, bars] = frames[index];
+    display.replaceChildren(element('small', 'Шаг ' + (index + 1) + ' из ' + frames.length), mathText('h3', formula), mathText('p', caption));
+    for (const [label, value] of bars) {
+      const bar = element('div', '', 'ratio-bar');
+      bar.style.width = (100 * value / max) + '%';
+      display.append(element('div', label + ' — ' + value), bar);
+    }
+    previous.disabled = index === 0;
+    next.disabled = index === frames.length - 1;
+  }
+  previous.addEventListener('click', () => { index--; draw(); });
+  next.addEventListener('click', () => { index++; draw(); });
+  draw();
+  return figure;
 }
 
 function fractionFigure(rows, caption) {
@@ -205,7 +238,7 @@ function stepList(steps) {
 
 function lessonLink({ id }, label, className = '') {
   const link = element('a', label, className);
-  link.href = mathUrl + '&lesson=' + id;
+  link.href = mathUrl() + '&lesson=' + id;
   return link;
 }
 

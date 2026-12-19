@@ -89,6 +89,13 @@
 #quiz-result { margin-top: .8rem; }
 math { font-family: math, "Cambria Math", serif; }
 .task-level { display: block; margin: 0 0 .4rem; color: var(--green); font-size: .85rem; font-weight: 700; }
+.planned-lesson { display: flex; gap: .65rem; align-items: center; padding: .5rem .65rem; color: var(--muted); }
+.ratio-bar { height: .75rem; margin: .2rem 0 .6rem; border-radius: .3rem; background: var(--green); transform-origin: left; }
+.fraction-figure button:disabled { opacity: .5; cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .ratio-bar { animation: grow-ratio .4s ease-out; }
+  @keyframes grow-ratio { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
 
 .logic-levels, .logic-answers { min-width: 0; margin: 1rem 0 0; padding: 0; border: 0; }
 .logic-levels legend, .logic-answers legend { padding: 0; margin-bottom: .45rem; font-weight: 750; }

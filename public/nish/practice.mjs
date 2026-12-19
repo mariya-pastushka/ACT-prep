@@ -9,7 +9,10 @@ if (params.get('grade') === '6') {
   document.querySelector('#course-grade').textContent = 'Подготовка к НИШ · 6 класс';
   document.querySelector('.nav .outline').href = '/nish#prep-6';
   document.querySelector('#missing-subject a').href = '/nish#prep-6';
-  if (Object.hasOwn(subjects, subject)) {
+  if (subject === 'math') {
+    const { gradeSixMath } = await import('./ratios.mjs');
+    showMathCourse(gradeSixMath, params.get('lesson'));
+  } else if (Object.hasOwn(subjects, subject)) {
     const { name } = subjects[subject];
     document.title = name + ' · 6 класс · НИШ space';
     document.querySelector('#subject-title').textContent = name;
