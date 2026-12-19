@@ -7,14 +7,13 @@ export function showMathCourse({ name, quarters }, lessonId) {
   byId('subject-title').textContent = name;
   document.title = name + ' · НИШ space';
 
-  for (const quarter of quarters) {
-    for (const topic of quarter.topics) {
-      const index = topic.lessons?.findIndex(lesson => lesson.id === lessonId) ?? -1;
-      if (index !== -1) {
-        renderLesson(quarter, topic, index);
-        return;
-      }
-    }
+  const lessons = quarters.flatMap(quarter => quarter.topics.flatMap(topic =>
+    (topic.lessons ?? []).map((lesson, index) => ({ quarter, topic, lesson, index })),
+  ));
+  const current = lessons.findIndex(({ lesson }) => lesson.id === lessonId);
+  if (current !== -1) {
+    renderLesson(lessons[current], lessons[current - 1]?.lesson, lessons[current + 1]?.lesson);
+    return;
   }
 
   byId('missing-lesson').hidden = lessonId === null;
@@ -69,8 +68,8 @@ function renderTopic(title, lessons) {
   return content;
 }
 
-function renderLesson(quarter, topic, index) {
-  const { id, title, lecture, examples, quiz, homework, diagram } = topic.lessons[index];
+function renderLesson({ quarter, topic, lesson, index }, previous, next) {
+  const { id, title, lecture, examples, quiz, homework, diagram } = lesson;
   document.title = title + ' · НИШ space';
   const heading = byId('subject-title');
   heading.textContent = title;
@@ -107,11 +106,10 @@ function renderLesson(quarter, topic, index) {
     }
   }
 
-  const nav = byId('lesson-nav');
-  const previous = topic.lessons[index - 1];
-  const next = topic.lessons[index + 1];
-  if (previous) nav.append(lessonLink(previous, '← Предыдущая подтема', 'button outline'));
-  if (next) nav.append(lessonLink(next, 'Следующая подтема →', 'button outline'));
+  for (const nav of document.querySelectorAll('[data-course-navigation]')) {
+    if (previous) nav.append(lessonLink(previous, '← Назад · ' + previous.title, 'button outline'));
+    if (next) nav.append(lessonLink(next, 'Дальше · ' + next.title + ' →', 'button outline'));
+  }
 
   byId('math-lesson').hidden = false;
 }

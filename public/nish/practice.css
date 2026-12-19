@@ -84,6 +84,7 @@
 .quiz-feedback { margin-top: .8rem; padding: .7rem .85rem; border-radius: 9px; background: var(--mint); }
 .quiz-feedback[data-correct="false"] { background: #f6edf1; }
 .quiz-actions, .lesson-nav { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.15rem; }
+.course-navigation a { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
 .quiz-actions button:disabled { opacity: .65; cursor: default; }
 #quiz-result { margin-top: .8rem; }
 math { font-family: math, "Cambria Math", serif; }
