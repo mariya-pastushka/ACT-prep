@@ -1,5 +1,6 @@
 import { fractionLessons } from './fractions.mjs';
 import { wordProblemLessons } from './word-problems.mjs';
+import { decimalGroups } from './decimals.mjs';
 
 export const subjects = {
   math: {
@@ -20,6 +21,7 @@ export const subjects = {
       },
       {
         name: 'III четверть',
+        unit: { id: 'decimals', title: 'Раздел 6. Десятичные дроби', topics: decimalGroups },
         topics: [{ number: 6, title: 'Текстовые задачи на дроби', lessons: wordProblemLessons }],
       },
       { name: 'IV четверть', topics: [] },

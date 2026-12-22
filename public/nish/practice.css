@@ -28,6 +28,24 @@
 .course-topic { padding: .4rem 0 .4rem .25rem; }
 .course-topic::marker { color: var(--green); font-weight: 750; }
 .topic-content h3 { font-size: clamp(1.15rem, 3.7vw, 1.5rem); }
+.course-unit { margin-top: 1.8rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+.course-unit > h3 { font-size: clamp(1.4rem, 4vw, 1.85rem); }
+.course-unit .topic-content { margin-top: 1.5rem; }
+.course-unit h4 { margin: 0; font-size: 1.15rem; }
+.decimal-figure { margin: 1.25rem 0; padding: clamp(.8rem, 3vw, 1.35rem); border-radius: 12px; background: var(--mint); }
+.decimal-figure h3, .decimal-walkthrough h3 { font-size: 1.12rem; line-height: 1.4; }
+.decimal-tiles { display: flex; flex-wrap: wrap; gap: .55rem; margin: .85rem 0; }
+.decimal-tiles div { flex: 1 1 8rem; background: var(--surface); padding: .65rem; border-radius: 8px; }
+.decimal-tiles dt { font-size: .85rem; color: var(--muted); }
+.decimal-tiles dd { margin: .4rem 0 0; font-size: 1.12rem; font-weight: 700; line-height: 1.65; }
+.decimal-walkthrough { border-inline-start: 3px solid var(--green); padding-inline-start: 1rem; }
+.decimal-walkthrough button, .solution-toggle { margin-top: .8rem; }
+.decimal-ray { display: flex; justify-content: space-between; margin: 2.5rem .6rem .8rem; border-top: 2px solid var(--green); }
+.decimal-ray span { position: relative; width: 0; height: 1.4rem; border-left: 1px solid var(--green); text-indent: -.2rem; padding-top: .3rem; font-size: .8rem; }
+.decimal-ray .marked::before { position: absolute; content: ''; top: -.35rem; left: -.32rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--green); }
+.decimal-grid { display: grid; grid-template-columns: repeat(10, 1fr); width: min(100%, 10rem); gap: 1px; padding: 1px; background: var(--green); margin-top: .75rem; }
+.decimal-grid span { aspect-ratio: 1; background: var(--surface); }
+.decimal-grid .marked { background: var(--green); box-shadow: inset 0 0 0 1px var(--mint); }
 .lesson-links { margin: .85rem 0 0; padding: 0; list-style: none; }
 .lesson-links li + li { margin-top: .42rem; }
 .lesson-links a {
