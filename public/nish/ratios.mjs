@@ -1,3 +1,5 @@
+import { scaleLessons } from './scale.mjs';
+
 // Each worked problem has fresh numerical variants for practice and homework.
 const ratios = [[2, 3], [3, 5], [4, 7], [5, 8], [3, 4], [5, 7], [2, 5], [4, 5], [5, 9], [7, 10]];
 const levels = ['Лёгкий', 'Средний', 'Сложный'];
@@ -1188,8 +1190,8 @@ export const ratioLessons = [
 
 export const gradeSixMath = {
   name: 'Математика',
-  quarters: [{ name: 'I четверть', topics: [{
-    number: 1, title: 'Отношения и пропорции',
-    lessons: ratioLessons,
-  }] }],
+  quarters: [{ name: 'I четверть', topics: [
+    { number: 1, title: 'Отношения и пропорции', lessons: ratioLessons },
+    { number: 2, title: 'Масштаб', lessons: scaleLessons },
+  ] }],
 };

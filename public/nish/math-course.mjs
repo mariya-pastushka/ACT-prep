@@ -99,7 +99,7 @@ function renderLesson({ quarter, topic, lesson, index }, previous, next) {
   const lectureBody = byId('lesson-lecture');
   lectureBody.append(...lecture.map(paragraph => mathText('p', paragraph)));
   if (diagram) lectureBody.append(fractionFigure(diagram.rows, diagram.caption));
-  if (lesson.animation) lectureBody.append(stepFigure(lesson.animation));
+  if (lesson.animation) lectureBody.append(stepFigure(lesson.animation, lesson.animationBarValues));
   if (lesson.walkthrough) lectureBody.append(decimalFigure(lesson));
   if (id === 'common-denominator') lectureBody.append(fractionFigure([[2, 3], [4, 6]], 'Кусочков стало больше, но закрашенная длина осталась прежней.'));
 
@@ -187,7 +187,7 @@ function decimalFigure({ id, visual: [title, labels, values, caption], walkthrou
   return container;
 }
 
-function stepFigure(frames) {
+function stepFigure(frames, showBarValues = true) {
   const figure = element('figure', '', 'fraction-figure');
   const display = element('div');
   display.setAttribute('aria-live', 'polite');
@@ -205,7 +205,7 @@ function stepFigure(frames) {
     for (const [label, value] of bars) {
       const bar = element('div', '', 'ratio-bar');
       bar.style.width = (100 * value / max) + '%';
-      display.append(element('div', label + ' — ' + value), bar);
+      display.append(element('div', showBarValues ? label + ' — ' + value : label), bar);
     }
     previous.disabled = index === 0;
     next.disabled = index === frames.length - 1;
